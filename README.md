@@ -25,7 +25,7 @@ You need an internet connection the first time, because three.js loads from cdnj
 | Walk / drive | WASD or arrows | ◀ ▶ steer, ▲ ▼ go/brake |
 | Sprint (on foot) | Shift | Run |
 | Handbrake / drift | Space | Drift |
-| Enter or exit a vehicle; throw a driver out; use a stall | E | In/out |
+| Enter or exit a vehicle; throw a driver out; use a stall; open a shop (buy, steal or rob) | E | In/out |
 | Horn | H | Horn |
 | Radio / camera view | Q / V | Radio / View |
 | Map | M | Map |
@@ -70,6 +70,7 @@ tools/check.js      health check: syntax, script list, load order
 | `21-carjack` | throwing drivers out of vehicles |
 | `22-five-star` | police bikes, roadblocks, challan or chai-paani bribe |
 | `23-vehicle-systems` | damage, petrol, lights, skid marks, stalls (`nearStall`, `useStall`) |
+| `23b-shops` | shops: shop types and prices, `shopSpots`, `nearShop`, `useShop`, buy / steal / rob, the bag (`pl.inv`) |
 | `24-city-events` | radio, rain, signals, baraat, VIP convoy, monkeys, dogs, cricket |
 | `25-jobs` | tow pickups, wedding car, food delivery, fare haggling |
 | `26-look` | tone mapping, glow halos, extra HUD |

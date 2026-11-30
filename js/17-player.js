@@ -18,7 +18,7 @@ window.addEventListener('keyup', (ev) => { keys[ev.code] = false; });
 window.addEventListener('blur', clearKeys);
 function onAction(c) {
   if (state === STATE.MENU) { if (c === 'Enter') startGame(); return; }
-  if (dialog) { const k = ['Digit1', 'Digit2', 'Digit3', 'Digit4'].indexOf(c); if (k >= 0 && dialog.buttons[k]) dialog.buttons[k].fn(); else if (c === 'ArrowLeft') dlgStep(-1); else if (c === 'ArrowRight') dlgStep(1); return; }
+  if (dialog) { const k = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8'].indexOf(c); if (k >= 0 && dialog.buttons[k]) dialog.buttons[k].fn(); else if (c === 'ArrowLeft') dlgStep(-1); else if (c === 'ArrowRight') dlgStep(1); return; }
   if (c === 'KeyP' || c === 'Escape') { togglePause(); return; }
   if (c === 'KeyM') { toggleMap(); return; }
   if (c === 'KeyF') { toggleSmog(); return; }
@@ -179,8 +179,8 @@ function enterExit() {
     if (pl.sit) { pl.sit.visible = false; pl.sit = null; }
     Snd.blip('door');
   } else {
-    const v = nearestDriveable();
-    if (!v) { const o = nearestOccupied(); if (o) startSnatch(o); else useStall(); return; }
+    const v = nearShop(1.5) ? null : nearestDriveable();      // standing at a shop spot: the shop wins over a parked vehicle
+    if (!v) { const o = nearestOccupied(); if (o) startSnatch(o); else if (!useShop()) useStall(); return; }
     pl.vehicle = v;
     attachWheels(v);
     v.driven = true; v.kind = 'player';

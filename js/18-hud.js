@@ -6,13 +6,13 @@
 const el = {
   menu: $('menu'), pause: $('pause'), hud: $('hud'), touch: $('touch'),
   money: $('money'), stars: $('stars'), clock: $('clock'), place: $('place'), aqi: $('aqi'), smogBtn: $('smogBtn'),
-  objText: $('objText'), objSub: $('objSub'), wantedLine: $('wantedLine'), timer: $('timer'),
+  objBox: $('objBox'), objText: $('objText'), objSub: $('objSub'), wantedLine: $('wantedLine'), timer: $('timer'),
   speed: $('speedVal'), vehName: $('vehName'), hint: $('hint'),
   toast: $('toast'), toastTitle: $('toastTitle'), toastSub: $('toastSub'),
   mini: $('minimap'), mapWrap: $('mapWrap'),
   playBtn: $('playBtn'), resumeBtn: $('resumeBtn'), cancelBtn: $('cancelBtn'), respawnBtn: $('respawnBtn')
 };
-let camYaw = SPAWN.h, camDist = 6, camSnap = true, shake = 0;
+let camYaw = SPAWN.h, camDist = 6, camSnap = true, shake = 0, objIdleT = 0;   // objIdleT: performance.now() when free roam began
 const _cf = new THREE.Vector3();
 function outOfView(x, z) {
   const dx = x - camera.position.x, dz = z - camera.position.z, d = hyp(dx, dz);
@@ -116,6 +116,12 @@ function updateHUD(dt) {
     else { main = M.hudMain || 'Job'; sub = d + ' m away. ' + (M.hudSub || ''); if (M.noTimer) timer = ''; }
   }
   setText(el.objText, main); setText(el.objSub, sub); setText(el.timer, timer);
+  if (IS_TOUCH) {                                  // free roam: hide the objective panel after 5 s
+    const now = performance.now();                 // real time, so slow frame rates don't stretch the 5 s
+    if (M || wanted > 0 || !objIdleT) objIdleT = now;   // keep it for missions and police warnings
+    const oc = 'panel' + (now - objIdleT > 5000 ? ' idle' : '');
+    if (el.objBox.className !== oc) el.objBox.className = oc;
+  }
   const tcls = M && M.t < 10 ? 'low' : '';
   if (el.timer.className !== tcls) el.timer.className = tcls;
   let wl = '';
@@ -124,12 +130,13 @@ function updateHUD(dt) {
   setText(el.speed, String(Math.round(entSpeed() * 3)));
   setText(el.vehName, v ? v.T.name : 'On foot');
   let hint = '';
+  const EK = IS_TOUCH ? 'In/out' : 'E';
   if (hintT > 0) { hintT -= dt; hint = hintMsg; }
-  else if (v) { if (entSpeed() < 1.5) hint = 'E: get out'; }
+  else if (v) { if (entSpeed() < 1.5) hint = EK + ': get out'; }
   else {
-    const nv = nearestDriveable();
-    if (nv) hint = 'E: drive the ' + nv.T.name.toLowerCase();
-    else if (!snatch) { const ov = nearestOccupied(); if (ov) hint = 'E: throw the driver out of the ' + ov.T.name.toLowerCase(); else { const st = nearStall(); if (st) hint = 'E: ' + st[2].toLowerCase() + ' ₹' + st[3]; } }
+    const nv = nearShop(1.5) ? null : nearestDriveable();
+    if (nv) hint = EK + ': drive the ' + nv.T.name.toLowerCase();
+    else if (!snatch) { const ov = nearestOccupied(); if (ov) hint = EK + ': throw the driver out of the ' + ov.T.name.toLowerCase(); else { const sh = nearShop(); const st = sh ? null : nearStall(); if (sh) hint = EK + ': ' + sh.name; else if (st) hint = EK + ': ' + st[2].toLowerCase() + ' ₹' + st[3]; } }
   }
   setText(el.hint, hint);
   const hc = hint ? 'show' : '';
@@ -200,6 +207,12 @@ function drawMinimap() {
     if (!mapBig && hyp(sv.x - cx, sv.z - cz) > viewR) continue;
     g.fillStyle = sv.col; g.fillRect(sv.x - 4.5 * u, sv.z - 4.5 * u, 9 * u, 9 * u);
     g.fillStyle = '#15181c'; g.fillText(sv.letter, sv.x, sv.z + 0.5 * u);
+  }
+  g.font = 'bold ' + (5.5 * u) + 'px Trebuchet MS, Segoe UI, sans-serif';       // shops: small coloured dot with a letter
+  for (const sp of shopSpots) {
+    if (!mapBig && hyp(sp.x - cx, sp.z - cz) > viewR) continue;
+    g.fillStyle = sp.T.col; g.beginPath(); g.arc(sp.x, sp.z, 3.6 * u, 0, TAU); g.fill();
+    g.fillStyle = '#fff'; g.fillText(sp.T.letter, sp.x, sp.z + 0.4 * u);
   }
   const fl = Math.floor(gameT * 5) % 2 === 0;
   for (const c of cops) {

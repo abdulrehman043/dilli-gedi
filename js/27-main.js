@@ -86,7 +86,7 @@ function startGame() {
   camSnap = true;
   setState(STATE.PLAYING);
   try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); window.focus(); } catch (e) { /* ignore */ }
-  toast('Welcome to Dilli', 'Walk up to a parked vehicle and press E. Glowing markers start jobs.', 'info', 6);
+  toast('Welcome to Dilli', IS_TOUCH ? 'Walk up to a parked vehicle and tap In/out. Glowing markers start jobs.' : 'Walk up to a parked vehicle and press E. Glowing markers start jobs.', 'info', 6);
 }
 function togglePause() {
   if (dialog) return;

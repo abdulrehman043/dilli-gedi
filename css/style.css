@@ -129,7 +129,8 @@ kbd { display: inline-block; min-width: 26px; text-align: center; font: 700 13px
 body.touch #mapWrap:not(.big) { bottom: auto; top: calc(94px + env(safe-area-inset-top, 0px)); }
 body.touch #speedBox { bottom: auto; top: calc(62px + env(safe-area-inset-top, 0px)); min-width: 0; padding: 5px 9px; }
 body.touch #speedVal { font-size: 26px; }
-body.touch #hint { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+body.touch #hint { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); width: max-content; max-width: calc(100vw - 440px); white-space: normal; text-align: center; border-radius: 16px; }
+body.touch #objBox.idle { display: none; }
 @media (max-width: 760px) {
   #objBox { top: calc(92px + env(safe-area-inset-top, 0px)); width: min(330px, calc(100vw - 150px)); padding: 6px 8px; }
   #objText { font-size: 14.5px; } #objSub { font-size: 12px; } #timer { font-size: 20px; }
@@ -137,8 +138,15 @@ body.touch #hint { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   #toastTitle { font-size: 24px; }
 }
 @media (max-width: 560px) {
-  body.touch #objBox { top: calc(224px + env(safe-area-inset-top, 0px)); left: 50%; right: auto; transform: translateX(-50%); width: calc(100vw - 20px); }
+  body.touch #objBox { top: calc(224px + env(safe-area-inset-top, 0px)); left: calc(10px + env(safe-area-inset-left, 0px)); right: auto; transform: none; width: calc(100vw - 74px); }
   #toast { top: 44%; }
+  body.touch #hint { bottom: calc(170px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 20px); }
+  .tg.sys { flex-direction: column; flex-wrap: nowrap; width: 44px; }
+  body.touch #speedBox { top: calc(96px + env(safe-area-inset-top, 0px)); right: calc(64px + env(safe-area-inset-right, 0px)); }
+}
+@media (min-width: 561px) {   /* landscape phones: panel sits right of the minimap, speed box under the top buttons */
+  body.touch #objBox { top: calc(94px + env(safe-area-inset-top, 0px)); left: calc(136px + env(safe-area-inset-left, 0px)); right: auto; transform: none; width: min(430px, calc(100vw - 300px)); }
+  body.touch #speedBox { top: calc(110px + env(safe-area-inset-top, 0px)); }
 }
 .touchHelp { display: none; margin: 0 0 14px; font-size: 15px; line-height: 1.4; }
 body.touch .keys { display: none; }
@@ -152,5 +160,8 @@ body.touch .touchHelp { display: block; }
   .keys { font-size: 13px; gap: 4px 10px; margin: 0; }
   .touchHelp { margin: 0; font-size: 14px; }
   .fine { font-size: 12.5px; margin-top: 10px; }
+  #dlgBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }      /* shop menus have up to 7 buttons */
+  #dlgBtns .btn { margin-top: 6px; padding: 6px 10px; font-size: 15px; }
+  #dlgText { margin: 0 0 2px; min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
