@@ -6,6 +6,7 @@
 //   &tod=13.5          time of day in hours
 //   &cam=0|1|2         camera: chase, far, bonnet
 //   &melee=punch|kick|wasted  stage a fight (needs peds near the player, e.g. x=2&z=240)
+//   &pause=1           open the pause menu
 //   &smog=0            pollution off
 //   &hud=0             hide HUD, touch buttons and messages
 //   &touch=1           phone layout (read in js/01-core.js)
@@ -47,6 +48,7 @@
       for (let i = 0; i < 12; i++) { gameT += 0.05; updatePeds(0.05); updateMelee(0.05); }
     } else { pl.hp = 0; hurtPlayer(1); }
   }
+  if (q.get('pause') === '1') togglePause();      // dev: open the pause menu for a screenshot
   toastT = 0.01;
   if (q.get('hud') === '0') {
     const st = document.createElement('style');

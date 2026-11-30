@@ -83,6 +83,7 @@
       <div>
         <button id="playBtn" class="btn">Play</button>
         <p id="loadErr" role="alert"></p>
+        <p class="fine"><b>Fighting:</b> face someone and punch with <kbd>C</kbd> or the Punch button; kick with <kbd>Shift</kbd> + <kbd>C</kbd> or by holding Run and tapping Punch. Three points of damage knock a person out for 15 seconds and they may drop cash; some hit back. Hit someone near the police and you get a star; hit a constable and you get two. Your health is the red bar beside your money: it refills slowly and food heals it. At zero you are WASTED and wake up on the nearest road, 10% poorer.</p>
         <p class="fine">Jobs start at the glowing markers around Connaught Place: green for auto fares, orange for parcels, pink for the outer circle race. Crash into traffic and the police will come looking.</p>
       </div>
     </div>
@@ -108,12 +109,14 @@
       <button id="cancelBtn" class="btn small">Cancel job</button>
       <button id="respawnBtn" class="btn small">Respawn on road</button>
       <button id="smogBtn" class="btn small">Smog: on</button>
-      <button id="cleanBtn" class="btn small">Clean language: off</button>
+      <button id="cleanBtn" class="btn small">Gaali: Full</button>
+      <button id="voiceBtn" class="btn small">Voices: On</button>
       <p id="invList" style="margin:10px 0 0;font-size:14px;font-weight:700"></p>
       <dl class="keys" style="font-size:13px;margin:12px 0 0;gap:4px 10px">
         <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk and drive (arrows too)</dd>
         <dt><kbd>E</kbd></dt><dd>Get in or out; next to an occupied vehicle, throw the driver out; at a stall, buy; at a shop counter, buy, steal or rob</dd>
         <dt><kbd>Shift</kbd> <kbd>Space</kbd> <kbd>H</kbd></dt><dd>Sprint, handbrake, horn</dd>
+        <dt><kbd>C</kbd></dt><dd>Punch someone in front of you; <kbd>Shift</kbd> + <kbd>C</kbd> kicks. Three hits knock them out. Food heals you</dd>
         <dt><kbd>Q</kbd> <kbd>V</kbd></dt><dd>Radio station, camera view</dd>
         <dt><kbd>M</kbd> <kbd>R</kbd> <kbd>X</kbd></dt><dd>Map, respawn, cancel job</dd>
         <dt><kbd>F</kbd> <kbd>G</kbd> <kbd>P</kbd></dt><dd>Pollution, graphics, pause</dd>
@@ -149,6 +152,7 @@
 <script src="js/18-hud.js"></script>
 <script src="js/19-audio.js"></script>
 <script src="js/20-dialogs.js"></script>
+<script src="js/20b-gaali.js"></script>
 <script src="js/21-carjack.js"></script>
 <script src="js/22-five-star.js"></script>
 <script src="js/23-vehicle-systems.js"></script>

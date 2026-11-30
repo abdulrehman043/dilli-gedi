@@ -43,6 +43,7 @@ css/style.css       all styles, including the phone layout (body.touch, @media r
 js/01-core.js  …    game code, one file per system, loaded in number order
 js/27-main.js       the main loop (always loads last)
 tools/check.js      health check: syntax, script list, load order
+tools/gen-gaali.py  makes the street-abuse voices (audio/gaali/*.mp3 + manifest.json + the list in js/20b-gaali.js) with edge-tts
 ```
 
 | File | What lives there |
@@ -70,7 +71,8 @@ tools/check.js      health check: syntax, script list, load order
 | `17-player` | keyboard input, walking, driving, enter/exit, respawn |
 | `18-hud` | camera, HUD, `toast()`, `hintFlash()`, minimap drawing |
 | `19-audio` | Web Audio engine `Snd` (horn, siren, crashes, blips) |
-| `20-dialogs` | `openDialog()`, speech bubbles `say()`, street abuse lines (`ABUSE`, clean-language toggle) |
+| `20-dialogs` | `openDialog()`, speech bubbles `say()`, `shoutAt()` and the text-only abuse lines (`ABUSE`, `MILD`) |
+| `20b-gaali` | NPC gaali with voices: Gaali Full / Mild / Off and Voices On / Off, `gaaliSay()`, horn and police triggers |
 | `21-carjack` | throwing drivers out of vehicles |
 | `22-five-star` | police bikes, roadblocks, challan or chai-paani bribe |
 | `23-vehicle-systems` | damage, petrol, lights, skid marks, stalls (`nearStall`, `useStall`) |

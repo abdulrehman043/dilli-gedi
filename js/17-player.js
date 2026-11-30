@@ -27,6 +27,7 @@ function onAction(c) {
   if (c === 'KeyQ') { nextRadio(); return; }
   if (state !== STATE.PLAYING) return;
   if (pl.dead > 0) return;
+  if (c === 'KeyH') { gaaliHorn(); return; }
   if (c === 'KeyC') { meleeKey(); return; }
   if (c === 'KeyE') enterExit();
   else if (c === 'KeyR') respawn();

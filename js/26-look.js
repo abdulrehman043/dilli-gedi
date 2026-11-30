@@ -54,6 +54,7 @@ function updateExtras(dt) {
   updateSnatch(dt);
   updateSutta(dt);
   updateMelee(dt);
+  updateGaali(dt);
   updateMomos(dt);
   updateRoadblocks(dt);
   updateServices(dt);

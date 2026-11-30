@@ -66,22 +66,20 @@ const ABUSE = ['Behenchod!', 'Teri maa ka bhosda!', 'Abe saale, gaadi chhod!', '
 const MILD = ['Andha hai kya?', 'Baap ka road samjha hai kya?', 'Ruk, abhi police bulata hoon!', 'Abe oye, dekh ke chala!', 'Arre bhai, yeh kya tareeka hai?', 'Pagal hai kya?', 'Hadd hai yaar!', 'Gaadi chhod, meri hai!'];
 const KIDLINES = ['Bhaiya, dheere chalao!', 'Uncle, dekh ke!'];
 let cleanLang = false, abuseCd = 0;
-function toggleClean() {
-  cleanLang = !cleanLang;
-  const b = $('cleanBtn');
-  if (b) b.textContent = cleanLang ? 'Clean language: on' : 'Clean language: off';
-}
+function toggleClean() { cycleGaali(); }        // the pause-menu button now cycles Gaali: Full / Mild / Off (20b-gaali.js)
 function stareAt(x, z) {
   for (const p of peds) {
     if (p.dog) continue;
     if (Math.abs(p.x - x) < 15 && Math.abs(p.z - z) < 15) { p.stareT = 3 + Math.random() * 2.5; p.sx = x; p.sz = z; p.film = Math.random() < 0.3; }
   }
 }
-function shoutAt(obj, force) {
+function shoutAt(obj, force, sit) {       // sit: crash (default), honk, punch, steal, carjack or cop (see 20b-gaali.js)
   if (abuseCd > 0 && !force) return;
   abuseCd = 1.4;
   const kid = obj.fig && obj.fig.P && obj.fig.P.small;
-  say(obj, kid ? rpick(KIDLINES) : rpick(cleanLang ? MILD : ABUSE), 2.8);
-  Snd.shout(clamp(1 - hyp(obj.x - pl.x, obj.z - pl.z) / 40, 0.15, 1), kid ? 1.6 : 1);
+  if (kid) { say(obj, rpick(KIDLINES), 2.8); Snd.shout(clamp(1 - hyp(obj.x - pl.x, obj.z - pl.z) / 40, 0.15, 1), 1.6); stareAt(obj.x, obj.z); return; }
+  if (typeof gaaliSay === 'function' && typeof GAALI_DATA !== 'undefined') { gaaliSay(sit || 'crash', obj); stareAt(obj.x, obj.z); return; }
+  say(obj, rpick(cleanLang ? MILD : ABUSE), 2.8);       // fallback: the text-only lines
+  Snd.shout(clamp(1 - hyp(obj.x - pl.x, obj.z - pl.z) / 40, 0.15, 1), 1);
   stareAt(obj.x, obj.z);
 }

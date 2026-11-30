@@ -47,14 +47,14 @@ function shopSteal(s) {
   closeDialog();
   s.refuseT = gameT + 60;
   if (Math.random() < 0.6) { giveItem(it); hintFlash('Chupke se utha liya!'); Snd.blip('ok'); }
-  else { say(s.keeper, 'Chor! Pakdo isko!', 3.2); addWanted(1); }
+  else { gaaliSay('steal', s.keeper); addWanted(1); }
 }
 function shopRob(s) {
   if (gameT < s.tillT) { shopMenu(s, 'The till is empty. Come back in a few minutes.'); return; }
   closeDialog();
   const cash = 200 + Math.floor(Math.random() * 601);
   money += cash; s.tillT = gameT + 180; s.refuseT = gameT + 60;
-  say(s.keeper, 'Mera gallaa! Police ko bulao!', 3.2);
+  gaaliSay('steal', s.keeper);
   toast('You took ₹' + cash, 'Run before the police come.', 'bad', 2.6);
   addWanted(2);
 }

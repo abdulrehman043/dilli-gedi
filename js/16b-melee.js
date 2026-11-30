@@ -15,9 +15,6 @@ const M_REACH = 1.6, M_KICK_REACH = 1.9, M_ARC = 0.85, M_SCAN = 20;
 let atk = null, atkCd = 0, crimeCd = 0, punchN = 0, hpShown = -1, footShown = true;
 const melCops = [];                         // live constable actors (hit or provoked)
 const hpFillEl = $('pHpFill'), hpBoxEl = $('pHp'), wastedEl = $('wasted');
-const VICTIM_LINES = ['Arre! Kya kar raha hai?', 'Oye, haath kyun uthaya?', 'Aaah! Meri kamar!', 'Pagal hai kya?', 'Police ko bulao!', 'Bhai, galti ho gayi kya?'];
-const VICTIM_ABUSE = ['Abe saale, maar kyun raha hai?', 'Teri toh!', 'Oye, haath kyun uthaya?', 'Police ko bulao!'];
-const COP_LINES = ['Oye! Police pe haath uthata hai?', 'Ruk ja, abhi batata hoon!'];
 
 document.body.classList.add('onfoot');       // touch buttons: Run and Punch on foot, Horn and Drift in a vehicle (css/style.css)
 function healPlayer(n) { pl.hp = Math.min(100, pl.hp + n); }
@@ -103,7 +100,7 @@ function meleeHit(a, kick) {
   if (kick) Snd.kick(1); else Snd.punch(1);
   Snd.bonk();
   shake = Math.min(1, shake + (kick ? 0.12 : 0.06));
-  if (m.sayCd <= 0) { m.sayCd = 2.4; say(a, a.cop ? rpick(COP_LINES) : rpick(cleanLang ? VICTIM_LINES : VICTIM_LINES.concat(VICTIM_ABUSE)), 2.2); }
+  if (m.sayCd <= 0) { m.sayCd = 2.4; gaaliSay(a.cop ? 'cop' : 'punch', a); }
   stareAt(a.x, a.z);
   // the law
   if (crimeCd <= 0) {
@@ -283,7 +280,7 @@ function updateMelee(dt) {
       const a = copActorOf(c);
       if (a.mel) continue;
       a.mel = { st: 'fight', t: 0, dmg: 0, vx: 0, vz: 0, fight: true, atkT: 0.6, swing: 0, downT: 1, ko: false, dropped: true, sayCd: 0, stareCd: 0 };
-      activateCop(a); say(a, rpick(COP_LINES), 2.4);
+      activateCop(a); gaaliSay('cop', a);
     }
   }
   updateCash(dt);

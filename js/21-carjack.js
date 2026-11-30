@@ -39,7 +39,7 @@ function startSnatch(v) {
   if (heavy) {
     v.resist = (v.resist || 0) + 1;
     if (v.resist < 3) {       // bus and truck drivers shove back; it takes a few tries
-      say(v, rpick(cleanLang ? ['Haath mat laga!', 'Chal hatt!', 'Neeche utar!'] : ['Haath mat laga, saale!', 'Chal hatt!', 'Neeche utar, abhi batata hoon!']), 2.2);
+      gaaliSay('carjack', v);
       Snd.thud(0.8); Snd.shout(0.9, 0.8);
       const dx = pl.x - v.x, dz = pl.z - v.z, d = hyp(dx, dz) || 1;
       stepCircle(pl, dx / d * 1.3, dz / d * 1.3, PR, false);
@@ -112,7 +112,7 @@ function updateSnatch(dt) {
     let sp = 0, face = o.h, lean = 0, armR = null;
     if (o.st === 'pulled') {
       sp = 1.9; lean = Math.sin(o.t * 15) * 0.3;
-      if (o.t <= 0) { o.st = o.mode; o.t = o.mode === 'call' ? 2.6 : (o.mode === 'flee' ? 7 : 12); shoutAt(o, true); }
+      if (o.t <= 0) { o.st = o.mode; o.t = o.mode === 'call' ? 2.6 : (o.mode === 'flee' ? 7 : 12); shoutAt(o, true, 'carjack'); }
     } else if (o.st === 'flee') {
       face = Math.atan2(o.z - tgt.z, o.x - tgt.x); sp = 6.4;
       if (o.t <= 0) o.life = 0;
@@ -126,7 +126,7 @@ function updateSnatch(dt) {
           o.hitT = 0.6; o.punch = 0.3;
           Snd.thud(clamp(1 - hyp(o.x - tgt.x, o.z - tgt.z) / 30, 0.2, 1));
           damageVeh(o.veh, o.st === 'fight' ? 5 : 3);
-          if (Math.random() < 0.3) shoutAt(o, true);
+          if (Math.random() < 0.3) shoutAt(o, true, 'carjack');
         }
       }
       if (o.punch > 0) armR = 1.6;

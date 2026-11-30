@@ -6,6 +6,7 @@
 const Snd = {
   ctx: null, master: null,
   init() {
+    if (typeof gaaliUnlock === 'function') gaaliUnlock();      // street-abuse voices may only play after the Play tap (20b-gaali.js)
     if (this.ctx) { try { if (this.ctx.state === 'suspended') this.ctx.resume(); } catch (e) { /* ignore */ } return; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
@@ -38,7 +39,7 @@ const Snd = {
     } catch (e) { this.ctx = null; }
   },
   _set(param, val, tc) { if (this.ctx && isFinite(val)) { try { param.setTargetAtTime(val, this.ctx.currentTime, tc || 0.06); } catch (e) { /* ignore */ } } },
-  setPaused(p) { if (this.ctx) this._set(this.master.gain, p ? 0 : 0.55, 0.05); },
+  setPaused(p) { if (p && typeof gaaliStop === 'function') gaaliStop(); if (this.ctx) this._set(this.master.gain, p ? 0 : 0.55, 0.05); },
   update() {
     if (!this.ctx) return;
     const v = pl.vehicle;
