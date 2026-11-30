@@ -23,7 +23,7 @@ function onAction(c) {
   if (c === 'KeyM') { toggleMap(); return; }
   if (c === 'KeyF') { toggleSmog(); return; }
   if (c === 'KeyG') { toggleQuality(); return; }
-  if (c === 'KeyV') { camView = (camView + 1) % 3; hintFlash(['Camera: chase', 'Camera: far', 'Camera: bonnet'][camView]); return; }
+  if (c === 'KeyV') { camView = (camView + 1) % 4; if (camView === 3 && pl.vehicle) camView = 0; hintFlash(['Camera: chase', 'Camera: far', 'Camera: bonnet', 'Camera: selfie (see your face)'][camView]); return; }
   if (c === 'KeyQ') { nextRadio(); return; }
   if (state !== STATE.PLAYING) return;
   if (pl.dead > 0) return;

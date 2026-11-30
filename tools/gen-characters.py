@@ -7,8 +7,12 @@ Voices: 'e' = en-IN-NeerjaNeural (English-heavy lines: the posh Indian-English a
 File names: <id>_<situation>_<n>.mp3, with _m before .mp3 for lines with no swear word (Gaali: Mild uses only these).
 If audio/chars/own/<id>_<situation>_<n>[_m].m4a exists (your own recording) the manifest points the game at that file instead.
 """
-import asyncio, json, os, re, sys
+import asyncio, json, math, os, re, struct, subprocess, sys, tempfile, wave
 import edge_tts
+try:
+    import lameenc          # pip install lameenc: used to re-encode after raising the volume (edge-tts voices come out quiet)
+except ImportError:
+    lameenc = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'audio', 'chars')
@@ -125,10 +129,29 @@ LINES = {
 def fname(cid, sit, n, mild):
     return '%s_%s_%d%s.mp3' % (cid, sit, n, '_m' if mild else '')
 
+def loudness_fix(path, target_rms=0.19):
+    """edge-tts output is quiet (about -22 dBFS) next to the game's engines and horns. Decode with afconvert (macOS), lift the
+    level to a target RMS, soft-limit the peaks (so nothing clips) and re-encode as a 48 kbps mono mp3 of the same size."""
+    if lameenc is None:
+        print('lameenc missing: volume not raised for', path); return
+    wav = tempfile.mktemp(suffix='.wav')
+    subprocess.run(['afconvert', '-f', 'WAVE', '-d', 'LEI16', path, wav], check=True)
+    w = wave.open(wav); rate, ch, n = w.getframerate(), w.getnchannels(), w.getnframes(); raw = w.readframes(n); w.close(); os.remove(wav)
+    xs = struct.unpack('<%dh' % (len(raw) // 2), raw)
+    rms = math.sqrt(sum(x * x for x in xs) / max(1, len(xs))) / 32768 or 1e-6
+    g = min(4.0, target_rms / rms)
+    def lim(v):
+        a = abs(v)
+        return v if a < 0.7 else math.copysign(0.7 + 0.28 * math.tanh((a - 0.7) / 0.28), v)
+    out = struct.pack('<%dh' % len(xs), *[int(max(-1, min(1, lim(x / 32768 * g))) * 32767) for x in xs])
+    enc = lameenc.Encoder(); enc.set_bit_rate(48); enc.set_in_sample_rate(rate); enc.set_channels(ch); enc.set_quality(2)
+    open(path, 'wb').write(enc.encode(out) + enc.flush())
+
 async def make(cid, sit, n, line):
     v, mild, shown, spoken, rate, pitch = line
     path = os.path.join(OUT, fname(cid, sit, n, mild))
     await edge_tts.Communicate(spoken, VOICE[v], rate='%+d%%' % rate, pitch='%+dHz' % pitch, volume='+15%').save(path)
+    loudness_fix(path)
     return os.path.getsize(path)
 
 async def main(only):

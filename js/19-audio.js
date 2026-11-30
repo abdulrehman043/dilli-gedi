@@ -39,7 +39,8 @@ const Snd = {
     } catch (e) { this.ctx = null; }
   },
   _set(param, val, tc) { if (this.ctx && isFinite(val)) { try { param.setTargetAtTime(val, this.ctx.currentTime, tc || 0.06); } catch (e) { /* ignore */ } } },
-  setPaused(p) { if (p && typeof gaaliStop === 'function') gaaliStop(); if (this.ctx) this._set(this.master.gain, p ? 0 : 0.55, 0.05); },
+  setPaused(p) { if (p && typeof gaaliStop === 'function') gaaliStop(); if (this.ctx) this._set(this.master.gain, p ? 0 : (this.ducked ? 0.2 : 0.55), 0.05); },
+  duck(on) { this.ducked = on; if (this.ctx && state === STATE.PLAYING) this._set(this.master.gain, on ? 0.2 : 0.55, 0.08); },      // street noise drops while someone speaks so the voice is heard
   update() {
     if (!this.ctx) return;
     const v = pl.vehicle;

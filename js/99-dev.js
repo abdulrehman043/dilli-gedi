@@ -4,7 +4,7 @@
 //   ?shot=1            start the game straight away (skip the menu)
 //   &x=..&z=..&h=..    put the player at this spot, facing h (radians)
 //   &tod=13.5          time of day in hours
-//   &cam=0|1|2         camera: chase, far, bonnet
+//   &cam=0|1|2|3       camera: chase, far, bonnet, selfie (front view of the player)
 //   &melee=punch|kick|wasted  stage a fight (needs peds near the player, e.g. x=2&z=240)
 //   &pause=1           open the pause menu
 //   &char=shanaya      play as that character

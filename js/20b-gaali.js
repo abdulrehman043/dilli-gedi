@@ -24,24 +24,26 @@ cleanLang = gaaliMode !== 'full';              // the older text-only code still
 const gaaliEl = new Audio();
 gaaliEl.preload = 'auto';
 const GAALI_SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
-let gaaliReady = false, gaaliPlaying = false, gaaliSafe = 0, gaaliHornT = 0, gaaliCopT = 0, gaaliCheckT = 0;
+let gaaliLastErr = '', gaaliReady = false, gaaliPlaying = false, gaaliSafe = 0, gaaliHornT = 0, gaaliCopT = 0, gaaliCheckT = 0;
 
 function gaaliUnlock() {                        // called from Snd.init() inside the Play click: lets later programmatic plays through on phones
   if (gaaliReady) return;
   gaaliReady = true;
   try { gaaliEl.src = GAALI_SILENT; gaaliEl.volume = 0; const p = gaaliEl.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
 }
-function gaaliStop() { try { gaaliEl.pause(); } catch (e) { /* ignore */ } gaaliPlaying = false; }
+function gaaliEnd() { gaaliPlaying = false; Snd.duck(false); }
+function gaaliStop() { try { gaaliEl.pause(); } catch (e) { /* ignore */ } gaaliEnd(); }
 function gaaliPlay(file, vol) {
   if (!voicesOn || !gaaliReady || !Snd.ctx || state !== STATE.PLAYING) return false;
   if (gaaliPlaying && performance.now() < gaaliSafe) return false;          // one voice at a time
   try {
-    gaaliEl.onended = () => { gaaliPlaying = false; };
-    gaaliEl.onerror = () => { gaaliPlaying = false; };
-    gaaliEl.src = file.indexOf('/') >= 0 ? file : 'audio/gaali/' + file;      // a bare name is a gaali file; other voices pass a full path gaaliEl.volume = clamp(vol, 0, 1);
-    gaaliPlaying = true; gaaliSafe = performance.now() + 7000;
+    gaaliEl.onended = gaaliEnd;
+    gaaliEl.onerror = gaaliEnd;
+    gaaliEl.src = file.indexOf('/') >= 0 ? file : 'audio/gaali/' + file;      // a bare name is a gaali file; other voices pass a full path
+    gaaliEl.volume = clamp(vol, 0, 1);
+    gaaliPlaying = true; gaaliSafe = performance.now() + 7000; Snd.duck(true);
     const p = gaaliEl.play();
-    if (p && p.catch) p.catch(() => { gaaliPlaying = false; });
+    if (p && p.catch) p.catch((e) => { gaaliEnd(); gaaliLastErr = e && e.name; });
     return true;
   } catch (e) { gaaliPlaying = false; return false; }
 }

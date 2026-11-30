@@ -70,7 +70,11 @@ function charPickerRefresh() {
   for (const id of Object.keys(CHARACTERS)) {
     const C = CHARACTERS[id], b = document.createElement('button');
     b.type = 'button'; b.className = 'ccard' + (id === curChar ? ' on' : '');
-    for (const [cls, txt] of [['cnm', C.name], ['car', C.area], ['ctg', C.tagline]]) { const s = document.createElement('span'); s.className = cls; s.textContent = txt; b.appendChild(s); }
+    const face = document.createElement('canvas'); face.width = 44; face.height = 44; face.className = 'cface';      // her painted face from the people atlas
+    try { face.getContext('2d').drawImage(texPeople.image, C.preset.face * CS, 0, CS, CS, 0, 0, 44, 44); } catch (e) { /* no face image: leave it blank */ }
+    b.appendChild(face);
+    const txt = document.createElement('div'); txt.className = 'cbody'; b.appendChild(txt);
+    for (const [cls, t] of [['cnm', C.name], ['car', C.area], ['ctg', C.tagline]]) { const s = document.createElement('span'); s.className = cls; s.textContent = t; txt.appendChild(s); }
     b.addEventListener('click', () => setCharacter(id));
     box.appendChild(b);
   }

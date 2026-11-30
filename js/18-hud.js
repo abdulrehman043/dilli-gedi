@@ -43,8 +43,9 @@ function updateCamera(dt) {
       return;
     }
     D = 2.6; Hrel = 0.7;
-  }
-  camYaw = camSnap ? e.h : lerpAngle(camYaw, e.h, damp(v ? 3.5 : 4.5, dt));
+  } else if (camView === 3 && !v) { D = 1.75; Hrel = 0.1; }       // selfie view (V): the camera is in front, so you can see your face
+  const yawTo = (camView === 3 && !v) ? e.h + PI : e.h;
+  camYaw = camSnap ? yawTo : lerpAngle(camYaw, yawTo, damp(v ? 3.5 : 4.5, dt));
   const full = Math.sqrt(D * D + Hrel * Hrel);
   const dx = -Math.cos(camYaw) * D / full, dy = Hrel / full, dz = -Math.sin(camYaw) * D / full;
   let clear = full;
