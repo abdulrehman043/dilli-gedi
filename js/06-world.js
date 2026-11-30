@@ -412,6 +412,7 @@ for (const s of [-1, 1]) {
   const front = s > 0 ? 'W' : 'E';
   for (let z = 190; z + 5 <= 369; z += 5) {
     if (z < 222 && z + 5 > 198) continue;                     // keep the z=210 crossing clear
+    if (isShopSlot(s, z)) continue;                           // a walk-in shop is built here instead (07b-shop-interiors.js)
     const x0 = s > 0 ? 9.2 : -13.2;
     building(x0, x0 + 4, z, z + 5, rr(3.1, 3.6), pick(STALLC), { fronts: [front], shop: true, sign: 0, parapet: false, map: 5 });
   }
