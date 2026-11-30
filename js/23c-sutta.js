@@ -86,13 +86,14 @@ function chaiMenu(s, note) {
   const vendor = { x: s[0], z: s[1] };
   const chai = () => {
     if (money < s[3]) { Snd.blip('bad'); chaiMenu(s, 'Chai costs ₹' + s[3] + '. You have only ₹' + money + '.'); return; }
-    money -= s[3]; pl.stam = 100; pl.boost = 25; healPlayer(10); Snd.blip('ok'); closeDialog();
+    money -= s[3]; healPlayer(10); Snd.blip('ok'); closeDialog();
+    if (drinkHalf()) { pl.stam = clamp(pl.stam + 50, 0, 100); pl.boost = Math.max(pl.boost, 12); } else { pl.stam = 100; pl.boost = 25; }      // Faizu gets half from drinks
     say(vendor, 'Garam chai, bhaiya!', 2.4, 2.0); hintFlash('Chai: ₹' + s[3] + '. You feel ready to run.');
   };
   const sut = (b, combo) => () => {
     if (money < b.p) { Snd.blip('bad'); chaiMenu(s, b.n + ' costs ₹' + b.p + '. You have only ₹' + money + '.'); return; }
     money -= b.p; Snd.blip('ok'); closeDialog();
-    if (combo) { pl.stam = 100; pl.boost = 25; healPlayer(10); }
+    if (combo) { if (drinkHalf()) pl.stam = clamp(pl.stam + 50, 0, 100); else { pl.stam = 100; pl.boost = 25; } healPlayer(10); }
     smokeSutta({ st: SUTTA_STAM }); suttaBought(b, vendor);
   };
   const btns = [{ label: 'Chai ₹' + s[3], fn: chai }];

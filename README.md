@@ -64,7 +64,7 @@ tools/gen-gaali.py  makes the street-abuse voices (audio/gaali/*.mp3 + manifest.
 | `10-people-models` | low-poly humans (`makeFigure`, `PRESETS`) |
 | `11-vehicles` | vehicle types (`VT`) and models, parked vehicles |
 | `12-people` | player and pedestrians (`peds`, `updatePeds`) |
-| `12b-characters` | playable characters (Dilli Boy, Shanaya): picker, stats, voice lines, itchy fingers, followers |
+| `12b-characters` | playable characters (Dilli Boy, Shanaya, Monu Bhati, Faizu Blade): picker, stats, voice lines, itchy fingers, followers, Gussa, blade, triple riding |
 | `13-traffic` | traffic lanes and AI |
 | `14-police` | `money`, `wanted`, `addWanted()`, police chase |
 | `15-missions` | fares, parcels, Outer Circle race |

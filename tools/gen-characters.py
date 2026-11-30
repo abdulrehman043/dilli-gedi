@@ -2,8 +2,9 @@
 """Generate the playable characters' voice lines (audio/chars/<id>_<situation>_<n>.mp3), audio/chars/manifest.json and the
 copy of the list in js/12b-characters.js (CHAR_DATA).   Modelled on tools/gen-gaali.py.
 
-Needs edge-tts:  python3 -m venv venv && venv/bin/pip install edge-tts   then   venv/bin/python tools/gen-characters.py [situation ...]
-Voices: 'e' = en-IN-NeerjaNeural (English-heavy lines: the posh Indian-English accent), 'h' = hi-IN-SwaraNeural (Hindi-heavy lines, Devanagari text).
+Needs edge-tts:  python3 -m venv venv && venv/bin/pip install edge-tts   then   venv/bin/python tools/gen-characters.py [situation | character | character:situation ...]
+Voices: 'e' = en-IN-NeerjaNeural (English-heavy lines: the posh Indian-English accent), 'h' = hi-IN-SwaraNeural (Hindi-heavy lines, Devanagari text),
+'m' = hi-IN-MadhurNeural (Monu: deeper, louder and faster; Devanagari text, pitch -6 to -14 Hz, rate +20 to +35%).
 File names: <id>_<situation>_<n>.mp3, with _m before .mp3 for lines with no swear word (Gaali: Mild uses only these).
 If audio/chars/own/<id>_<situation>_<n>[_m].m4a exists (your own recording) the manifest points the game at that file instead.
 """
@@ -17,7 +18,9 @@ except ImportError:
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'audio', 'chars')
 OWN = os.path.join(OUT, 'own')
-VOICE = {'e': 'en-IN-NeerjaNeural', 'h': 'hi-IN-SwaraNeural'}
+VOICE = {'e': 'en-IN-NeerjaNeural', 'h': 'hi-IN-SwaraNeural', 'm': 'hi-IN-MadhurNeural'}
+VOL = {'e': '+15%', 'h': '+15%', 'm': '+20%'}
+LOUD = {'e': 0.19, 'h': 0.19, 'm': 0.22}      # target RMS after the loudness fix
 
 # character -> situation -> [(voice, mild, shown text, spoken text, rate %, pitch Hz)]
 LINES = {
@@ -123,7 +126,165 @@ LINES = {
     ('e', 1, 'Is that a cow? In the road? I love this city. Wait, no.', 'Is that a cow? In the road? I love this city. Wait, no.', 15, 5),
     ('e', 1, 'Someone take a picture of me. For, like, evidence.', 'Someone take a picture of me. For, like, evidence.', 9, 5),
   ],
- }
+ },
+ 'monu': {
+  # he punches first, Gussa fills, or he answers an NPC who swore at him
+  'fight': [
+    ('m', 0, 'Bahut bol raha hai beti chod ke, maarun ke?', 'बहुत बोल रहा है बेटी चोद के, मारूँ के?', 28, -10),
+    ('m', 1, 'Tanne pata bhi hai main kaun hu? Noida ka Monu!', 'तन्ने पता भी है मैं कौन हूँ? नोएडा का मोनू!', 30, -12),
+    ('m', 1, 'Ek rapta maarunga, seedha Greater Noida pahunchega.', 'एक रपटा मारूँगा, सीधा ग्रेटर नोएडा पहुँचेगा।', 26, -8),
+    ('m', 0, 'Oye beti chod ke, aankh neeche rakh, warna phod dunga!', 'ओए बेटी चोद के, आँख नीचे रख, वरना फोड़ दूँगा!', 32, -12),
+    ('m', 0, 'Abe madarchod, ek baar aur ghoor ke dekh!', 'अबे मादरचोद, एक बार और घूर के देख!', 30, -10),
+    ('m', 1, 'Oye! Tu ruk ja, aaj tanne sabak sikhaunga!', 'ओए! तू रुक जा, आज तन्ने सबक सिखाऊँगा!', 30, -11),
+    ('m', 0, 'Teri aukaat kya se, bhosdike? Aaja saamne!', 'तेरी औकात क्या से, भोसड़ीके? आजा सामने!', 28, -9),
+  ],
+  # landing punches
+  'hit': [
+    ('m', 0, 'Le beti chod ke!', 'ले बेटी चोद के!', 32, -12),
+    ('m', 1, 'Aur bol, aur bol ab!', 'और बोल, और बोल अब!', 30, -10),
+    ('m', 0, 'Ye le madarchod, ab bol!', 'ये ले मादरचोद, अब बोल!', 32, -12),
+    ('m', 1, 'Lag gai? Aur chahiye?', 'लग गई? और चाहिए?', 28, -8),
+    ('m', 0, 'Kaha tha na bhosdike, mat chhed mujhe!', 'कहा था ना भोसड़ीके, मत छेड़ मुझे!', 30, -11),
+  ],
+  # honking, or driving fast
+  'honk': [
+    ('m', 0, 'Hat ja beti chod ke, Monu ki gaadi aa ri se!', 'हट जा बेटी चोद के, मोनू की गाड़ी आ री से!', 30, -12),
+    ('m', 1, 'Saamne se hat, warna chadha dunga.', 'सामने से हट, वरना चढ़ा दूँगा।', 28, -10),
+    ('m', 0, 'Abe hat ja madarchod, brake na lagte mere!', 'अबे हट जा मादरचोद, ब्रेक न लगते मेरे!', 32, -12),
+    ('m', 1, 'Oye! Side de, Scorpio aa ri se!', 'ओए! साइड दे, स्कॉर्पियो आ री से!', 30, -10),
+    ('m', 0, 'Bhosdike, horn na sunta kya? Hat ja!', 'भोसड़ीके, हॉर्न न सुनता क्या? हट जा!', 30, -11),
+  ],
+  # a crash
+  'crash': [
+    ('m', 1, 'Gaadi pe Noida likha na dikhta tanne?', 'गाड़ी पे नोएडा लिखा ना दिखता तन्ने?', 28, -10),
+    ('m', 0, 'Beti chod ke, meri Scorpio pe kharonch aa gayi!', 'बेटी चोद के, मेरी स्कॉर्पियो पे खरोंच आ गई!', 30, -12),
+    ('m', 0, 'Madarchod, dekh ke na chala sake kya?', 'मादरचोद, देख के ना चला सके क्या?', 28, -10),
+    ('m', 1, 'Oye! Gaadi ka bumper tera baap dega kya?', 'ओए! गाड़ी का बम्पर तेरा बाप देगा क्या?', 30, -11),
+    ('m', 1, 'Abe, andhe ho rahe ho kya? Dekh ke chala!', 'अबे, अंधे हो रहे हो क्या? देख के चला!', 28, -9),
+  ],
+  # police after him (wanted 1 or more)
+  'cop': [
+    ('m', 1, 'Thaane mein mere chacha baithe hain, phone kar le.', 'थाने में मेरे चाचा बैठे हैं, फोन कर ले।', 26, -8),
+    ('m', 1, 'Challan? Bhai tu jaane na mainne?', 'चालान? भाई तू जाने ना मैन्ने?', 28, -9),
+    ('m', 0, 'Beti chod ke, tu naya aaya se kya thaane mein?', 'बेटी चोद के, तू नया आया से क्या थाने में?', 30, -12),
+    ('m', 0, 'Abe bhosdike, chacha ko phone laga, abhi batata hoon!', 'अबे भोसड़ीके, चाचा को फोन लगा, अभी बताता हूँ!', 30, -11),
+    ('m', 1, 'Hawaldar sahab, Monu se panga mat lena.', 'हवलदार साहब, मोनू से पंगा मत लेना।', 26, -9),
+  ],
+  # a steal that failed
+  'steal': [
+    ('m', 1, 'Ke dekh raha se? Paise baad mein de dunga.', 'के देख रहा से? पैसे बाद में दे दूँगा।', 28, -10),
+    ('m', 0, 'Beti chod ke, chor na hu main, udhaar se ye!', 'बेटी चोद के, चोर ना हूँ मैं, उधार से ये!', 30, -12),
+    ('m', 1, 'Oye! Haath chhod, paise main kal de dunga na!', 'ओए! हाथ छोड़, पैसे मैं कल दे दूँगा ना!', 28, -9),
+    ('m', 0, 'Abe madarchod, chilla mat, paise de dunga!', 'अबे मादरचोद, चिल्ला मत, पैसे दे दूँगा!', 30, -11),
+  ],
+  # hurt, or wasted
+  'hurt': [
+    ('m', 0, 'Aaj chhod diya, kal poora gaon leke aaunga beti chod ke.', 'आज छोड़ दिया, कल पूरा गाँव लेके आऊँगा बेटी चोद के।', 28, -12),
+    ('m', 1, 'Aaj chhod diya, kal poora gaon leke aaunga.', 'आज छोड़ दिया, कल पूरा गाँव लेके आऊँगा।', 26, -9),
+    ('m', 0, 'Bhosdike, peeche se maara? Mard hai toh saamne aa!', 'भोसड़ीके, पीछे से मारा? मर्द है तो सामने आ!', 30, -11),
+    ('m', 1, 'Ruk ja, mere chacha ko phone karta hu abhi!', 'रुक जा, मेरे चाचा को फोन करता हूँ अभी!', 28, -10),
+    ('m', 0, 'Madarchod, meri chain ko haath mat lagana!', 'मादरचोद, मेरी चेन को हाथ मत लगाना!', 30, -12),
+  ],
+  # every minute or so while he walks
+  'idle': [
+    ('m', 1, 'Aaj kisi ne aankh na dikhai, bore ho ra hu.', 'आज किसी ने आँख ना दिखाई, बोर हो रा हूँ।', 22, -7),
+    ('m', 1, 'Bhai ek kadak chai, aur sutta bhi.', 'भाई एक कड़क चाय, और सुट्टा भी।', 22, -7),
+    ('m', 0, 'Beti chod ke, Delhi mein traffic hi bahut se!', 'बेटी चोद के, दिल्ली में ट्रैफिक ही बहुत से!', 26, -10),
+    ('m', 1, 'Scorpio ko aaj chamkana se, shaam ko gaon jaana se.', 'स्कॉर्पियो को आज चमकाना से, शाम को गाँव जाना से।', 24, -8),
+    ('m', 0, 'Abe oye, koi lad lo mere se, bore ho gaya bhosdike!', 'अबे ओए, कोई लड़ लो मेरे से, बोर हो गया भोसड़ीके!', 28, -11),
+  ],
+ },
+ 'faizu': {
+  # a threat before the first hit (also his answer to an NPC who swore at him)
+  'fight': [
+    ('m', 1, 'Blade maar dunga, samjha?', 'ब्लेड मार दूँगा, समझा?', 34, 10),
+    ('m', 1, 'Cheere padenge tere, bhaaai!', 'चीरे पड़ेंगे तेरे, भाआआई!', 34, 11),
+    ('m', 1, 'Seelampur aa jaiyo, wahin bataunga.', 'सीलमपुर आ जइयो, वहीं बताऊँगा।', 32, 9),
+    ('m', 1, 'Bhai ko jaanta nahi tu? Faizu naam hai, yaad rakhiyo.', 'भाई को जानता नहीं तू? फ़ैज़ू नाम है, याद रखियो।', 34, 10),
+    ('m', 0, 'Blade maar dunga bhosdike, samjha?', 'ब्लेड मार दूँगा भोसड़ीके, समझा?', 36, 12),
+    ('m', 0, 'Cheere padenge tere, teri maa ki, bhaaai!', 'चीरे पड़ेंगे तेरे, तेरी माँ की, भाआआई!', 36, 12),
+    ('m', 0, 'Seelampur aa jaiyo behn chod, wahin bataunga!', 'सीलमपुर आ जइयो बहन चोद, वहीं बताऊँगा!', 34, 11),
+    ('m', 0, 'Bhai ko jaanta nahi tu bhosdike? Faizu naam hai, yaad rakhiyo!', 'भाई को जानता नहीं तू भोसड़ीके? फ़ैज़ू नाम है, याद रखियो!', 36, 12),
+    ('m', 1, 'Oye! Tera aaj band baja dunga, bhai!', 'ओए! तेरा आज बैंड बजा दूँगा, भाई!', 35, 10),
+    ('m', 0, 'Abe teri maa ki, aaja saamne, bhaaai!', 'अबे तेरी माँ की, आजा सामने, भाआआई!', 36, 12),
+  ],
+  # landing punches
+  'hit': [
+    ('m', 1, 'Le! Aur bol ab!', 'ले! और बोल अब!', 36, 12),
+    ('m', 1, 'Bola tha na, cheere padenge!', 'बोला था ना, चीरे पड़ेंगे!', 35, 11),
+    ('m', 0, 'Le bhosdike, aur bol ab!', 'ले भोसड़ीके, और बोल अब!', 38, 12),
+    ('m', 0, 'Teri maa ki, bola tha na, cheere padenge!', 'तेरी माँ की, बोला था ना, चीरे पड़ेंगे!', 36, 12),
+    ('m', 1, 'Ek aur le bhaaai, ek aur!', 'एक और ले भाआआई, एक और!', 36, 11),
+  ],
+  # hp below 40%: he backs off (and runs)
+  'backoff': [
+    ('m', 1, 'Theek hai theek hai bhai, kal milta hu!', 'ठीक है ठीक है भाई, कल मिलता हूँ!', 36, 12),
+    ('m', 1, 'Abhi mood nahi hai, jaane de.', 'अभी मूड नहीं है, जाने दे।', 32, 10),
+    ('m', 1, 'Bhaag Faizu bhaag!', 'भाग फ़ैज़ू भाग!', 38, 13),
+    ('m', 1, 'Chal na bhai, aaj chhod de, kal dekhunga.', 'चल ना भाई, आज छोड़ दे, कल देखूँगा।', 34, 11),
+    ('m', 0, 'Teri maa ki, bhaag Faizu bhaag!', 'तेरी माँ की, भाग फ़ैज़ू भाग!', 38, 13),
+  ],
+  # drinking Fanta
+  'fanta': [
+    ('m', 1, 'Feeeenta piyunga, paise tu dega.', 'फ़ीईईंटा पियूँगा, पैसे तू देगा।', 32, 10),
+    ('m', 1, 'Fanta ke bina toh blade bhi nahi chalta.', 'फैंटा के बिना तो ब्लेड भी नहीं चलता।', 34, 10),
+    ('m', 1, 'Aaah, Fanta, bhaaai, jaan hai!', 'आआह, फैंटा, भाआआई, जान है!', 34, 12),
+    ('m', 1, 'Ek aur Fanta, bhai, thanda thanda!', 'एक और फैंटा, भाई, ठंडा ठंडा!', 35, 11),
+    ('m', 0, 'Teri maa ki, kitni thandi Fanta hai, bhaaai!', 'तेरी माँ की, कितनी ठंडी फैंटा है, भाआआई!', 36, 12),
+  ],
+  # honking, or riding fast
+  'honk': [
+    ('m', 1, 'Side de bhaaai, Faizu aa raha hai!', 'साइड दे भाआआई, फ़ैज़ू आ रहा है!', 36, 11),
+    ('m', 1, 'Hat ja, blade wali bike hai!', 'हट जा, ब्लेड वाली बाइक है!', 34, 10),
+    ('m', 0, 'Hat ja bhosdike, side de!', 'हट जा भोसड़ीके, साइड दे!', 38, 12),
+    ('m', 0, 'Abe behn chod, hat na, bike aa rahi hai!', 'अबे बहन चोद, हट ना, बाइक आ रही है!', 38, 12),
+    ('m', 1, 'Oye! Raasta de, bhaaai, jaldi hai!', 'ओए! रास्ता दे, भाआआई, जल्दी है!', 36, 11),
+  ],
+  # a crash
+  'crash': [
+    ('m', 1, 'Bike pe scratch aaya toh cheere padenge!', 'बाइक पे स्क्रैच आया तो चीरे पड़ेंगे!', 34, 10),
+    ('m', 0, 'Bhosdike, bike dekh ke chala na!', 'भोसड़ीके, बाइक देख के चला ना!', 36, 12),
+    ('m', 0, 'Teri maa ki, meri bike ko thok diya!', 'तेरी माँ की, मेरी बाइक को ठोक दिया!', 36, 12),
+    ('m', 1, 'Abe oye, dekh ke chal bhaaai!', 'अबे ओए, देख के चल भाआआई!', 35, 11),
+    ('m', 1, 'Ye kya kar diya, bhai, mudguard gaya!', 'ये क्या कर दिया, भाई, मडगार्ड गया!', 34, 10),
+  ],
+  # police after him (wanted 1 or more)
+  'cop': [
+    ('m', 1, 'Sir main toh Fanta lene aaya tha!', 'सर मैं तो फैंटा लेने आया था!', 36, 12),
+    ('m', 1, 'Sir bhai ka bhai hu, chhod do na.', 'सर भाई का भाई हूँ, छोड़ दो ना।', 34, 11),
+    ('m', 1, 'Sir sir sir, main toh kuch na kiya!', 'सर सर सर, मैं तो कुछ ना किया!', 36, 12),
+    ('m', 0, 'Aiyo bhosdike, police aa gayi, bhaag!', 'अइयो भोसड़ीके, पुलिस आ गई, भाग!', 38, 13),
+    ('m', 1, 'Aiyo police! Faizu bhaag!', 'अइयो पुलिस! फ़ैज़ू भाग!', 38, 13),
+  ],
+  # a steal that worked
+  'steal': [
+    ('m', 1, 'Bhai ne liya, bhai ka hi tha.', 'भाई ने लिया, भाई का ही था।', 34, 10),
+    ('m', 1, 'Chhoti si cheez hai bhai, hisaab baad mein.', 'छोटी सी चीज़ है भाई, हिसाब बाद में।', 34, 10),
+    ('m', 1, 'Kisi ne dekha toh blade se baat hogi.', 'किसी ने देखा तो ब्लेड से बात होगी।', 34, 11),
+    ('m', 0, 'Bhosdike, bhai ka maal hai, haath mat laga.', 'भोसड़ीके, भाई का माल है, हाथ मत लगा।', 36, 12),
+  ],
+  # hurt, or wasted
+  'hurt': [
+    ('m', 1, 'Blade ghar pe reh gaya tha, warna...', 'ब्लेड घर पे रह गया था, वरना...', 32, 10),
+    ('m', 1, 'Aaj mood kharab hai, kal dekhunga.', 'आज मूड ख़राब है, कल देखूँगा।', 32, 10),
+    ('m', 0, 'Teri maa ki, peeche se maara bhosdike!', 'तेरी माँ की, पीछे से मारा भोसड़ीके!', 36, 12),
+    ('m', 0, 'Behn chod, mera tee phat gaya, naya tha!', 'बहन चोद, मेरा टी फट गया, नया था!', 36, 12),
+    ('m', 1, 'Aiyo, meri kamar, bhaaai!', 'अइयो, मेरी कमर, भाआआई!', 34, 12),
+  ],
+  # every minute or so while he walks
+  'idle': [
+    ('m', 1, 'Koi aankh dikha ke toh dekhe.', 'कोई आँख दिखा के तो देखे।', 30, 9),
+    ('m', 1, 'Ek Fanta mil jaati yaar.', 'एक फैंटा मिल जाती यार।', 28, 9),
+    ('m', 1, 'Bhaaai, aaj bike pe teen log baithenge, maza aayega.', 'भाआआई, आज बाइक पे तीन लोग बैठेंगे, मज़ा आएगा।', 32, 10),
+    ('m', 0, 'Bhosdike, aaj koi pange wala nahi dikha, bore!', 'भोसड़ीके, आज कोई पंगे वाला नहीं दिखा, बोर!', 34, 11),
+    ('m', 1, 'Seelampur mein toh sab darte hain, yahan kisi ko Faizu ka pata hi nahi.', 'सीलमपुर में तो सब डरते हैं, यहाँ किसी को फ़ैज़ू का पता ही नहीं।', 36, 10),
+  ],
+  # a cop shouting at him on a triple-riding bike (the cop's voice, so lower and calmer)
+  'triple': [
+    ('m', 1, 'Teen sawari? Ruk!', 'तीन सवारी? रुक!', 20, -2),
+    ('m', 1, 'Oye! Teen sawari, bike side mein laga!', 'ओए! तीन सवारी, बाइक साइड में लगा!', 18, -4),
+  ],
+ },
 }
 
 def fname(cid, sit, n, mild):
@@ -150,8 +311,8 @@ def loudness_fix(path, target_rms=0.19):
 async def make(cid, sit, n, line):
     v, mild, shown, spoken, rate, pitch = line
     path = os.path.join(OUT, fname(cid, sit, n, mild))
-    await edge_tts.Communicate(spoken, VOICE[v], rate='%+d%%' % rate, pitch='%+dHz' % pitch, volume='+15%').save(path)
-    loudness_fix(path)
+    await edge_tts.Communicate(spoken, VOICE[v], rate='%+d%%' % rate, pitch='%+dHz' % pitch, volume=VOL[v]).save(path)
+    loudness_fix(path, LOUD[v])
     return os.path.getsize(path)
 
 async def main(only):
@@ -167,7 +328,7 @@ async def main(only):
                 own = os.path.join(OWN, f.replace('.mp3', '.m4a'))
                 if os.path.exists(own): entry['own'] = 'audio/chars/own/' + f.replace('.mp3', '.m4a')
                 manifest[cid][sit].append(entry)
-                if only and sit not in only: continue
+                if only and sit not in only and cid not in only and (cid + ':' + sit) not in only: continue
                 for attempt in range(3):
                     try:
                         size = await make(cid, sit, i + 1, l); break

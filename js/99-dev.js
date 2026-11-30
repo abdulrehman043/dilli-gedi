@@ -6,9 +6,10 @@
 //   &tod=13.5          time of day in hours
 //   &cam=0|1|2|3       camera: chase, far, bonnet, selfie (front view of the player)
 //   &melee=punch|kick|wasted  stage a fight (needs peds near the player, e.g. x=2&z=240)
+//   &ride=1            get on the nearest parked vehicle
 //   &pause=1           open the pause menu
 //   &char=shanaya      play as that character
-//   &front=1           camera in front of the player (to see the face)
+//   &front=1|2         camera in front of the player (to see the face) or at its side
 //   &smog=0            pollution off
 //   &hud=0             hide HUD, touch buttons and messages
 //   &touch=1           phone layout (read in js/01-core.js)
@@ -23,7 +24,7 @@
   if (cam !== null) camView = cam;
   if (q.get('char') && CHARACTERS[q.get('char')]) setCharacter(q.get('char'));      // dev: &char=shanaya
   startGame();
-  if (q.get('front') === '1') { const uc = updateCamera; updateCamera = function (dt) { uc(dt); camera.position.set(pl.x + Math.cos(pl.h) * 2.4, Y_ENT + 1.55, pl.z + Math.sin(pl.h) * 2.4); camera.lookAt(pl.x, Y_ENT + 1.45, pl.z); }; }      // dev: look at the player from the front
+  if (q.get('front')) { const side = q.get('front') === '2', uc = updateCamera; updateCamera = function (dt) { uc(dt); const e = pl.vehicle || pl, ex = side ? -Math.sin(e.h) * 3.6 + Math.cos(e.h) * 0.4 : Math.cos(e.h) * 2.4, ez = side ? Math.cos(e.h) * 3.6 + Math.sin(e.h) * 0.4 : Math.sin(e.h) * 2.4; camera.position.set(e.x + ex, Y_ENT + 1.5, e.z + ez); camera.lookAt(e.x, Y_ENT + 1.2, e.z); }; }      // dev: &front=1 looks at the player from the front, &front=2 from the side
   if (q.get('smog') === '0' && smogOn) toggleSmog();
   if (x !== null && z !== null) {
     pl.x = x; pl.z = z;
@@ -52,6 +53,7 @@
       for (let i = 0; i < 12; i++) { gameT += 0.05; updatePeds(0.05); updateMelee(0.05); }
     } else { pl.hp = 0; hurtPlayer(1); }
   }
+  if (q.get('ride') === '1') enterExit();       // dev: get on the nearest parked vehicle (Faizu's bike gets its two pillions a frame later)
   if (q.get('pause') === '1') togglePause();      // dev: open the pause menu for a screenshot
   toastT = 0.01;
   if (q.get('hud') === '0') {

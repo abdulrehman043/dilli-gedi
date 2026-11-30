@@ -6,15 +6,15 @@
 // Shops are built in 07b-shop-interiors.js and used in 23b-shops.js.
 // Prices are rough 2025 Delhi street/market prices (CP and Janpath run a little dearer than the lanes).
 // =====================================================================
-// item: n = name, p = price in rupees, st = stamina it restores (food), inv = true keeps it in the bag, sut = a loose cigarette (lights up, see 23c-sutta.js)
+// item: n = name, p = price in rupees, st = stamina it restores (food), inv = true keeps it in the bag, drink = a drink (Faizu gets only half from drinks, but a full refill from Fanta: 12b-characters.js), sut = a loose cigarette (lights up, see 23c-sutta.js)
 const SHOP_TYPES = {
   kirana: { letter: 'K', col: '#e8892b', board: '#c8691a', rob: true, lines: ['Aur kuch?', 'Le lo bhaiya!'], goods: [0xd9372b, 0xf2c94c, 0x3c8dbc, 0x5aa55a], items: [
-    { n: 'Cold drink', p: 20, st: 25 }, { n: 'Chips', p: 10, st: 12 }, { n: 'Gutka', p: 10, inv: true }, { n: 'Matchbox', p: 2, inv: true }] },
+    { n: 'Cold drink', p: 20, st: 25, drink: 1 }, { n: 'Fanta', p: 40, st: 25, drink: 1 }, { n: 'Chips', p: 10, st: 12 }, { n: 'Gutka', p: 10, inv: true }, { n: 'Matchbox', p: 2, inv: true }] },
   paan: { letter: 'P', col: '#3fae4a', board: '#1f7d34', rob: true, lines: ['Paan lagau, bhaiya?', 'Aao bhaiya, kya doon?'], goods: [0x3fae4a, 0xf2c94c, 0xd9372b, 0xf4f4f4], items: [
     { n: 'Gold Flake', p: 18, st: 15, sut: 1 }, { n: 'Wills Navy Cut', p: 15, st: 15, sut: 1 }, { n: 'Classic Milds', p: 25, st: 15, sut: 1 },
-    { n: 'Meetha paan', p: 30, st: 10 }, { n: 'Matchbox', p: 2, inv: true }] },
+    { n: 'Meetha paan', p: 30, st: 10 }, { n: 'Fanta', p: 40, st: 25, drink: 1 }] },
   dhaba: { letter: 'D', col: '#d9372b', board: '#a3261c', rob: false, lines: ['Garam garam khana!', 'Baitho, baitho!'], goods: [0xb9bcc0, 0xd9a05b, 0xe8e2d0, 0x8a8f96], items: [
-    { n: 'Veg thali', p: 150, st: 100 }, { n: 'Aloo paratha', p: 60, st: 45 }, { n: 'Lassi', p: 50, st: 30 }] },
+    { n: 'Veg thali', p: 150, st: 100 }, { n: 'Aloo paratha', p: 60, st: 45 }, { n: 'Lassi', p: 50, st: 30, drink: 1 }] },
   clothes: { letter: 'C', col: '#9b59d0', board: '#6b3a99', rob: true, lines: ['Sasta laga dunga!', 'Dekho, dekho!'], goods: [0xd95f4b, 0x3c8dbc, 0x5aa55a, 0xc060a0, 0xf2c94c], items: [
     { n: 'Cap', p: 250, inv: true }, { n: 'Sunglasses', p: 200, inv: true }] },
   mobile: { letter: 'G', col: '#2f7fd8', board: '#1f5aa0', rob: true, lines: ['Original hai, bhaiya!', 'Warranty milegi!'], goods: [0x26282c, 0xf4f4f4, 0x3c8dbc, 0x2b2f35], items: [

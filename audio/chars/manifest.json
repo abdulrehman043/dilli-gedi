@@ -349,5 +349,532 @@
     "t": "Someone take a picture of me. For, like, evidence."
    }
   ]
+ },
+ "monu": {
+  "fight": [
+   {
+    "f": "monu_fight_1.mp3",
+    "mild": false,
+    "t": "Bahut bol raha hai beti chod ke, maarun ke?"
+   },
+   {
+    "f": "monu_fight_2_m.mp3",
+    "mild": true,
+    "t": "Tanne pata bhi hai main kaun hu? Noida ka Monu!"
+   },
+   {
+    "f": "monu_fight_3_m.mp3",
+    "mild": true,
+    "t": "Ek rapta maarunga, seedha Greater Noida pahunchega."
+   },
+   {
+    "f": "monu_fight_4.mp3",
+    "mild": false,
+    "t": "Oye beti chod ke, aankh neeche rakh, warna phod dunga!"
+   },
+   {
+    "f": "monu_fight_5.mp3",
+    "mild": false,
+    "t": "Abe madarchod, ek baar aur ghoor ke dekh!"
+   },
+   {
+    "f": "monu_fight_6_m.mp3",
+    "mild": true,
+    "t": "Oye! Tu ruk ja, aaj tanne sabak sikhaunga!"
+   },
+   {
+    "f": "monu_fight_7.mp3",
+    "mild": false,
+    "t": "Teri aukaat kya se, bhosdike? Aaja saamne!"
+   }
+  ],
+  "hit": [
+   {
+    "f": "monu_hit_1.mp3",
+    "mild": false,
+    "t": "Le beti chod ke!"
+   },
+   {
+    "f": "monu_hit_2_m.mp3",
+    "mild": true,
+    "t": "Aur bol, aur bol ab!"
+   },
+   {
+    "f": "monu_hit_3.mp3",
+    "mild": false,
+    "t": "Ye le madarchod, ab bol!"
+   },
+   {
+    "f": "monu_hit_4_m.mp3",
+    "mild": true,
+    "t": "Lag gai? Aur chahiye?"
+   },
+   {
+    "f": "monu_hit_5.mp3",
+    "mild": false,
+    "t": "Kaha tha na bhosdike, mat chhed mujhe!"
+   }
+  ],
+  "honk": [
+   {
+    "f": "monu_honk_1.mp3",
+    "mild": false,
+    "t": "Hat ja beti chod ke, Monu ki gaadi aa ri se!"
+   },
+   {
+    "f": "monu_honk_2_m.mp3",
+    "mild": true,
+    "t": "Saamne se hat, warna chadha dunga."
+   },
+   {
+    "f": "monu_honk_3.mp3",
+    "mild": false,
+    "t": "Abe hat ja madarchod, brake na lagte mere!"
+   },
+   {
+    "f": "monu_honk_4_m.mp3",
+    "mild": true,
+    "t": "Oye! Side de, Scorpio aa ri se!"
+   },
+   {
+    "f": "monu_honk_5.mp3",
+    "mild": false,
+    "t": "Bhosdike, horn na sunta kya? Hat ja!"
+   }
+  ],
+  "crash": [
+   {
+    "f": "monu_crash_1_m.mp3",
+    "mild": true,
+    "t": "Gaadi pe Noida likha na dikhta tanne?"
+   },
+   {
+    "f": "monu_crash_2.mp3",
+    "mild": false,
+    "t": "Beti chod ke, meri Scorpio pe kharonch aa gayi!"
+   },
+   {
+    "f": "monu_crash_3.mp3",
+    "mild": false,
+    "t": "Madarchod, dekh ke na chala sake kya?"
+   },
+   {
+    "f": "monu_crash_4_m.mp3",
+    "mild": true,
+    "t": "Oye! Gaadi ka bumper tera baap dega kya?"
+   },
+   {
+    "f": "monu_crash_5_m.mp3",
+    "mild": true,
+    "t": "Abe, andhe ho rahe ho kya? Dekh ke chala!"
+   }
+  ],
+  "cop": [
+   {
+    "f": "monu_cop_1_m.mp3",
+    "mild": true,
+    "t": "Thaane mein mere chacha baithe hain, phone kar le."
+   },
+   {
+    "f": "monu_cop_2_m.mp3",
+    "mild": true,
+    "t": "Challan? Bhai tu jaane na mainne?"
+   },
+   {
+    "f": "monu_cop_3.mp3",
+    "mild": false,
+    "t": "Beti chod ke, tu naya aaya se kya thaane mein?"
+   },
+   {
+    "f": "monu_cop_4.mp3",
+    "mild": false,
+    "t": "Abe bhosdike, chacha ko phone laga, abhi batata hoon!"
+   },
+   {
+    "f": "monu_cop_5_m.mp3",
+    "mild": true,
+    "t": "Hawaldar sahab, Monu se panga mat lena."
+   }
+  ],
+  "steal": [
+   {
+    "f": "monu_steal_1_m.mp3",
+    "mild": true,
+    "t": "Ke dekh raha se? Paise baad mein de dunga."
+   },
+   {
+    "f": "monu_steal_2.mp3",
+    "mild": false,
+    "t": "Beti chod ke, chor na hu main, udhaar se ye!"
+   },
+   {
+    "f": "monu_steal_3_m.mp3",
+    "mild": true,
+    "t": "Oye! Haath chhod, paise main kal de dunga na!"
+   },
+   {
+    "f": "monu_steal_4.mp3",
+    "mild": false,
+    "t": "Abe madarchod, chilla mat, paise de dunga!"
+   }
+  ],
+  "hurt": [
+   {
+    "f": "monu_hurt_1.mp3",
+    "mild": false,
+    "t": "Aaj chhod diya, kal poora gaon leke aaunga beti chod ke."
+   },
+   {
+    "f": "monu_hurt_2_m.mp3",
+    "mild": true,
+    "t": "Aaj chhod diya, kal poora gaon leke aaunga."
+   },
+   {
+    "f": "monu_hurt_3.mp3",
+    "mild": false,
+    "t": "Bhosdike, peeche se maara? Mard hai toh saamne aa!"
+   },
+   {
+    "f": "monu_hurt_4_m.mp3",
+    "mild": true,
+    "t": "Ruk ja, mere chacha ko phone karta hu abhi!"
+   },
+   {
+    "f": "monu_hurt_5.mp3",
+    "mild": false,
+    "t": "Madarchod, meri chain ko haath mat lagana!"
+   }
+  ],
+  "idle": [
+   {
+    "f": "monu_idle_1_m.mp3",
+    "mild": true,
+    "t": "Aaj kisi ne aankh na dikhai, bore ho ra hu."
+   },
+   {
+    "f": "monu_idle_2_m.mp3",
+    "mild": true,
+    "t": "Bhai ek kadak chai, aur sutta bhi."
+   },
+   {
+    "f": "monu_idle_3.mp3",
+    "mild": false,
+    "t": "Beti chod ke, Delhi mein traffic hi bahut se!"
+   },
+   {
+    "f": "monu_idle_4_m.mp3",
+    "mild": true,
+    "t": "Scorpio ko aaj chamkana se, shaam ko gaon jaana se."
+   },
+   {
+    "f": "monu_idle_5.mp3",
+    "mild": false,
+    "t": "Abe oye, koi lad lo mere se, bore ho gaya bhosdike!"
+   }
+  ]
+ },
+ "faizu": {
+  "fight": [
+   {
+    "f": "faizu_fight_1_m.mp3",
+    "mild": true,
+    "t": "Blade maar dunga, samjha?"
+   },
+   {
+    "f": "faizu_fight_2_m.mp3",
+    "mild": true,
+    "t": "Cheere padenge tere, bhaaai!"
+   },
+   {
+    "f": "faizu_fight_3_m.mp3",
+    "mild": true,
+    "t": "Seelampur aa jaiyo, wahin bataunga."
+   },
+   {
+    "f": "faizu_fight_4_m.mp3",
+    "mild": true,
+    "t": "Bhai ko jaanta nahi tu? Faizu naam hai, yaad rakhiyo."
+   },
+   {
+    "f": "faizu_fight_5.mp3",
+    "mild": false,
+    "t": "Blade maar dunga bhosdike, samjha?"
+   },
+   {
+    "f": "faizu_fight_6.mp3",
+    "mild": false,
+    "t": "Cheere padenge tere, teri maa ki, bhaaai!"
+   },
+   {
+    "f": "faizu_fight_7.mp3",
+    "mild": false,
+    "t": "Seelampur aa jaiyo behn chod, wahin bataunga!"
+   },
+   {
+    "f": "faizu_fight_8.mp3",
+    "mild": false,
+    "t": "Bhai ko jaanta nahi tu bhosdike? Faizu naam hai, yaad rakhiyo!"
+   },
+   {
+    "f": "faizu_fight_9_m.mp3",
+    "mild": true,
+    "t": "Oye! Tera aaj band baja dunga, bhai!"
+   },
+   {
+    "f": "faizu_fight_10.mp3",
+    "mild": false,
+    "t": "Abe teri maa ki, aaja saamne, bhaaai!"
+   }
+  ],
+  "hit": [
+   {
+    "f": "faizu_hit_1_m.mp3",
+    "mild": true,
+    "t": "Le! Aur bol ab!"
+   },
+   {
+    "f": "faizu_hit_2_m.mp3",
+    "mild": true,
+    "t": "Bola tha na, cheere padenge!"
+   },
+   {
+    "f": "faizu_hit_3.mp3",
+    "mild": false,
+    "t": "Le bhosdike, aur bol ab!"
+   },
+   {
+    "f": "faizu_hit_4.mp3",
+    "mild": false,
+    "t": "Teri maa ki, bola tha na, cheere padenge!"
+   },
+   {
+    "f": "faizu_hit_5_m.mp3",
+    "mild": true,
+    "t": "Ek aur le bhaaai, ek aur!"
+   }
+  ],
+  "backoff": [
+   {
+    "f": "faizu_backoff_1_m.mp3",
+    "mild": true,
+    "t": "Theek hai theek hai bhai, kal milta hu!"
+   },
+   {
+    "f": "faizu_backoff_2_m.mp3",
+    "mild": true,
+    "t": "Abhi mood nahi hai, jaane de."
+   },
+   {
+    "f": "faizu_backoff_3_m.mp3",
+    "mild": true,
+    "t": "Bhaag Faizu bhaag!"
+   },
+   {
+    "f": "faizu_backoff_4_m.mp3",
+    "mild": true,
+    "t": "Chal na bhai, aaj chhod de, kal dekhunga."
+   },
+   {
+    "f": "faizu_backoff_5.mp3",
+    "mild": false,
+    "t": "Teri maa ki, bhaag Faizu bhaag!"
+   }
+  ],
+  "fanta": [
+   {
+    "f": "faizu_fanta_1_m.mp3",
+    "mild": true,
+    "t": "Feeeenta piyunga, paise tu dega."
+   },
+   {
+    "f": "faizu_fanta_2_m.mp3",
+    "mild": true,
+    "t": "Fanta ke bina toh blade bhi nahi chalta."
+   },
+   {
+    "f": "faizu_fanta_3_m.mp3",
+    "mild": true,
+    "t": "Aaah, Fanta, bhaaai, jaan hai!"
+   },
+   {
+    "f": "faizu_fanta_4_m.mp3",
+    "mild": true,
+    "t": "Ek aur Fanta, bhai, thanda thanda!"
+   },
+   {
+    "f": "faizu_fanta_5.mp3",
+    "mild": false,
+    "t": "Teri maa ki, kitni thandi Fanta hai, bhaaai!"
+   }
+  ],
+  "honk": [
+   {
+    "f": "faizu_honk_1_m.mp3",
+    "mild": true,
+    "t": "Side de bhaaai, Faizu aa raha hai!"
+   },
+   {
+    "f": "faizu_honk_2_m.mp3",
+    "mild": true,
+    "t": "Hat ja, blade wali bike hai!"
+   },
+   {
+    "f": "faizu_honk_3.mp3",
+    "mild": false,
+    "t": "Hat ja bhosdike, side de!"
+   },
+   {
+    "f": "faizu_honk_4.mp3",
+    "mild": false,
+    "t": "Abe behn chod, hat na, bike aa rahi hai!"
+   },
+   {
+    "f": "faizu_honk_5_m.mp3",
+    "mild": true,
+    "t": "Oye! Raasta de, bhaaai, jaldi hai!"
+   }
+  ],
+  "crash": [
+   {
+    "f": "faizu_crash_1_m.mp3",
+    "mild": true,
+    "t": "Bike pe scratch aaya toh cheere padenge!"
+   },
+   {
+    "f": "faizu_crash_2.mp3",
+    "mild": false,
+    "t": "Bhosdike, bike dekh ke chala na!"
+   },
+   {
+    "f": "faizu_crash_3.mp3",
+    "mild": false,
+    "t": "Teri maa ki, meri bike ko thok diya!"
+   },
+   {
+    "f": "faizu_crash_4_m.mp3",
+    "mild": true,
+    "t": "Abe oye, dekh ke chal bhaaai!"
+   },
+   {
+    "f": "faizu_crash_5_m.mp3",
+    "mild": true,
+    "t": "Ye kya kar diya, bhai, mudguard gaya!"
+   }
+  ],
+  "cop": [
+   {
+    "f": "faizu_cop_1_m.mp3",
+    "mild": true,
+    "t": "Sir main toh Fanta lene aaya tha!"
+   },
+   {
+    "f": "faizu_cop_2_m.mp3",
+    "mild": true,
+    "t": "Sir bhai ka bhai hu, chhod do na."
+   },
+   {
+    "f": "faizu_cop_3_m.mp3",
+    "mild": true,
+    "t": "Sir sir sir, main toh kuch na kiya!"
+   },
+   {
+    "f": "faizu_cop_4.mp3",
+    "mild": false,
+    "t": "Aiyo bhosdike, police aa gayi, bhaag!"
+   },
+   {
+    "f": "faizu_cop_5_m.mp3",
+    "mild": true,
+    "t": "Aiyo police! Faizu bhaag!"
+   }
+  ],
+  "steal": [
+   {
+    "f": "faizu_steal_1_m.mp3",
+    "mild": true,
+    "t": "Bhai ne liya, bhai ka hi tha."
+   },
+   {
+    "f": "faizu_steal_2_m.mp3",
+    "mild": true,
+    "t": "Chhoti si cheez hai bhai, hisaab baad mein."
+   },
+   {
+    "f": "faizu_steal_3_m.mp3",
+    "mild": true,
+    "t": "Kisi ne dekha toh blade se baat hogi."
+   },
+   {
+    "f": "faizu_steal_4.mp3",
+    "mild": false,
+    "t": "Bhosdike, bhai ka maal hai, haath mat laga."
+   }
+  ],
+  "hurt": [
+   {
+    "f": "faizu_hurt_1_m.mp3",
+    "mild": true,
+    "t": "Blade ghar pe reh gaya tha, warna..."
+   },
+   {
+    "f": "faizu_hurt_2_m.mp3",
+    "mild": true,
+    "t": "Aaj mood kharab hai, kal dekhunga."
+   },
+   {
+    "f": "faizu_hurt_3.mp3",
+    "mild": false,
+    "t": "Teri maa ki, peeche se maara bhosdike!"
+   },
+   {
+    "f": "faizu_hurt_4.mp3",
+    "mild": false,
+    "t": "Behn chod, mera tee phat gaya, naya tha!"
+   },
+   {
+    "f": "faizu_hurt_5_m.mp3",
+    "mild": true,
+    "t": "Aiyo, meri kamar, bhaaai!"
+   }
+  ],
+  "idle": [
+   {
+    "f": "faizu_idle_1_m.mp3",
+    "mild": true,
+    "t": "Koi aankh dikha ke toh dekhe."
+   },
+   {
+    "f": "faizu_idle_2_m.mp3",
+    "mild": true,
+    "t": "Ek Fanta mil jaati yaar."
+   },
+   {
+    "f": "faizu_idle_3_m.mp3",
+    "mild": true,
+    "t": "Bhaaai, aaj bike pe teen log baithenge, maza aayega."
+   },
+   {
+    "f": "faizu_idle_4.mp3",
+    "mild": false,
+    "t": "Bhosdike, aaj koi pange wala nahi dikha, bore!"
+   },
+   {
+    "f": "faizu_idle_5_m.mp3",
+    "mild": true,
+    "t": "Seelampur mein toh sab darte hain, yahan kisi ko Faizu ka pata hi nahi."
+   }
+  ],
+  "triple": [
+   {
+    "f": "faizu_triple_1_m.mp3",
+    "mild": true,
+    "t": "Teen sawari? Ruk!"
+   },
+   {
+    "f": "faizu_triple_2_m.mp3",
+    "mild": true,
+    "t": "Oye! Teen sawari, bike side mein laga!"
+   }
+  ]
  }
 }

@@ -30,9 +30,14 @@ button:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 #aqi.mid { color: var(--yellow); } #aqi.bad { color: var(--red); }
 #place { flex-basis: 100%; font-size: 13px; color: var(--cream); opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #money { font-size: 22px; font-weight: 700; color: var(--yellow); font-variant-numeric: tabular-nums; }
+#gussa { display: flex; align-items: center; gap: 4px; align-self: center; }
+#gussa span { font-size: 11px; font-weight: 700; color: #ffb25a; text-transform: uppercase; letter-spacing: 0.04em; }
+#gussa .gbar { width: 46px; height: 8px; border-radius: 4px; background: rgba(246, 238, 218, 0.18); overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.35); }
+#gussaFill { height: 100%; width: 0; background: #ff8a1f; border-radius: 3px; transition: width 0.15s; }
+#gussa.full #gussaFill { background: #ff2a1f; animation: hpLow 0.35s ease-in-out infinite alternate; }
 #followers { font-size: 13px; font-weight: 700; color: #ff8fc4; white-space: nowrap; }
-#charPick { display: flex; gap: 8px; margin: 0 0 10px; }
-.ccard { flex: 1 1 0; min-width: 0; display: flex; flex-direction: row; align-items: flex-start; gap: 8px; text-align: left; cursor: pointer; padding: 6px 9px 7px;
+#charPick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.ccard { flex: 1 1 140px; min-width: 0; display: flex; flex-direction: row; align-items: flex-start; gap: 8px; text-align: left; cursor: pointer; padding: 6px 9px 7px;
   border: 3px solid var(--ink); border-radius: 10px; background: var(--cream); color: var(--ink); font-family: var(--ui); }
 .ccard .cbody { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .ccard .cface { width: 44px; height: 44px; flex: none; border-radius: 8px; border: 2px solid var(--ink); background: #888; }

@@ -291,6 +291,33 @@ park('scooter', 0xe07a2a, -355.6, 300, N_);
 park('scooter', 0x2e8b57, 3.5, -318, S_);
 park('rick', 0x2f8f4f, 3.45, -262, S_);
 park('bike', 0x25272b, -4.9, 203, N_);
+// Faizu's black bike on the market street (12b-characters.js): when he rides any bike two friends sit behind him
+const faizuBike = park('bike', 0x141416, -4.6, 226, N_);
+const PILLION_P = [PRESETS[3], PRESETS[11], PRESETS[15], PRESETS[5], PRESETS[1], PRESETS[0]];
+function setPillions(bike, on) {
+  if (on && !bike.pillion) {
+    bike.pillion = [];
+    const mk = (P, x, y) => { const f = new THREE.Mesh(posedFigure(P, 'sit'), matPeople); f.position.set(x, y, 0); f.castShadow = SHADOWS; f.isRider = true; bike.body.add(f); bike.pillion.push(f); };
+    const a = Math.floor(Math.random() * PILLION_P.length);
+    mk(PILLION_P[a], -0.48, 0.03); mk(PILLION_P[(a + 2) % PILLION_P.length], -0.88, 0.05);
+  }
+  if (bike.pillion) for (const f of bike.pillion) f.visible = !!on;
+  bike.triple = !!on;
+}
+// Monu's black Scorpio-style SUV near the spawn: NOIDA in white on the rear windscreen, and a deeper horn (hornMul, used in Snd.update)
+const monuSUV = park('car', 0x1a1a1a, 4.5, 214, N_, 'suv');
+monuSUV.hornMul = 0.6;
+{
+  const tex = makeTex(256, 64, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.font = 'bold 50px Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillText('NOIDA', w / 2 + 2, h / 2 + 3);
+    g.fillStyle = '#ffffff'; g.fillText('NOIDA', w / 2, h / 2 + 1);
+  });
+  const st = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.325), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+  st.position.set(-1.968, 1.5, 0); st.rotation.y = -PI / 2; st.rotateX(-0.27);        // on the slanted rear glass (it leans 15 degrees)
+  monuSUV.body.add(st);
+}
 // two-wheelers left along the market streets
 for (const sp of [[5.2, 236, N_, 'scooter', 0xb9bec4], [5.2, 271, N_, 'bike', 0x6b1f24], [-5.2, 256, S_, 'scooter', 0x23408e], [-5.2, 310, S_, 'bike', 0x25272b], [5.2, 352, N_, 'scooter', 0xc8322b], [215.5, 30, S_, 'scooter', 0x2e8b57], [-215.5, -30, N_, 'scooter', 0xf2f2ee], [60, 215.5, W_, 'bike', 0x23408e]]) park(sp[3], sp[4], sp[0], sp[1], sp[2]);
 park('bike', 0xc8322b, 215.5, 60, S_);

@@ -72,6 +72,7 @@ function gaaliSay(sit, obj) {
   const vol = clamp(1 - d / 40, 0.06, 1);
   if (!gaaliPlay(l.f, vol)) Snd.shout(vol * 0.8, gv === 'f' ? 1.4 : 1);       // voices off or busy: the old synthesized shout
   stareAt(obj.x, obj.z);
+  charEvent('gaali', obj);                          // 12b-characters.js: Monu's Gussa fills when someone swears at him
   return true;
 }
 

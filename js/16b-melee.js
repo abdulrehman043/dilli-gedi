@@ -26,6 +26,7 @@ function meleeKey() {
   atk = { t: 0, dur: kick ? 0.62 : 0.34, hitAt: kick ? 0.28 : 0.12, kick, did: false, arm: (punchN++ & 1) ? pl.fig.armL : pl.fig.armR };
   atkCd = kick ? 0.8 : 0.38;
   Snd.swish();
+  charEvent('punchstart');                   // Faizu shouts a threat before the first hit of a fight
 }
 function angDiff(a, b) { return wrapAngle(a - b); }
 function strikeTarget(kick) {
@@ -78,7 +79,7 @@ function strike(kick) {
   meleeHit(t, kick);
 }
 function meleeHit(a, kick) {
-  const power = (kick ? 2 : 1) * (pl.punch || 1), dx = a.x - pl.x, dz = a.z - pl.z, d = hyp(dx, dz) || 1;
+  const power = (kick ? 2 : 1) * (pl.punch || 1) * (pl.rage > 0 ? 2 : 1) * (pl.blade && !kick ? 1.3 : 1), dx = a.x - pl.x, dz = a.z - pl.z, d = hyp(dx, dz) || 1;
   let m = a.mel;
   if (!m) {
     m = a.mel = { st: 'hit', t: 0, dmg: 0, vx: 0, vz: 0, fight: !a.cop && Math.random() < 0.3, atkT: 0.5, swing: 0, downT: 1, ko: false, dropped: false, sayCd: 0, stareCd: 0 };
@@ -109,6 +110,17 @@ function meleeHit(a, kick) {
     else if (copWitness(a.x, a.z)) { crimeCd = 2.5; addWanted(1); }
   }
 }
+
+// ---- Faizu's blade: a small silver blade in the punching hand while the punch lasts (cartoony, no blood) ----
+const bladeM = [];
+for (let i = 0; i < 2; i++) {
+  const b = new THREE.Group();
+  const bl = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.2, 0.008), new THREE.MeshBasicMaterial({ color: 0xdfe6ee }));
+  bl.position.y = -0.1;
+  const hd = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.06, 0.02), new THREE.MeshBasicMaterial({ color: 0x1a1a1c }));
+  b.add(bl, hd); b.position.set(0.05, -0.54, 0); b.visible = false; bladeM.push(b);
+}
+pl.fig.armL.add(bladeM[0]); pl.fig.armR.add(bladeM[1]);
 
 // ---- green notes dropped by knocked-out peds ----
 const cashM = [];
@@ -274,6 +286,8 @@ function updateMelee(dt) {
       if (atk.t >= atk.dur) atk = null;
     }
   }
+  const showBlade = !!(pl.blade && atk && !atk.kick && pl.dead <= 0);
+  bladeM[0].visible = showBlade && atk.arm === f.armL; bladeM[1].visible = showBlade && atk.arm === f.armR;
   for (let i = melCops.length - 1; i >= 0; i--) { const a = melCops[i]; if (a.mel) stepActor(a, dt); else melCops.splice(i, 1); }
   if (wanted >= 2 && !pl.vehicle && pl.dead <= 0) {            // constables on foot go for you once you have two stars
     for (const c of constables) {

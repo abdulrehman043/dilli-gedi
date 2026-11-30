@@ -27,7 +27,7 @@ function onAction(c) {
   if (c === 'KeyQ') { nextRadio(); return; }
   if (state !== STATE.PLAYING) return;
   if (pl.dead > 0) return;
-  if (c === 'KeyH') { gaaliHorn(); return; }
+  if (c === 'KeyH') { gaaliHorn(); charEvent('honk'); return; }
   if (c === 'KeyC') { meleeKey(); return; }
   if (c === 'KeyE') enterExit();
   else if (c === 'KeyR') respawn();
@@ -39,6 +39,7 @@ function onCrash(o, impact, sp0) {
   shake = Math.min(1, shake + impact / 25);
   if (o.kind === 'traffic') o.hitT = 1.6;
   if (o.kind === 'traffic') shoutAt(o);
+  charEvent('crash');
   if (pl.vehicle) damageVeh(pl.vehicle, impact * 0.7);
   if ((o.kind === 'traffic' || o.kind === 'cop') && sp0 > 4 && crashCd <= 0) { crashCd = 2.5; addWanted(); }
 }
@@ -52,6 +53,7 @@ function updateOnFoot(dt) {
   pl.h = wrapAngle(pl.h + ((rt ? 1 : 0) - (lf ? 1 : 0)) * 2.7 * dt);
   let target = 0;
   if (up && !dn) target = sprint ? 10 : 5.2; else if (dn && !up) target = -2.8;
+  if (pl.runBoost > 0) target *= 1.35;           // Faizu: "bhaag Faizu" (12b-characters.js)
   pl.speed += clamp(target - pl.speed, -40 * dt, 30 * dt);
   pl.vx = Math.cos(pl.h) * pl.speed; pl.vz = Math.sin(pl.h) * pl.speed;
   stepCircle(pl, pl.vx * dt, pl.vz * dt, PR, false);
@@ -133,7 +135,7 @@ function updateDriving(v, dt) {
   syncVeh(v);
   // the rider stays visible on a scooter or a cycle rickshaw
   if (pl.sit) {
-    const off = v.type === 'rick' ? 0.18 : (v.type === 'bike' ? -0.22 : -0.48), up = v.type === 'rick' ? 0.1 : 0;
+    const off = v.type === 'rick' ? 0.18 : (v.type === 'bike' ? (v.triple ? -0.08 : -0.22) : -0.48), up = v.type === 'rick' ? 0.1 : 0;
     pl.sit.rotation.set(v.roll, -v.h, 0);
     pl.sit.position.set(v.x + fx * off, Y_ENT + up, v.z + fz * off);
   }

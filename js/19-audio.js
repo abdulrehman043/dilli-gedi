@@ -49,8 +49,8 @@ const Snd = {
       this._set(this.eo1.frequency, f); this._set(this.eo2.frequency, f * 0.5);
       this._set(this.ef.frequency, 300 + sp * 30 + (v.throttle ? 250 : 0));
       this._set(this.eg.gain, v.T.silent ? 0 : 0.05 + (v.throttle ? 0.035 : 0));
-      const hi = v.type !== 'car';
-      this._set(this.h1.frequency, v.T.silent ? 1760 : (hi ? 620 : 415), 0.01); this._set(this.h2.frequency, v.T.silent ? 2640 : (hi ? 780 : 523), 0.01);
+      const hi = v.type !== 'car', hm = v.hornMul || 1;       // hornMul: a deeper horn (Monu's SUV)
+      this._set(this.h1.frequency, (v.T.silent ? 1760 : (hi ? 620 : 415)) * hm, 0.01); this._set(this.h2.frequency, (v.T.silent ? 2640 : (hi ? 780 : 523)) * hm, 0.01);
       this._set(this.hg.gain, kd('KeyH') ? 0.1 : 0, 0.015);
     } else { this._set(this.eg.gain, 0); this._set(this.hg.gain, 0, 0.015); }
     this.hornT -= 0.016;

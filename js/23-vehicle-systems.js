@@ -255,7 +255,9 @@ function useStall() {
   if (s[2] === 'Momos') { momoMenu(s); return; }     // momo cart menu (23d-momos.js)
   if (s[2] === 'Chai') { chaiMenu(s); return; }      // chai or loose sutta (23c-sutta.js)
   if (money < s[3]) { hintFlash(s[2] + ' costs ₹' + s[3] + '. You are short.'); return; }
-  money -= s[3]; pl.stam = 100; pl.boost = 25; healPlayer(15);
+  money -= s[3]; healPlayer(15);
+  if (s[2] === 'Juice' && drinkHalf()) { pl.stam = clamp(pl.stam + 50, 0, 100); pl.boost = Math.max(pl.boost, 12); }      // Faizu gets half from drinks
+  else { pl.stam = 100; pl.boost = 25; }
   hintFlash(s[2] + ': ₹' + s[3] + '. You feel ready to run.');
   charEvent('stallBought', s[2]);
   Snd.blip('ok');
