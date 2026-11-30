@@ -75,7 +75,8 @@ function shade(hex, f) {
 
 // ---------- renderer / scene ----------
 const IS_TOUCH = !!((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
-  (('ontouchstart' in window) && Math.min(window.innerWidth, window.innerHeight) < 820));
+  (('ontouchstart' in window) && Math.min(window.innerWidth, window.innerHeight) < 820) ||
+  (window.location && /[?&]touch=1\b/.test(window.location.search)));   // ?touch=1 forces phone mode (tools/shot.sh)
 
 let renderer;
 try {

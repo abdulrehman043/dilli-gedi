@@ -102,6 +102,14 @@ This checks that every file parses, that `index.html` loads every file in order,
 
 For phones: Chrome DevTools → device toolbar (Cmd+Shift+M) → iPhone 12 → reload. Check portrait and landscape.
 
+**Screenshots without opening a browser** (uses the installed Google Chrome in headless mode):
+
+```bash
+tools/shot.sh cp "x=0&z=-150&tod=12&hud=0" all
+```
+
+This writes `shots/cp-desktop.png`, `shots/cp-phone.png` and `shots/cp-phone-land.png`. The URL options live in `js/99-dev.js`, a dev-only hook that does nothing unless the URL has `?shot=1`.
+
 For debugging in the browser console, `window.__dilli` exposes game state, such as `__dilli.money2 = 5000`.
 
 ## Performance budget
