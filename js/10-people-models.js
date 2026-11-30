@@ -293,7 +293,7 @@ for (const sp of staticPeople) {
   const m = new THREE.Mesh(posedFigure(P, sp[4]), matPeople);
   m.position.set(sp[0], Y_ENT + (sp[4] === 'sit' ? -0.42 : 0), sp[1]); m.rotation.y = -sp[2];
   m.castShadow = SHADOWS && sp[3] === 'cop';
-  scene.add(m);
+  scene.add(m); sp.mesh = m;       // constables swap this for a live figure when hit (16b-melee.js)
 }
 // animated figure with knees: used for the player and for people in close-up scenes
 function addKnees(f) {

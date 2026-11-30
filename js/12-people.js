@@ -105,9 +105,10 @@ function updatePeds(dt) {
   const e = ent();
   for (let i = 0; i < peds.length; i++) {
     const p = peds[i];
+    if ((p.mel || p.runT > 0) && meleeStepPed(p, dt)) continue;     // hit by the player (16b-melee.js)
     const staring = p.stareT > 0;
     if (staring) p.stareT -= dt; else p.s += p.speed * dt;
-    if (p.s >= p.lane.len) p.s -= p.lane.len;
+    if (p.s >= p.lane.len) p.s -= p.lane.len; else if (p.s < 0) p.s += p.lane.len;
     p.lane.at(p.s, _pp);
     const bx = _pp.x, bz = _pp.z;
     const near = Math.abs(bx - e.x) < 150 && Math.abs(bz - e.z) < 150;
@@ -141,7 +142,7 @@ function updatePeds(dt) {
       const hv = pushFromVehicles(p, 0.4, null);       // pedestrians can never be hit
       if (hv || ol > 0.02) { resolveStatic(p, 0.35, false); p.ox = p.x - bx; p.oz = p.z - bz; }
     }
-    p.h = lerpAngle(p.h, staring ? Math.atan2(p.sz - p.z, p.sx - p.x) : ((p.chaseT > 0 && p.ch !== undefined) ? p.ch : _pp.h), damp(8, dt));
+    p.h = lerpAngle(p.h, staring ? Math.atan2(p.sz - p.z, p.sx - p.x) : ((p.chaseT > 0 && p.ch !== undefined) ? p.ch : _pp.h + (p.speed < 0 ? PI : 0)), damp(8, dt));
     const g = p.fig.grp;
     g.visible = Math.abs(p.x - camera.position.x) < 240 && Math.abs(p.z - camera.position.z) < 240;
     if (g.visible) {

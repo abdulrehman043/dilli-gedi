@@ -13,6 +13,7 @@
 <div id="hud" style="display:none">
   <div id="statBox" class="panel">
     <div id="money">₹500</div>
+    <div id="pHp" title="Health"><div id="pHpFill"></div></div>
     <div id="stars" aria-label="Wanted level"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
     <div id="clock">08:30</div>
     <div id="place"></div>
@@ -41,14 +42,15 @@
 </div>
 
 <div id="bubbles"><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div></div>
-<div id="flash"></div><div id="fade"></div>
+<div id="flash"></div><div id="fade"></div><div id="wasted"><span>WASTED</span></div>
 
 <div id="touch" style="display:none">
   <div class="tg steer"><button class="tbtn" data-k="ArrowLeft" aria-label="Left">◀</button><button class="tbtn" data-k="ArrowRight" aria-label="Right">▶</button></div>
   <div class="tg pedal"><button class="tbtn" data-k="ArrowUp" aria-label="Forward">▲</button><button class="tbtn" data-k="ArrowDown" aria-label="Brake or reverse">▼</button></div>
   <div class="tg act">
-    <button class="tbtn sm" data-k="ShiftLeft">Run</button><button class="tbtn sm" data-k="KeyH">Horn</button>
-    <button class="tbtn sm" data-k="Space">Drift</button><button class="tbtn sm" data-k="KeyE">In/out</button>
+    <button class="tbtn sm foot" data-k="ShiftLeft">Run</button><button class="tbtn sm foot" data-k="KeyC">Punch</button>
+    <button class="tbtn sm veh" data-k="KeyH">Horn</button><button class="tbtn sm veh" data-k="Space">Drift</button>
+    <button class="tbtn sm" data-k="KeyE">In/out</button>
   </div>
   <div class="tg sys"><button class="tbtn xs" data-k="KeyQ">Radio</button><button class="tbtn xs" data-k="KeyV">View</button><button class="tbtn xs" data-k="KeyF">Smog</button><button class="tbtn xs" data-k="KeyR">Reset</button><button class="tbtn xs" data-k="KeyM">Map</button><button class="tbtn xs" data-k="KeyP">Pause</button></div>
 </div>
@@ -64,6 +66,7 @@
         <dl class="keys">
           <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dt><dd>Walk and drive</dd>
           <dt><kbd>Shift</kbd></dt><dd>Sprint on foot</dd>
+          <dt><kbd>C</kbd></dt><dd>Punch on foot; hold <kbd>Shift</kbd> and press <kbd>C</kbd> to kick</dd>
           <dt><kbd>Space</kbd></dt><dd>Handbrake, for drifting round corners</dd>
           <dt><kbd>E</kbd></dt><dd>Get in or out; beside an occupied vehicle, throw the driver out; at a shop counter, buy, steal or rob</dd>
         <dt><kbd>Q</kbd> <kbd>V</kbd></dt><dd>Radio station, camera view</dd>
@@ -141,6 +144,7 @@
 <script src="js/14-police.js"></script>
 <script src="js/15-missions.js"></script>
 <script src="js/16-scuffles.js"></script>
+<script src="js/16b-melee.js"></script>
 <script src="js/17-player.js"></script>
 <script src="js/18-hud.js"></script>
 <script src="js/19-audio.js"></script>

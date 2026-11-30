@@ -100,6 +100,24 @@ const Snd = {
     } catch (e) { /* ignore */ }
   },
   thud(vol) { this.tone(95 + Math.random() * 30, 0.09, 'triangle', 0.14 * vol); this.crash(0.12 * vol); },
+  // short filtered noise burst: the body of punches, kicks and whooshes
+  hit(freq, dur, vol, type) {
+    const c = this.ctx;
+    if (!c || !this.noise) return;
+    try {
+      const t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      s.buffer = this.noise; f.type = type || 'lowpass'; f.frequency.value = freq;
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(this.master);
+      s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
+    } catch (e) { /* ignore */ }
+  },
+  punch(vol) { vol = vol || 1; this.hit(1700, 0.07, 0.3 * vol); this.tone(150, 0.08, 'triangle', 0.2 * vol); this.tone(310, 0.05, 'square', 0.035 * vol); },
+  kick(vol) { vol = vol || 1; this.hit(950, 0.12, 0.42 * vol); this.tone(85, 0.18, 'sine', 0.34 * vol); this.tone(210, 0.07, 'triangle', 0.1 * vol); },
+  swish() { this.hit(3200, 0.11, 0.07, 'highpass'); },
+  bonk() { this.tone(520, 0.06, 'square', 0.035); this.tone(330, 0.1, 'square', 0.03, 0.05); },      // the cartoon "boing" on a hit
+  ouch() { this.tone(300, 0.1, 'sawtooth', 0.05); this.tone(200, 0.16, 'sawtooth', 0.05, 0.08); },
   honk(dist) {
     const vol = clamp(1 - dist / 60, 0, 1) * 0.07;
     if (vol < 0.005) return;

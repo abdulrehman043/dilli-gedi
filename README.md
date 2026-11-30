@@ -66,6 +66,7 @@ tools/check.js      health check: syntax, script list, load order
 | `14-police` | `money`, `wanted`, `addWanted()`, police chase |
 | `15-missions` | fares, parcels, Outer Circle race |
 | `16-scuffles` | NPC street fights with a crowd |
+| `16b-melee` | player punch and kick (C), player health, WASTED, knocked-out peds, constables fighting back |
 | `17-player` | keyboard input, walking, driving, enter/exit, respawn |
 | `18-hud` | camera, HUD, `toast()`, `hintFlash()`, minimap drawing |
 | `19-audio` | Web Audio engine `Snd` (horn, siren, crashes, blips) |

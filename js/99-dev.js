@@ -5,6 +5,7 @@
 //   &x=..&z=..&h=..    put the player at this spot, facing h (radians)
 //   &tod=13.5          time of day in hours
 //   &cam=0|1|2         camera: chase, far, bonnet
+//   &melee=punch|kick|wasted  stage a fight (needs peds near the player, e.g. x=2&z=240)
 //   &smog=0            pollution off
 //   &hud=0             hide HUD, touch buttons and messages
 //   &touch=1           phone layout (read in js/01-core.js)
@@ -31,6 +32,21 @@
     for (let i = 0; i < 100; i++) { gameT += 0.05; updateSutta(0.05); }
   }
   if (q.get('momo') === '1') { pl.fig.grp.position.set(pl.x, Y_ENT, pl.z); pl.fig.grp.rotation.set(0, -pl.h, 0); for (let i = 0; i < 80; i++) { gameT += 0.05; updateMomos(0.05); updateSmoke(0.05); } }     // dev: run the steam ahead for the headless screenshot
+  if (q.get('melee')) {      // dev: stage a fight for the screenshot (melee=punch|kick|wasted): a lying ped, a knocked-out one with a note, you mid-swing
+    updatePeds(0.01); camera.position.set(pl.x, 5, pl.z);
+    const mode = q.get('melee'), cand = peds.filter((p) => !p.dog).sort((a, b) => hyp(a.x - pl.x, a.z - pl.z) - hyp(b.x - pl.x, b.z - pl.z));
+    const p1 = cand[0], p2 = cand[1];
+    p1.speed = 0; p2.speed = 0;
+    pl.x = p1.x - 1.3; pl.z = p1.z; pl.h = 0; camSnap = true; pl.hp = 62;
+    pl.fig.grp.position.set(pl.x, Y_ENT, pl.z); pl.fig.grp.rotation.set(0, 0, 0);
+    if (mode !== 'wasted') {
+      meleeHit(p2, true); meleeHit(p2, true); p2.x = p1.x + 0.2; p2.z = p1.z + 2.2; p2.mel.t = 1; p2.mel.st = 'down'; p2.mel.downT = 999;
+      dropCash(p2.x + 0.6, p2.z + 0.7, 30);
+      meleeHit(p1, mode === 'kick'); p1.mel.t = 0.1; p1.mel.st = 'down'; p1.mel.downT = 999; p1.mel.fight = false;
+      atk = { t: 500, dur: 1000, hitAt: 9999, kick: mode === 'kick', did: true, arm: pl.fig.armR };
+      for (let i = 0; i < 12; i++) { gameT += 0.05; updatePeds(0.05); updateMelee(0.05); }
+    } else { pl.hp = 0; hurtPlayer(1); }
+  }
   toastT = 0.01;
   if (q.get('hud') === '0') {
     const st = document.createElement('style');

@@ -53,6 +53,7 @@ function updateHUD2(dt) {
 function updateExtras(dt) {
   updateSnatch(dt);
   updateSutta(dt);
+  updateMelee(dt);
   updateMomos(dt);
   updateRoadblocks(dt);
   updateServices(dt);

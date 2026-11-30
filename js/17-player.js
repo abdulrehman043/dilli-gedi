@@ -26,6 +26,8 @@ function onAction(c) {
   if (c === 'KeyV') { camView = (camView + 1) % 3; hintFlash(['Camera: chase', 'Camera: far', 'Camera: bonnet'][camView]); return; }
   if (c === 'KeyQ') { nextRadio(); return; }
   if (state !== STATE.PLAYING) return;
+  if (pl.dead > 0) return;
+  if (c === 'KeyC') { meleeKey(); return; }
   if (c === 'KeyE') enterExit();
   else if (c === 'KeyR') respawn();
   else if (c === 'KeyX') cancelMission();
@@ -209,7 +211,7 @@ function respawn() {
   hintFlash('Respawned on the nearest road');
 }
 function updatePlayer(dt) {
-  if (snatch) return;      // busy pulling a driver out
+  if (snatch || pl.dead > 0) return;      // busy pulling a driver out, or WASTED (16b-melee.js)
   // safety net: never let a bad number survive a frame
   const e = ent();
   if (!isFinite(e.x) || !isFinite(e.z) || !isFinite(e.h) || (pl.vehicle && (!isFinite(e.vx) || !isFinite(e.vz)))) {

@@ -23,6 +23,7 @@ function refreshInv() { const e = document.getElementById('invList'); if (e) e.t
 refreshInv();
 function giveItem(it) {
   if (it.st) { pl.stam = clamp(pl.stam + it.st, 0, 100); if (it.st >= 45) pl.boost = Math.max(pl.boost, 15); }
+  if (it.st && !it.sut) healPlayer(Math.ceil(it.st * 0.5));
   if (it.sut) smokeSutta(it);
   if (it.inv) { pl.inv[it.n] = (pl.inv[it.n] || 0) + 1; refreshInv(); }
 }

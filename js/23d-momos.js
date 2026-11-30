@@ -21,7 +21,7 @@ function momoMenu(s, note) {
     label: it.n + ' ₹' + it.p,
     fn: () => {
       if (money < it.p) { Snd.blip('bad'); momoMenu(s, it.n + ' costs ₹' + it.p + '. You have only ₹' + money + '.'); return; }
-      money -= it.p; pl.stam = clamp(pl.stam + it.st, 0, 100); pl.boost = Math.max(pl.boost, it.boost); Snd.blip('ok'); closeDialog();
+      money -= it.p; pl.stam = clamp(pl.stam + it.st, 0, 100); pl.boost = Math.max(pl.boost, it.boost); healPlayer(Math.ceil(it.st * 0.5)); Snd.blip('ok'); closeDialog();
       say(vendor, pick(MOMO_BUY_LINES), 3, 2.1);
       hintFlash(it.n + ': ₹' + it.p + '. Plate of 8. You feel ready to run.');
     }
