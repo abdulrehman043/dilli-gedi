@@ -24,7 +24,7 @@ Browser game. Plain JS + three.js r128 (global `THREE`). No build step, no npm, 
   - `peds` and `updatePeds(dt)` for pedestrians; `IS_TOUCH` is true on phones
 - Every new action needs a keyboard key (in the `keydown` listener, `js/17-player.js`) AND a touch button (`<button class="tbtn sm" data-k="KeyX">` inside `#touch` in `index.html`). Keys already taken: E F G H M P Q R V X, Space, Shift, Enter, Esc, arrows, WASD, 1-4.
 - Phones must stay fast: no new lights or shadows, canvas textures 256×256 or smaller, and static scenery built through `gB`. Skip optional detail when `IS_TOUCH` is true or quality is low.
-- Never download images or audio from the internet, and never copy from Google Street View or YouTube. Only use files I put in the repo, and list each one in `CREDITS.md`.
+- Use the images and audio I put in the repo (`refs/`, `textures/`, `audio/`). Don't download media yourself unless I ask; downloading map data or other data is fine.
 
 ## Before you say you're done
 1. Run `node tools/check.js`. It must print "All checks passed". If it fails, fix the problem and run it again.

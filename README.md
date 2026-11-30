@@ -113,6 +113,10 @@ The game has to run on mid-range phones.
 - Build static scenery with `gB` (merged into a few draw calls), not one mesh per object.
 - Respect `IS_TOUCH` and the low-quality mode (G key): skip optional detail there.
 
-## Assets and credits
+## Assets
 
-All visuals and sounds are generated in code. If you add photos or recordings, use only your own or freely licensed files (CC0 / CC BY / CC BY-SA), and list each one with its source and licence in `CREDITS.md`.
+Most visuals and sounds are generated in code. Extra media lives in:
+
+- `refs/` holds reference photos for the AI to look at. The game doesn't load them.
+- `textures/` holds photo textures (512×512 or smaller, under 150 KB each).
+- `audio/gaali/` holds short voice clips (`<situation>_<n>.mp3`; a name ending in `_m` means a mild line).
