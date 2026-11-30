@@ -48,7 +48,7 @@ function updateOnFoot(dt) {
   const lf = kd('KeyA') || kd('ArrowLeft'), rt = kd('KeyD') || kd('ArrowRight');
   const sprint = (kd('ShiftLeft') || kd('ShiftRight')) && pl.stam > 1;
   pl.boost = Math.max(0, pl.boost - dt);
-  pl.stam = clamp(pl.stam + (sprint && up && !dn ? -(pl.boost > 0 ? 3 : 15) : 7) * dt, 0, 100);
+  pl.stam = clamp(pl.stam + (sprint && up && !dn ? -(pl.boost > 0 ? 3 : 15) * (pl.staminaRate || 1) : 7) * dt, 0, 100);
   pl.h = wrapAngle(pl.h + ((rt ? 1 : 0) - (lf ? 1 : 0)) * 2.7 * dt);
   let target = 0;
   if (up && !dn) target = sprint ? 10 : 5.2; else if (dn && !up) target = -2.8;

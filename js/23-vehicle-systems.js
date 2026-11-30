@@ -257,5 +257,6 @@ function useStall() {
   if (money < s[3]) { hintFlash(s[2] + ' costs ₹' + s[3] + '. You are short.'); return; }
   money -= s[3]; pl.stam = 100; pl.boost = 25; healPlayer(15);
   hintFlash(s[2] + ': ₹' + s[3] + '. You feel ready to run.');
+  charEvent('stallBought', s[2]);
   Snd.blip('ok');
 }

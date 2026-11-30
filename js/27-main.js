@@ -83,6 +83,7 @@ function setState(s) {
 function startGame() {
   if (state !== STATE.MENU) return;
   Snd.init();
+  charStart();      // the chosen character's pocket money and health (12b-characters.js)
   camSnap = true;
   setState(STATE.PLAYING);
   try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); window.focus(); } catch (e) { /* ignore */ }

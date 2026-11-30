@@ -81,8 +81,8 @@ PB.prototype.build = function () {
   return g;
 };
 
-// ---- one painted atlas: eight faces on the top row, clothing fronts on the bottom row ----
-const CS = 128, ATW = 1024, ATH = 256;
+// ---- one painted atlas: faces on the top row, clothing fronts on the bottom row ----
+const CS = 128, ATW = 2048, ATH = 256;      // 16 cells per row: faces on the top row, clothing fronts below
 function cellUV(col, row) {
   return { u0: (col * CS + 2) / ATW, u1: ((col + 1) * CS - 2) / ATW, v0: 1 - ((row + 1) * CS - 2) / ATH, v1: 1 - (row * CS + 2) / ATH };
 }
@@ -94,9 +94,10 @@ const FACES = [
   { skin: '#b07848', hair: '#9a9a96', moustache: true, old: true },
   { skin: '#8f5f38', hair: '#0f0c0a', glasses: true },
   { skin: '#c08a5a', hair: '#201610', female: true },
-  { skin: '#9a6a40', hair: '#15100c', stubble: true }
+  { skin: '#9a6a40', hair: '#15100c', stubble: true },
+  { skin: '#c8946a', hair: '#1c110c', female: true, sun: true, lip: '#b4545e' }          // 8: Shanaya (12b-characters.js): big black sunglasses, nude lip
 ];
-const CLOTH = { plain: 0, shirt: 1, kurta: 2, tee: 3, sari: 4, check: 5, stripe: 6, jeans: 7 };
+const CLOTH = { plain: 0, shirt: 1, kurta: 2, tee: 3, sari: 4, check: 5, stripe: 6, jeans: 7, cami: 8 };
 const texPeople = makeTex(ATW, ATH, (g) => {
   const ell = (x, y, rx, ry) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fill(); };
   FACES.forEach((F, i) => {
@@ -128,13 +129,18 @@ const texPeople = makeTex(ATW, ATH, (g) => {
       g.fillStyle = F.beard ? F.hair : 'rgba(20,15,10,0.3)';
       g.beginPath(); g.moveTo(13, 68); g.lineTo(30, 86); g.quadraticCurveTo(64, 82, 98, 86); g.lineTo(115, 68); g.lineTo(CS, 72); g.lineTo(CS, CS); g.lineTo(0, CS); g.lineTo(0, 72); g.closePath(); g.fill();
     }
-    g.strokeStyle = F.female ? '#a02c3c' : (F.beard ? '#7a4a40' : 'rgba(95,40,32,0.9)'); g.lineWidth = F.female ? 4.2 : 3;   // mouth
+    g.strokeStyle = F.lip || (F.female ? '#a02c3c' : (F.beard ? '#7a4a40' : 'rgba(95,40,32,0.9)')); g.lineWidth = F.female ? 4.2 : 3;   // mouth
     g.beginPath(); g.moveTo(52, 99); g.quadraticCurveTo(64, 103.5, 76, 99); g.stroke();
     if (F.moustache) { g.strokeStyle = F.hair; g.lineWidth = 6.5; g.beginPath(); g.moveTo(47, 93.5); g.quadraticCurveTo(64, 87, 81, 93.5); g.stroke(); }
     if (F.bindi) { g.fillStyle = '#c21d1d'; ell(64, 46, 2.7, 2.7); }
     if (F.glasses) {
       g.fillStyle = '#0d0d0f'; g.fillRect(32, 54, 24, 14); g.fillRect(72, 54, 24, 14); g.fillRect(56, 58, 16, 3); g.fillRect(12, 58, 20, 3); g.fillRect(96, 58, 20, 3);
       g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(35, 56, 8, 4); g.fillRect(75, 56, 8, 4);
+    }
+    if (F.sun) {                                                                                      // big dark sunglasses: two wide lenses, a bridge, temples
+      const lens = (x0) => { g.beginPath(); g.moveTo(x0 + 6, 50); g.lineTo(x0 + 30, 50); g.quadraticCurveTo(x0 + 36, 50, x0 + 35, 58); g.lineTo(x0 + 31, 71); g.quadraticCurveTo(x0 + 28, 78, x0 + 20, 77); g.lineTo(x0 + 8, 76); g.quadraticCurveTo(x0 - 1, 74, x0 + 1, 62); g.quadraticCurveTo(x0 + 1, 51, x0 + 6, 50); g.fill(); };
+      g.fillStyle = '#09090b'; lens(24); lens(69); g.fillRect(58, 54, 12, 3.5); g.fillRect(8, 54, 18, 3.5); g.fillRect(102, 54, 18, 3.5);
+      g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(31, 54, 11, 3); g.fillRect(76, 54, 11, 3);
     }
     g.restore();
   });
@@ -163,6 +169,13 @@ const texPeople = makeTex(ATW, ATH, (g) => {
   });
   cloth(CLOTH.check, () => { g.strokeStyle = 'rgba(0,0,0,0.2)'; g.lineWidth = 3; for (let k = 4; k < CS; k += 13) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, CS); g.moveTo(0, k); g.lineTo(CS, k); g.stroke(); } placket(CS); collar(); });
   cloth(CLOTH.stripe, () => { g.fillStyle = 'rgba(0,0,0,0.17)'; for (let x = 2; x < CS; x += 10) g.fillRect(x, 0, 4, CS); placket(CS); collar(); });
+  cloth(CLOTH.cami, () => {                                   // cream lace-trimmed cami with a tie at the chest (Shanaya)
+    g.fillStyle = 'rgba(130,100,70,0.22)';
+    for (let x = 0; x < CS; x += 8) { g.beginPath(); g.arc(x + 4, 4, 4.5, 0, PI); g.fill(); g.beginPath(); g.arc(x + 4, CS - 3, 4.5, PI, TAU); g.fill(); }
+    g.strokeStyle = 'rgba(130,100,70,0.42)'; g.lineWidth = 1.3;
+    g.beginPath(); g.moveTo(64, 12); g.lineTo(58, 44); g.moveTo(64, 12); g.lineTo(70, 44); g.moveTo(64, 20); g.lineTo(54, 30); g.moveTo(64, 20); g.lineTo(74, 30); g.stroke();
+    g.fillStyle = 'rgba(130,100,70,0.2)'; for (let x = 6; x < CS; x += 5) { g.fillRect(x, 10, 1.4, 5); }
+  });
   cloth(CLOTH.jeans, () => { g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(64, CS); g.lineTo(64, 70); g.stroke(); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, CS - 10, CS, 10); });
 });
 texPeople.anisotropy = 4;
@@ -188,6 +201,8 @@ const PRESETS = [
   { face: 0, top: 'tee',    topCol: 0x3c8dbc, botCol: 0x2f3a55, shoe: 0xf0f0f0 }
 ];
 const P_COP = { face: 1, top: 'shirt', topCol: 0xb89b68, botCol: 0xa88c5c, shoe: 0x1c1c1c, cap: 0x2a3350, belt: 0x3a2a1a, id: 'cop' };
+// Shanaya, from the reference photo: long wavy dark hair, big black sunglasses, cream lace cami, dark denim mini skirt with a brown belt, brown designer bag
+const P_SHANAYA = { face: 8, top: 'cami', topCol: 0xefe3cf, botCol: 0x2b3548, shoe: 0xf6f6f6, hair: 'long', hairVol: true, cami: true, bare: true, skirt: true, bareLegs: true, belt: 0x6b4423, beltGold: true, hipBag: 0x7a4a26, id: 'shanaya' };
 const P_PLAYER = { face: 7, top: 'tee', topCol: 0xf2b705, botCol: 0x30456e, shoe: 0xf2f2f2, backpack: 0x7a2a22, id: 'player' };
 PRESETS.push(
   { face: 0, top: 'shirt', topCol: 0xf4f4f2, botCol: 0x1f2f55, shoe: 0x1c1c1c, small: 0.84, bag: 0x2f6fb5 },                    // school uniform
@@ -211,19 +226,33 @@ function figBody(pb, P, seated) {
   if (P.sari && !seated) rings = [[0.05, 0.2, 0.23], [0.5, 0.15, 0.2], [0.88, 0.112, 0.172], [1.08, 0.098, 0.152], [1.32, 0.116, 0.186], [1.45, 0.1, 0.2], [1.5, 0.055, 0.07]];
   else if (P.long && !seated) rings = [[0.5, 0.14, 0.205], [0.86, 0.113, 0.176], [1.08, 0.1, 0.156], [1.32, 0.118, 0.19], [1.45, 0.1, 0.2], [1.5, 0.055, 0.07]];
   else rings = [[0.84, 0.106, 0.166], [1.08, 0.097, 0.152], [1.32, 0.117, 0.188], [1.45, 0.1, 0.2], [1.5, 0.055, 0.07]];
-  pb.lathe(rings, P.topCol, cell);
+  if (P.cami) {                                                   // fitted cami: cloth up to the chest, bare shoulders above, thin straps
+    pb.lathe([[0.84, 0.106, 0.166], [1.08, 0.097, 0.152], [1.30, 0.114, 0.184]], P.topCol, cell);
+    pb.lathe([[1.30, 0.114, 0.184], [1.45, 0.1, 0.2], [1.5, 0.055, 0.07]], skin, PLAIN);
+    for (const s of [1, -1]) pb.tube(0, 1.31, s * 0.09, 0, 1.46, s * 0.15, 0.013, 0.013, P.topCol, PLAIN);
+  } else pb.lathe(rings, P.topCol, cell);
+  if (P.skirt) pb.lathe([[0.62, 0.17, 0.25], [0.74, 0.135, 0.2], [0.88, 0.108, 0.168]], P.botCol, PLAIN);      // a mini skirt
   if (!P.sari || seated) pb.lathe([[0.72, 0.085, 0.14], [0.86, 0.108, 0.168]], P.long || P.sari ? P.topCol : P.botCol, PLAIN);     // hips
   pb.tube(0, 1.47, 0, 0.006, 1.6, 0, 0.05, 0.046, skin, PLAIN);                                                                // neck
   pb.ellip(0.012, 1.675, 0, 0.1, 0.126, 0.093, 0xffffff, cellUV(P.face, 0), true);                                            // head
-  for (const s of [1, -1]) pb.ellip(0, 1.425, s * 0.215, 0.06, 0.06, 0.06, P.topCol, PLAIN);                                  // shoulders
+  for (const s of [1, -1]) pb.ellip(0, 1.425, s * 0.215, 0.06, 0.06, 0.06, P.bare ? skin : P.topCol, PLAIN);                                  // shoulders
   const hair = hairOf(P);
   if (P.hair === 'long') pb.ellip(-0.05, 1.57, 0, 0.075, 0.2, 0.1, hair, PLAIN);
+  if (P.hairVol) {                                                // long, full, wavy hair past the shoulders
+    pb.ellip(-0.06, 1.5, 0, 0.095, 0.3, 0.125, hair, PLAIN); pb.ellip(-0.01, 1.76, 0, 0.1, 0.05, 0.1, hair, PLAIN);
+    for (const s of [1, -1]) pb.ellip(-0.01, 1.52, s * 0.105, 0.05, 0.22, 0.045, hair, PLAIN);
+  }
   if (P.hair === 'bun') pb.ellip(-0.105, 1.71, 0, 0.055, 0.055, 0.06, hair, PLAIN);
   if (P.turban) { pb.ellip(0.0, 1.752, 0, 0.122, 0.088, 0.116, P.turban, PLAIN); pb.ellip(0.02, 1.80, 0, 0.085, 0.05, 0.08, P.turban, PLAIN); }
   if (P.dupatta) { pb.tube(0.07, 1.44, -0.16, 0.085, 1.0, 0.15, 0.04, 0.045, P.dupatta, PLAIN); pb.tube(-0.08, 1.44, -0.17, -0.11, 0.85, -0.17, 0.04, 0.05, P.dupatta, PLAIN); }
   if (P.pallu) { pb.tube(0.08, 1.46, 0.16, 0.09, 1.0, -0.14, 0.042, 0.05, shade(P.pallu, 0.85), PLAIN); pb.tube(-0.08, 1.46, 0.17, -0.12, 0.7, 0.17, 0.045, 0.07, shade(P.pallu, 0.85), PLAIN); }
   if (P.cap) { pb.ellip(0.008, 1.79, 0, 0.112, 0.05, 0.106, P.cap, PLAIN); pb.ellip(0.1, 1.762, 0, 0.065, 0.014, 0.085, 0x15181c, PLAIN); }
   if (P.belt) pb.lathe([[0.86, 0.11, 0.17], [0.92, 0.106, 0.166]], P.belt, PLAIN);
+  if (P.beltGold) pb.ellip(0.112, 0.89, 0, 0.02, 0.027, 0.04, 0xd9b24a, PLAIN);                // belt buckle
+  if (P.hipBag) {                                                  // a small designer shoulder bag: strap across the back, bag at the hip, gold clasp
+    pb.tube(-0.1, 1.42, 0.15, -0.15, 1.02, -0.12, 0.014, 0.014, P.hipBag, PLAIN);
+    pb.ellip(-0.15, 0.98, -0.12, 0.045, 0.075, 0.095, P.hipBag, PLAIN); pb.ellip(-0.19, 1.02, -0.12, 0.012, 0.02, 0.03, 0xd9b24a, PLAIN);
+  }
   if (P.backpack) pb.ellip(-0.17, 1.2, 0, 0.085, 0.21, 0.15, P.backpack, PLAIN);
   if (P.bag) pb.ellip(-0.16, 1.22, 0, 0.075, 0.17, 0.14, P.bag, PLAIN);
 }
@@ -231,7 +260,7 @@ function figBody(pb, P, seated) {
 function figLeg(pb, P, ox, oy, oz, hipA, kneeA) {
   const L1 = 0.44, L2 = 0.42, kx = ox + Math.sin(hipA) * L1, ky = oy - Math.cos(hipA) * L1, a2 = hipA + kneeA;
   const ax = kx + Math.sin(a2) * L2, ay = ky - Math.cos(a2) * L2, fx = Math.cos(a2), fy = Math.sin(a2);
-  const col = P.sari ? P.topCol : P.botCol;
+  const col = P.bareLegs ? skinOf(P) : (P.sari ? P.topCol : P.botCol);
   pb.tube(ox, oy, oz, kx, ky, oz, 0.084, 0.066, col, PLAIN);
   pb.ellip(kx, ky, oz, 0.066, 0.066, 0.066, col, PLAIN);
   pb.tube(kx, ky, oz, ax, ay, oz, 0.064, 0.047, col, PLAIN);
@@ -240,7 +269,7 @@ function figLeg(pb, P, ox, oy, oz, hipA, kneeA) {
 function figArm(pb, P, ox, oy, oz, shA, elA) {
   const ex = ox + Math.sin(shA) * 0.27, ey = oy - Math.cos(shA) * 0.27, a2 = shA + elA;
   const hx = ex + Math.sin(a2) * 0.25, hy = ey - Math.cos(a2) * 0.25, skin = skinOf(P);
-  pb.tube(ox, oy, oz, ex, ey, oz, 0.057, 0.047, P.topCol, PLAIN);
+  pb.tube(ox, oy, oz, ex, ey, oz, 0.057, 0.047, P.bare ? skin : P.topCol, PLAIN);
   pb.ellip(ex, ey, oz, 0.047, 0.047, 0.047, P.longSleeve ? P.topCol : skin, PLAIN);
   pb.tube(ex, ey, oz, hx, hy, oz, 0.045, 0.036, P.longSleeve ? P.topCol : skin, PLAIN);
   pb.ellip(hx + Math.sin(a2) * 0.05, hy - Math.cos(a2) * 0.05, oz, 0.04, 0.055, 0.032, skin, PLAIN);
@@ -297,7 +326,7 @@ for (const sp of staticPeople) {
 }
 // animated figure with knees: used for the player and for people in close-up scenes
 function addKnees(f) {
-  const P = f.P, mk = (hipA, part) => { const b = new PB(); if (part === 0) { const L1 = 0.44; b.tube(0, 0, 0, 0, -L1, 0, 0.084, 0.066, P.sari ? P.topCol : P.botCol, PLAIN); b.ellip(0, -L1, 0, 0.066, 0.066, 0.066, P.sari ? P.topCol : P.botCol, PLAIN); } else { b.tube(0, 0, 0, 0, -0.42, 0, 0.064, 0.047, P.sari ? P.topCol : P.botCol, PLAIN); b.ellip(0.06, -0.45, 0, 0.125, 0.05, 0.058, P.shoe, PLAIN); } return b.build(); };
+  const P = f.P, lc = P.bareLegs ? skinOf(P) : (P.sari ? P.topCol : P.botCol), mk = (hipA, part) => { const b = new PB(); if (part === 0) { const L1 = 0.44; b.tube(0, 0, 0, 0, -L1, 0, 0.084, 0.066, lc, PLAIN); b.ellip(0, -L1, 0, 0.066, 0.066, 0.066, lc, PLAIN); } else { b.tube(0, 0, 0, 0, -0.42, 0, 0.064, 0.047, lc, PLAIN); b.ellip(0.06, -0.45, 0, 0.125, 0.05, 0.058, P.shoe, PLAIN); } return b.build(); };
   const thigh = mk(0, 0), shin = mk(0, 1);
   for (const leg of [f.legL, f.legR]) {
     leg.geometry = thigh;

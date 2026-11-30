@@ -15,6 +15,7 @@
     <div id="money">₹500</div>
     <div id="pHp" title="Health"><div id="pHpFill"></div></div>
     <div id="stars" aria-label="Wanted level"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <div id="followers" style="display:none"></div>
     <div id="clock">08:30</div>
     <div id="place"></div>
     <div id="aqi"></div>
@@ -81,6 +82,7 @@
         <p class="touchHelp">Use the on-screen buttons: arrows on the left steer, the arrows on the right move you forward and back. Tap In/out beside a parked vehicle to drive it. Drift is the handbrake, Reset puts you back on the nearest road. Walk into a shop to the counter and tap In/out to buy, steal or rob (tap the buttons in the shop menu).</p>
       </div>
       <div>
+        <div id="charPick" aria-label="Choose your character"></div>
         <button id="playBtn" class="btn">Play</button>
         <p id="loadErr" role="alert"></p>
         <p class="fine"><b>Fighting:</b> face someone and punch with <kbd>C</kbd> or the Punch button; kick with <kbd>Shift</kbd> + <kbd>C</kbd> or by holding Run and tapping Punch. Three points of damage knock a person out for 15 seconds and they may drop cash; some hit back. Hit someone near the police and you get a star; hit a constable and you get two. Your health is the red bar beside your money: it refills slowly and food heals it. At zero you are WASTED and wake up on the nearest road, 10% poorer.</p>
@@ -108,6 +110,7 @@
       <button id="resumeBtn" class="btn">Resume</button>
       <button id="cancelBtn" class="btn small">Cancel job</button>
       <button id="respawnBtn" class="btn small">Respawn on road</button>
+      <button id="charBtn" class="btn small">Change character</button>
       <button id="smogBtn" class="btn small">Smog: on</button>
       <button id="cleanBtn" class="btn small">Gaali: Full</button>
       <button id="voiceBtn" class="btn small">Voices: On</button>
@@ -143,6 +146,7 @@
 <script src="js/10-people-models.js"></script>
 <script src="js/11-vehicles.js"></script>
 <script src="js/12-people.js"></script>
+<script src="js/12b-characters.js"></script>
 <script src="js/13-traffic.js"></script>
 <script src="js/14-police.js"></script>
 <script src="js/15-missions.js"></script>

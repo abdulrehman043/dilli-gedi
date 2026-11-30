@@ -10,14 +10,14 @@
 // Peds are driven from updatePeds() (12-people.js) while they have p.mel; constables (static people from 07-street-life.js)
 // become live actors only once they are hit or provoked. Per-frame update: updateMelee(), called from 26-look.js.
 // =====================================================================
-pl.hp = 100; pl.dead = 0; pl.hurtT = 0;
+pl.hp = pl.hpMax; pl.dead = 0; pl.hurtT = 0;
 const M_REACH = 1.6, M_KICK_REACH = 1.9, M_ARC = 0.85, M_SCAN = 20;
 let atk = null, atkCd = 0, crimeCd = 0, punchN = 0, hpShown = -1, footShown = true;
 const melCops = [];                         // live constable actors (hit or provoked)
 const hpFillEl = $('pHpFill'), hpBoxEl = $('pHp'), wastedEl = $('wasted');
 
 document.body.classList.add('onfoot');       // touch buttons: Run and Punch on foot, Horn and Drift in a vehicle (css/style.css)
-function healPlayer(n) { pl.hp = Math.min(100, pl.hp + n); }
+function healPlayer(n) { pl.hp = Math.min(pl.hpMax, pl.hp + n); }
 
 // ---- the player's own attack ----
 function meleeKey() {
@@ -78,7 +78,7 @@ function strike(kick) {
   meleeHit(t, kick);
 }
 function meleeHit(a, kick) {
-  const power = kick ? 2 : 1, dx = a.x - pl.x, dz = a.z - pl.z, d = hyp(dx, dz) || 1;
+  const power = (kick ? 2 : 1) * (pl.punch || 1), dx = a.x - pl.x, dz = a.z - pl.z, d = hyp(dx, dz) || 1;
   let m = a.mel;
   if (!m) {
     m = a.mel = { st: 'hit', t: 0, dmg: 0, vx: 0, vz: 0, fight: !a.cop && Math.random() < 0.3, atkT: 0.5, swing: 0, downT: 1, ko: false, dropped: false, sayCd: 0, stareCd: 0 };
@@ -102,6 +102,7 @@ function meleeHit(a, kick) {
   shake = Math.min(1, shake + (kick ? 0.12 : 0.06));
   if (m.sayCd <= 0) { m.sayCd = 2.4; gaaliSay(a.cop ? 'cop' : 'punch', a); }
   stareAt(a.x, a.z);
+  charEvent('punch');
   // the law
   if (crimeCd <= 0) {
     if (a.cop) { crimeCd = 2.5; addWanted(2); }
@@ -143,7 +144,7 @@ function poseActor(a, tilt, armL, armR, leg) {
 function hurtPlayer(d) {
   if (pl.dead > 0) return;
   pl.hp -= d; pl.hurtT = 6;
-  Snd.punch(0.8); Snd.ouch(); shake = Math.min(1, shake + 0.18);
+  Snd.punch(0.8); Snd.ouch(); shake = Math.min(1, shake + 0.18); charEvent('hurt');
   if (pl.hp <= 0) { pl.hp = 0; startWasted(); }
 }
 function endMel(a, run) {                         // a ped rejoins its lane (running away along it if run)
@@ -224,13 +225,13 @@ function meleeStepPed(p, dt) {
 
 // ---- WASTED ----
 function startWasted() {
-  pl.dead = 3.4; pl.speed = 0; atk = null;
+  pl.dead = 3.4; pl.speed = 0; atk = null; charEvent('hurt');
   if (wastedEl) wastedEl.classList.add('on');
   Snd.blip('fail');
 }
 function finishWasted() {
   const lost = Math.floor(money * 0.1);
-  money -= lost; pl.hp = 100; pl.dead = 0; pl.hurtT = 0;
+  money -= lost; pl.hp = pl.hpMax; pl.dead = 0; pl.hurtT = 0;
   if (wastedEl) wastedEl.classList.remove('on');
   respawn();
   hintFlash('You woke up on the nearest road' + (lost ? ' and ₹' + lost + ' is missing.' : '.'));
@@ -249,7 +250,7 @@ function updateMelee(dt) {
     f.armL.rotation.z = 1.5; f.armR.rotation.z = 1.4; f.legL.rotation.z = 0; f.legR.rotation.z = 0;
     if (pl.dead <= 0) finishWasted();
   } else {
-    if (pl.hurtT <= 0 && pl.hp < 100) pl.hp = Math.min(100, pl.hp + 1.1 * dt);     // slowly comes back
+    if (pl.hurtT <= 0 && pl.hp < pl.hpMax) pl.hp = Math.min(pl.hpMax, pl.hp + 1.1 * dt);     // slowly comes back
     if (atk && pl.vehicle) atk = null;
     if (atk) {
       atk.t += dt;
@@ -287,7 +288,7 @@ function updateMelee(dt) {
   const hp = Math.round(pl.hp);
   if (hp !== hpShown) {
     hpShown = hp;
-    if (hpFillEl) hpFillEl.style.width = hp + '%';
-    if (hpBoxEl) hpBoxEl.className = hp <= 30 ? 'low' : '';
+    if (hpFillEl) hpFillEl.style.width = Math.round(100 * hp / pl.hpMax) + '%';
+    if (hpBoxEl) hpBoxEl.className = hp <= 0.3 * pl.hpMax ? 'low' : '';
   }
 }

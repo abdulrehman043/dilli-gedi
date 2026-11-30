@@ -43,6 +43,7 @@ css/style.css       all styles, including the phone layout (body.touch, @media r
 js/01-core.js  …    game code, one file per system, loaded in number order
 js/27-main.js       the main loop (always loads last)
 tools/check.js      health check: syntax, script list, load order
+tools/gen-characters.py  makes the playable characters' voice lines (audio/chars/*.mp3, manifest.json, CHAR_DATA in js/12b-characters.js)
 tools/gen-gaali.py  makes the street-abuse voices (audio/gaali/*.mp3 + manifest.json + the list in js/20b-gaali.js) with edge-tts
 ```
 
@@ -63,6 +64,7 @@ tools/gen-gaali.py  makes the street-abuse voices (audio/gaali/*.mp3 + manifest.
 | `10-people-models` | low-poly humans (`makeFigure`, `PRESETS`) |
 | `11-vehicles` | vehicle types (`VT`) and models, parked vehicles |
 | `12-people` | player and pedestrians (`peds`, `updatePeds`) |
+| `12b-characters` | playable characters (Dilli Boy, Shanaya): picker, stats, voice lines, itchy fingers, followers |
 | `13-traffic` | traffic lanes and AI |
 | `14-police` | `money`, `wanted`, `addWanted()`, police chase |
 | `15-missions` | fares, parcels, Outer Circle race |

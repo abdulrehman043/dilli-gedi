@@ -33,7 +33,7 @@ function shopMenu(s, note) {
   btns.push({ label: 'Steal', fn: () => shopSteal(s) });
   if (s.T.rob) btns.push({ label: 'Rob the till', fn: () => shopRob(s) });
   btns.push({ label: 'Leave', fn: closeDialog });
-  const d = { title: s.name, text: (note || 'You have ₹' + money + '.') + '  Steal: 60% free item, else police.' + (s.T.rob ? ' Rob the till: ₹200-800, 2 stars.' : ''), buttons: btns };
+  const d = { title: s.name, text: (note || 'You have ₹' + money + '.') + '  Steal: ' + Math.round((pl.stealChance || 0.6) * 100) + '% free item, else police.' + (s.T.rob ? ' Rob the till: ₹200-800, 2 stars.' : ''), buttons: btns };
   if (dialog) { dialog = d; renderDialog(); } else openDialog(d);
 }
 function shopBuy(s, it) {
@@ -46,8 +46,8 @@ function shopSteal(s) {
   const it = pick(s.T.items);
   closeDialog();
   s.refuseT = gameT + 60;
-  if (Math.random() < 0.6) { giveItem(it); hintFlash('Chupke se utha liya!'); Snd.blip('ok'); }
-  else { gaaliSay('steal', s.keeper); addWanted(1); }
+  if (Math.random() < (pl.stealChance || 0.6)) { giveItem(it); hintFlash('Chupke se utha liya!'); Snd.blip('ok'); charEvent('steal'); }
+  else { gaaliSay('steal', s.keeper); addWanted(1); charEvent('caught'); }
 }
 function shopRob(s) {
   if (gameT < s.tillT) { shopMenu(s, 'The till is empty. Come back in a few minutes.'); return; }

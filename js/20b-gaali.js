@@ -38,7 +38,7 @@ function gaaliPlay(file, vol) {
   try {
     gaaliEl.onended = () => { gaaliPlaying = false; };
     gaaliEl.onerror = () => { gaaliPlaying = false; };
-    gaaliEl.src = 'audio/gaali/' + file; gaaliEl.volume = clamp(vol, 0, 1);
+    gaaliEl.src = file.indexOf('/') >= 0 ? file : 'audio/gaali/' + file;      // a bare name is a gaali file; other voices pass a full path gaaliEl.volume = clamp(vol, 0, 1);
     gaaliPlaying = true; gaaliSafe = performance.now() + 7000;
     const p = gaaliEl.play();
     if (p && p.catch) p.catch(() => { gaaliPlaying = false; });

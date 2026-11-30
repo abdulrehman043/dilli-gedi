@@ -1,0 +1,353 @@
+{
+ "shanaya": {
+  "auto": [
+   {
+    "f": "shanaya_auto_1_m.mp3",
+    "mild": true,
+    "t": "Arre bhaiya, isme toh seatbelt hi nahi hai!"
+   },
+   {
+    "f": "shanaya_auto_2_m.mp3",
+    "mild": true,
+    "t": "Bhaiya AC chala do. Wait, there's no AC? There's no DOOR?"
+   },
+   {
+    "f": "shanaya_auto_3_m.mp3",
+    "mild": true,
+    "t": "Meter se chaloge? What even is a meter?"
+   },
+   {
+    "f": "shanaya_auto_4_m.mp3",
+    "mild": true,
+    "t": "Is this thing, like, safe? It has three wheels. THREE."
+   },
+   {
+    "f": "shanaya_auto_5_m.mp3",
+    "mild": true,
+    "t": "Bhaiya, please don't honk. My ears are, like, very sensitive."
+   },
+   {
+    "f": "shanaya_auto_6_m.mp3",
+    "mild": true,
+    "t": "So this is the Delhi experience? Cute. Terrifying, but cute."
+   },
+   {
+    "f": "shanaya_auto_7_m.mp3",
+    "mild": true,
+    "t": "Mujhe Khan Market le chalo. What do you mean you don't know Khan Market?"
+   }
+  ],
+  "crowd": [
+   {
+    "f": "shanaya_crowd_1_m.mp3",
+    "mild": true,
+    "t": "Oh my gosh, my nails!"
+   },
+   {
+    "f": "shanaya_crowd_2_m.mp3",
+    "mild": true,
+    "t": "Excuse me? Personal space? Hello?"
+   },
+   {
+    "f": "shanaya_crowd_3_m.mp3",
+    "mild": true,
+    "t": "Ew, someone just touched me. Ew ew ew."
+   },
+   {
+    "f": "shanaya_crowd_4_m.mp3",
+    "mild": true,
+    "t": "Why is everyone so close? Is there a sale?"
+   },
+   {
+    "f": "shanaya_crowd_5_m.mp3",
+    "mild": true,
+    "t": "I cannot breathe. This is literally a sauna with people in it."
+   },
+   {
+    "f": "shanaya_crowd_6_m.mp3",
+    "mild": true,
+    "t": "Bhaiya, side please? Side? Hello? Okay, bye."
+   }
+  ],
+  "golgappa": [
+   {
+    "f": "shanaya_golgappa_1_m.mp3",
+    "mild": true,
+    "t": "What are these water balls? Why can't I just have sushi?"
+   },
+   {
+    "f": "shanaya_golgappa_2_m.mp3",
+    "mild": true,
+    "t": "Bhaiya, is this water filtered? Is it Bisleri?"
+   },
+   {
+    "f": "shanaya_golgappa_3_m.mp3",
+    "mild": true,
+    "t": "Is that, like, a boiled potato inside? Who does that?"
+   }
+  ],
+  "golgappa_low": [
+   {
+    "f": "shanaya_golgappa_low_1_m.mp3",
+    "mild": true,
+    "t": "I haven't eaten since, like, Tuesday. Okay, give me the water balls."
+   },
+   {
+    "f": "shanaya_golgappa_low_2_m.mp3",
+    "mild": true,
+    "t": "I'm so hungry I'm seeing golgappas everywhere. Oh wait, they're real."
+   },
+   {
+    "f": "shanaya_golgappa_low_3_m.mp3",
+    "mild": true,
+    "t": "My blood sugar is, like, a rumour. Bhaiya, quickly!"
+   }
+  ],
+  "golgappa_buy": [
+   {
+    "f": "shanaya_golgappa_buy_1_m.mp3",
+    "mild": true,
+    "t": "Okay fine, one. Just one."
+   },
+   {
+    "f": "shanaya_golgappa_buy_2_m.mp3",
+    "mild": true,
+    "t": "Fine, I'll try it. But I'm not posting this."
+   },
+   {
+    "f": "shanaya_golgappa_buy_3_m.mp3",
+    "mild": true,
+    "t": "Okay, okay, one plate. For research."
+   }
+  ],
+  "golgappa_more": [
+   {
+    "f": "shanaya_golgappa_more_1_m.mp3",
+    "mild": true,
+    "t": "...Bhaiya ek aur."
+   },
+   {
+    "f": "shanaya_golgappa_more_2_m.mp3",
+    "mild": true,
+    "t": "Oh my god. Bhaiya, ek aur. And, like, more water."
+   },
+   {
+    "f": "shanaya_golgappa_more_3_m.mp3",
+    "mild": true,
+    "t": "Why is it so tangy? So good. I hate this. Ek aur."
+   }
+  ],
+  "chai": [
+   {
+    "f": "shanaya_chai_1_m.mp3",
+    "mild": true,
+    "t": "I want a matcha. I don't want chai."
+   },
+   {
+    "f": "shanaya_chai_2_m.mp3",
+    "mild": true,
+    "t": "Do you have oat milk? No? Ugh, okay, cutting."
+   },
+   {
+    "f": "shanaya_chai_3_m.mp3",
+    "mild": true,
+    "t": "Is there a chai latte? Vanilla? No? Okay, I'm leaving."
+   },
+   {
+    "f": "shanaya_chai_4_m.mp3",
+    "mild": true,
+    "t": "Bhaiya, kulhad mein? Where is the Instagram-worthy glass?"
+   },
+   {
+    "f": "shanaya_chai_5_m.mp3",
+    "mild": true,
+    "t": "Chai in a plastic cup? Do I look like I am in a documentary?"
+   }
+  ],
+  "steal": [
+   {
+    "f": "shanaya_steal_1_m.mp3",
+    "mild": true,
+    "t": "Like, I can literally afford this. That's the point."
+   },
+   {
+    "f": "shanaya_steal_2_m.mp3",
+    "mild": true,
+    "t": "It's not stealing, it's a vibe."
+   },
+   {
+    "f": "shanaya_steal_3_m.mp3",
+    "mild": true,
+    "t": "Oops. My hand has, like, a mind of its own."
+   },
+   {
+    "f": "shanaya_steal_4_m.mp3",
+    "mild": true,
+    "t": "Don't look at me like that. It's an experience."
+   },
+   {
+    "f": "shanaya_steal_5_m.mp3",
+    "mild": true,
+    "t": "Free things just hit different. Fact."
+   },
+   {
+    "f": "shanaya_steal_6_m.mp3",
+    "mild": true,
+    "t": "Shh. It is, like, performance art."
+   }
+  ],
+  "caught": [
+   {
+    "f": "shanaya_caught_1_m.mp3",
+    "mild": true,
+    "t": "Do you know who my father is?"
+   },
+   {
+    "f": "shanaya_caught_2_m.mp3",
+    "mild": true,
+    "t": "Uncle please, it's a misunderstanding, I'm a Gemini!"
+   },
+   {
+    "f": "shanaya_caught_3_m.mp3",
+    "mild": true,
+    "t": "Officer, I have a lawyer. And a very long Instagram."
+   },
+   {
+    "f": "shanaya_caught_4_m.mp3",
+    "mild": true,
+    "t": "Uncle, I can explain. Okay, I can't, but I can cry."
+   },
+   {
+    "f": "shanaya_caught_5.mp3",
+    "mild": false,
+    "t": "Oh my god, bhosdike, let go of me!"
+   },
+   {
+    "f": "shanaya_caught_6_m.mp3",
+    "mild": true,
+    "t": "Oh my god, uncle, let go of me!"
+   },
+   {
+    "f": "shanaya_caught_7.mp3",
+    "mild": false,
+    "t": "My father will have your job, madarchod!"
+   },
+   {
+    "f": "shanaya_caught_8_m.mp3",
+    "mild": true,
+    "t": "My father will have your job, uncle!"
+   }
+  ],
+  "carjack": [
+   {
+    "f": "shanaya_carjack_1_m.mp3",
+    "mild": true,
+    "t": "Sorry uncle, mine now. I'll return it. Probably not."
+   },
+   {
+    "f": "shanaya_carjack_2_m.mp3",
+    "mild": true,
+    "t": "Uncle, move. I'm borrowing this. Emotionally, it's mine already."
+   },
+   {
+    "f": "shanaya_carjack_3_m.mp3",
+    "mild": true,
+    "t": "Ooh, is this a manual? Whatever. Vroom."
+   },
+   {
+    "f": "shanaya_carjack_4_m.mp3",
+    "mild": true,
+    "t": "Don't cry, uncle. Karma is, like, a thing."
+   },
+   {
+    "f": "shanaya_carjack_5_m.mp3",
+    "mild": true,
+    "t": "Thank you, bye! Five stars for the ride."
+   }
+  ],
+  "hurt": [
+   {
+    "f": "shanaya_hurt_1_m.mp3",
+    "mild": true,
+    "t": "Don't touch my hair!"
+   },
+   {
+    "f": "shanaya_hurt_2_m.mp3",
+    "mild": true,
+    "t": "This is so not aesthetic."
+   },
+   {
+    "f": "shanaya_hurt_3_m.mp3",
+    "mild": true,
+    "t": "Ow! That's, like, assault. I'm texting my therapist."
+   },
+   {
+    "f": "shanaya_hurt_4_m.mp3",
+    "mild": true,
+    "t": "My skin! Do you know what that serum costs?"
+   },
+   {
+    "f": "shanaya_hurt_5_m.mp3",
+    "mild": true,
+    "t": "I am literally going to faint. Dramatically."
+   },
+   {
+    "f": "shanaya_hurt_6.mp3",
+    "mild": false,
+    "t": "Oh my god, bhosdike, my bag!"
+   },
+   {
+    "f": "shanaya_hurt_7_m.mp3",
+    "mild": true,
+    "t": "Oh my god, uncle, my bag!"
+   },
+   {
+    "f": "shanaya_hurt_8.mp3",
+    "mild": false,
+    "t": "Madarchod, my manicure!"
+   },
+   {
+    "f": "shanaya_hurt_9_m.mp3",
+    "mild": true,
+    "t": "Oh no, my manicure!"
+   }
+  ],
+  "idle": [
+   {
+    "f": "shanaya_idle_1_m.mp3",
+    "mild": true,
+    "t": "Should I go back home? ...Nah."
+   },
+   {
+    "f": "shanaya_idle_2_m.mp3",
+    "mild": true,
+    "t": "Delhi is so dusty, my skin is literally crying."
+   },
+   {
+    "f": "shanaya_idle_3_m.mp3",
+    "mild": true,
+    "t": "I need a coffee. A real one. Not whatever this is."
+   },
+   {
+    "f": "shanaya_idle_4_m.mp3",
+    "mild": true,
+    "t": "Why does everything smell like chai and diesel?"
+   },
+   {
+    "f": "shanaya_idle_5_m.mp3",
+    "mild": true,
+    "t": "Papa ne card block kar diya. Wow. Rude."
+   },
+   {
+    "f": "shanaya_idle_6_m.mp3",
+    "mild": true,
+    "t": "Is that a cow? In the road? I love this city. Wait, no."
+   },
+   {
+    "f": "shanaya_idle_7_m.mp3",
+    "mild": true,
+    "t": "Someone take a picture of me. For, like, evidence."
+   }
+  ]
+ }
+}

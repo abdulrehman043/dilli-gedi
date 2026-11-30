@@ -69,6 +69,7 @@ function finishSnatch() {
   }
   v.lane = null; v.stolen = true; v.kind = 'player'; v.driven = true; v.vx = 0; v.vz = 0; v.speed = 0; v.side = 0; v.hitT = 0;
   if (driveables.indexOf(v) < 0) driveables.push(v);
+  charEvent('carjack');
   pl.vehicle = v;
   pl.fig.grp.visible = false;
   pl.sit = (v.type === 'scooter' || v.type === 'bike') ? pl.sitRide : (v.type === 'rick' ? pl.sitPedal : null);

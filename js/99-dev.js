@@ -7,6 +7,8 @@
 //   &cam=0|1|2         camera: chase, far, bonnet
 //   &melee=punch|kick|wasted  stage a fight (needs peds near the player, e.g. x=2&z=240)
 //   &pause=1           open the pause menu
+//   &char=shanaya      play as that character
+//   &front=1           camera in front of the player (to see the face)
 //   &smog=0            pollution off
 //   &hud=0             hide HUD, touch buttons and messages
 //   &touch=1           phone layout (read in js/01-core.js)
@@ -19,7 +21,9 @@
   const x = num('x'), z = num('z'), h = num('h'), t = num('tod'), cam = num('cam');
   if (t !== null) tod = t;
   if (cam !== null) camView = cam;
+  if (q.get('char') && CHARACTERS[q.get('char')]) setCharacter(q.get('char'));      // dev: &char=shanaya
   startGame();
+  if (q.get('front') === '1') { const uc = updateCamera; updateCamera = function (dt) { uc(dt); camera.position.set(pl.x + Math.cos(pl.h) * 2.4, Y_ENT + 1.55, pl.z + Math.sin(pl.h) * 2.4); camera.lookAt(pl.x, Y_ENT + 1.45, pl.z); }; }      // dev: look at the player from the front
   if (q.get('smog') === '0' && smogOn) toggleSmog();
   if (x !== null && z !== null) {
     pl.x = x; pl.z = z;
