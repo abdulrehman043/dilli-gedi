@@ -6,10 +6,13 @@
 // Shops are built in 07b-shop-interiors.js and used in 23b-shops.js.
 // Prices are rough 2025 Delhi street/market prices (CP and Janpath run a little dearer than the lanes).
 // =====================================================================
-// item: n = name, p = price in rupees, st = stamina it restores (food), inv = true keeps it in the bag
+// item: n = name, p = price in rupees, st = stamina it restores (food), inv = true keeps it in the bag, sut = a loose cigarette (lights up, see 23c-sutta.js)
 const SHOP_TYPES = {
   kirana: { letter: 'K', col: '#e8892b', board: '#c8691a', rob: true, lines: ['Aur kuch?', 'Le lo bhaiya!'], goods: [0xd9372b, 0xf2c94c, 0x3c8dbc, 0x5aa55a], items: [
     { n: 'Cold drink', p: 20, st: 25 }, { n: 'Chips', p: 10, st: 12 }, { n: 'Gutka', p: 10, inv: true }, { n: 'Matchbox', p: 2, inv: true }] },
+  paan: { letter: 'P', col: '#3fae4a', board: '#1f7d34', rob: true, lines: ['Paan lagau, bhaiya?', 'Aao bhaiya, kya doon?'], goods: [0x3fae4a, 0xf2c94c, 0xd9372b, 0xf4f4f4], items: [
+    { n: 'Gold Flake', p: 18, st: 15, sut: 1 }, { n: 'Wills Navy Cut', p: 15, st: 15, sut: 1 }, { n: 'Classic Milds', p: 25, st: 15, sut: 1 },
+    { n: 'Meetha paan', p: 30, st: 10 }, { n: 'Matchbox', p: 2, inv: true }] },
   dhaba: { letter: 'D', col: '#d9372b', board: '#a3261c', rob: false, lines: ['Garam garam khana!', 'Baitho, baitho!'], goods: [0xb9bcc0, 0xd9a05b, 0xe8e2d0, 0x8a8f96], items: [
     { n: 'Veg thali', p: 150, st: 100 }, { n: 'Aloo paratha', p: 60, st: 45 }, { n: 'Lassi', p: 50, st: 30 }] },
   clothes: { letter: 'C', col: '#9b59d0', board: '#6b3a99', rob: true, lines: ['Sasta laga dunga!', 'Dekho, dekho!'], goods: [0xd95f4b, 0x3c8dbc, 0x5aa55a, 0xc060a0, 0xf2c94c], items: [
@@ -27,13 +30,13 @@ const SHOP_TYPES = {
 // ['stall', side, z, type, name]      a walk-in shop that replaces one 5 m stall building in the Janpath row
 //                                      (side +1 = east row, -1 = west row; z is the slot start, 190 + 5k)
 const SHOP_DEFS = [
-  ['cp', 102.4, 3 * PI / 8, 'kirana', 'Sharma Paan Bhandar', 1],
+  ['cp', 102.4, 3 * PI / 8, 'paan', 'Sharma Paan Bhandar', 1],
   ['cp', 69.6, 7 * PI / 8, 'dhaba', 'Rajdhani Dhaba', -1],
   ['cp', 156.6, 11 * PI / 8, 'clothes', 'Fashion Corner', 1],
   ['cp', 123.4, 13 * PI / 8, 'mobile', 'Palika Mobile Zone', -1],
   ['cp', 102.4, 13 * PI / 8, 'sweet', 'Chhote Lal Mithaiwala', 1],
   ['cp', 156.6, 5 * PI / 8, 'chemist', 'Gupta Medical Hall', 1],
-  ['stall', 1, 235, 'kirana', 'Rinku Cold Drinks & Paan'],
+  ['stall', 1, 235, 'paan', 'Rinku Cold Drinks & Paan'],
   ['stall', 1, 275, 'dhaba', 'Janpath Chaat Dhaba'],
   ['stall', 1, 310, 'mobile', 'Gadget Gali Mobiles'],
   ['stall', -1, 240, 'chemist', 'Jan Seva Medical Store'],

@@ -5,6 +5,7 @@
 // =====================================================================
 let money = 500;
 let wanted = 0, crashCd = 0, clearT = 0, bustT = 0, copNear = 1e9;
+let calmT = 0;          // seconds of sutta "calm" left: the police clear timer runs 1.5x faster (see 23c-sutta.js)
 const cops = [];
 const matCopR = new THREE.MeshBasicMaterial({ color: 0xff2a2a }), matCopB = new THREE.MeshBasicMaterial({ color: 0x2a6bff });
 const _copLG = new THREE.BoxGeometry(0.3, 0.16, 0.42), _copLGs = new THREE.BoxGeometry(0.16, 0.12, 0.2);
@@ -126,7 +127,7 @@ function updateCops(dt) {
 function updateWanted(dt) {
   crashCd = Math.max(0, crashCd - dt);
   if (wanted <= 0) { clearT = 0; bustT = 0; return; }
-  if (copNear < 45) clearT = 0; else clearT += dt;
+  if (copNear < 45) clearT = 0; else clearT += dt * (calmT > 0 ? 1.5 : 1);
   if (clearT >= 20) {
     wanted--;
     clearT = 12;

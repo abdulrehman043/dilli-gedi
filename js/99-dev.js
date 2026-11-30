@@ -25,6 +25,11 @@
     for (let i = 0; i < 3; i++) resolveStatic(pl, PR, false);
     camSnap = true;
   }
+  if (q.get('sutta') === '1') {      // dev: keep a cigarette lit, and run the smoke ahead 5 s because the headless screenshot only renders a few frames
+    smokeSutta({ n: 'Gold Flake', p: 18, st: 15, sut: 1 }, 600);
+    pl.fig.grp.position.set(pl.x, Y_ENT, pl.z); pl.fig.grp.rotation.set(0, -pl.h, 0);
+    for (let i = 0; i < 100; i++) { gameT += 0.05; updateSutta(0.05); }
+  }
   toastT = 0.01;
   if (q.get('hud') === '0') {
     const st = document.createElement('style');

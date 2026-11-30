@@ -52,6 +52,7 @@ function updateHUD2(dt) {
 // one entry point for everything new, called once per frame while playing
 function updateExtras(dt) {
   updateSnatch(dt);
+  updateSutta(dt);
   updateRoadblocks(dt);
   updateServices(dt);
   updateRain(dt);

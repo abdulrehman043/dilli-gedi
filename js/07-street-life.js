@@ -104,6 +104,7 @@ const METRO = { z: -350, y: 9, station: -270 };
 
 // ---------------- street vendors' carts, and a few resting cows ----------------
 const vendorSpots = [], stallSpots = [];
+const smokerSpots = [];     // seated chai-stall customers who smoke: [mouthX, mouthY, mouthZ, facing] (puffs are made in 23c-sutta.js)
 function cart(x, z, rot, goods) {
   const c = Math.cos(rot), s = Math.sin(rot), P = (lx, lz) => [x + lx * c - lz * s, z + lx * s + lz * c];
   gB.box(x, 0.92, z, 1.9, 0.1, 1.1, 0x8a6a3c, rot);
@@ -257,7 +258,16 @@ for (const nk of [[-120, 210, 0], [124, -210, 0], [-350, -100, PI / 2], [490, 30
 }
 
 // ---------------- tea stalls with a bench and plastic stools ----------------
+let chaiN = 0;
+// a seated customer with a cigarette: a tiny white stick with an orange tip at the mouth (head is 1.675 m up, minus 0.42 for sitting)
+function smoker(px, pz, h) {
+  const ch = Math.cos(h), sh = Math.sin(h), my = Y_ENT + 1.2;
+  gB.box(px + ch * 0.16, my, pz + sh * 0.16, 0.09, 0.012, 0.012, 0xf4f1e8, h);
+  gB.box(px + ch * 0.215, my, pz + sh * 0.215, 0.016, 0.014, 0.014, 0xff6a14, h);
+  smokerSpots.push([px + ch * 0.225, my, pz + sh * 0.225, h]);
+}
 function chaiStall(x, z, rot) {
+  const k = chaiN++;
   const c = Math.cos(rot), s = Math.sin(rot), P = (lx, lz) => [x + lx * c - lz * s, z + lx * s + lz * c];
   gB.boxAO(x, 1.1, z, 1.3, 2.2, 2.3, pick([0x1f6b8a, 0x2f8f4f, 0x8a3a2a]), rot);
   let p = P(0.85, 0); gB.box(p[0], 0.98, p[1], 0.5, 0.08, 2.3, 0x8a6a3c, rot);
@@ -270,8 +280,14 @@ function chaiStall(x, z, rot) {
   p = P(2.5, 0); gB.box(p[0], 0.46, p[1], 0.42, 0.07, 1.9, 0x8a6a3c, rot);
   for (const e of [-0.8, 0.8]) { p = P(2.5, e); gB.box(p[0], 0.22, p[1], 0.36, 0.44, 0.07, 0x6b4a2f, rot); }
   for (const e of [[1.9, 1.5], [3.0, -1.4]]) { p = P(e[0], e[1]); gB.cyl(p[0], 0, p[1], 0.2, 0.25, 0.46, 8, 0xc8322b); }
-  p = P(2.5, 0.45); staticPeople.push([p[0], p[1], rot + PI, 3, 'sit']);
-  p = P(2.5, -0.45); staticPeople.push([p[0], p[1], rot + PI, 14, 'sit']);
+  p = P(2.5, 0.45); staticPeople.push([p[0], p[1], rot + PI, 3, 'sit']); if (k % 2 === 0) smoker(p[0], p[1], rot + PI);
+  p = P(2.5, -0.45); staticPeople.push([p[0], p[1], rot + PI, 14, 'sit']); if (k % 3 === 1) smoker(p[0], p[1], rot + PI);
+  if (k % 2 === 0) {          // a small hanging cigarette-brand board at the corner of the awning, made like the sign above
+    p = P(2.08, -1.15); const q1 = P(2.08, -1.5), q2 = P(2.08, -0.8);
+    gB.box(q1[0], 2.15, q1[1], 0.012, 0.3, 0.012, 0x3a3f46, rot); gB.box(q2[0], 2.15, q2[1], 0.012, 0.3, 0.012, 0x3a3f46, rot);
+    gB.box(p[0] - c * 0.02, 1.93, p[1] - s * 0.02, 0.03, 0.3, 0.92, 0x15181c, rot);
+    sign(SIGN_SUTTA, p[0], 1.93, p[1], 0.86, 0.26, c, s);
+  }
   p = P(0.95, 1.55); staticPeople.push([p[0], p[1], rot, 9, 'stand']);
   addCircle(x, z, 1.35, 2.3, { solid: true });
   p = P(2.5, 0); addCircle(p[0], p[1], 1.0, 1);

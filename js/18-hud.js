@@ -136,7 +136,7 @@ function updateHUD(dt) {
   else {
     const nv = nearShop(1.5) ? null : nearestDriveable();
     if (nv) hint = EK + ': drive the ' + nv.T.name.toLowerCase();
-    else if (!snatch) { const ov = nearestOccupied(); if (ov) hint = EK + ': throw the driver out of the ' + ov.T.name.toLowerCase(); else { const sh = nearShop(); const st = sh ? null : nearStall(); if (sh) hint = EK + ': ' + sh.name; else if (st) hint = EK + ': ' + st[2].toLowerCase() + ' ₹' + st[3]; } }
+    else if (!snatch) { const ov = nearestOccupied(); if (ov) hint = EK + ': throw the driver out of the ' + ov.T.name.toLowerCase(); else { const sh = nearShop(); const st = sh ? null : nearStall(); if (sh) hint = EK + ': ' + sh.name; else if (st) hint = EK + ': ' + (st[2] === 'Chai' ? 'chai stall (chai ₹' + st[3] + ', sutta)' : st[2].toLowerCase() + ' ₹' + st[3]); } }
   }
   setText(el.hint, hint);
   const hc = hint ? 'show' : '';

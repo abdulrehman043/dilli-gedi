@@ -23,6 +23,7 @@ function refreshInv() { const e = document.getElementById('invList'); if (e) e.t
 refreshInv();
 function giveItem(it) {
   if (it.st) { pl.stam = clamp(pl.stam + it.st, 0, 100); if (it.st >= 45) pl.boost = Math.max(pl.boost, 15); }
+  if (it.sut) smokeSutta(it);
   if (it.inv) { pl.inv[it.n] = (pl.inv[it.n] || 0) + 1; refreshInv(); }
 }
 
@@ -37,6 +38,7 @@ function shopMenu(s, note) {
 function shopBuy(s, it) {
   if (money < it.p) { Snd.blip('bad'); shopMenu(s, it.n + ' costs ₹' + it.p + '. You have only ₹' + money + '.'); return; }
   money -= it.p; giveItem(it); Snd.blip('ok');
+  if (it.sut) { closeDialog(); suttaBought(it, s.keeper); return; }       // back to the street so you see yourself light up
   shopMenu(s, 'Bought ' + it.n + '. You have ₹' + money + ' left.');
 }
 function shopSteal(s) {
