@@ -53,9 +53,10 @@ tools/check.js      health check: syntax, script list, load order
 | `04-geometry` | `gB` merged-geometry builder (`gB.box`, `gB.cyl`, `gB.boxAO`), instancing |
 | `05-textures` | every texture painted on a canvas (`makeTex`, `drawShop`) |
 | `05b-shop-defs` | shop types, prices and the list of shop spots (`SHOP_TYPES`, `SHOP_DEFS`) |
+| `05c-shop-build` | geometry and colliders for walk-in shops (`buildShopRoom`, `buildCpBay`); `cpBlocks()` in `06-world` carves the bays |
 | `06-world` | Connaught Place rings and colonnades, market street, avenue and arch, parks, old city |
 | `07-street-life` | kerbs, golgappa/juice stalls, `chaiStall()`, barricades, posters |
-| `07b-shop-interiors` | builds `shopSpots`, signboards and the walk-in Janpath shops (door, walls, counter, shelves, keeper) |
+| `07b-shop-interiors` | builds every shop: `shopSpots`, signboards, keepers, and the Janpath and old-city rooms |
 | `08-services` | police station, petrol pumps, mechanics, dhaba, banquet hall, metro |
 | `09-minimap` | static minimap layer |
 | `10-people-models` | low-poly humans (`makeFigure`, `PRESETS`) |

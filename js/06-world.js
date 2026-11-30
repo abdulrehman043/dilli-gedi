@@ -312,7 +312,28 @@ function cpBlocks(r0, r1, gap) {
   for (let k = 0; k < 8; k++) {
     const a0 = k * PI / 4 + gap, a1 = (k + 1) * PI / 4 - gap;
     const b0 = a0 + pavA, b1 = a1 - pavA;                         // colonnade span between the two pavilions
-    band(r0, r1, 0, TOP, WH, b0, b1);                             // main mass
+    // shop bays: each CP shop is a room cut into the mass behind one shopfront division (see 05c-shop-build.js)
+    const carves = [];
+    for (const d of SHOP_DEFS) {
+      if (d[0] !== 'cp') continue;
+      const outer = d[1] > r1 && d[1] < r1 + VD + 8, inner = d[1] < r0 && d[1] > r0 - VD - 8;
+      if (!(outer || inner) || d[2] < b0 || d[2] > b1) continue;
+      const rw = outer ? r1 : r0, sgn = outer ? 1 : -1, rp = rw + sgn * (VD - 0.45);
+      const nbF = Math.max(2, Math.round((b1 - b0) * rp / 4.6)), daF = (b1 - b0) / nbF;
+      const i = Math.max(0, Math.min(nbF - 1, Math.floor((d[2] - b0) / daF)));
+      d.bay = { rw, sgn, i, aS: b0 + daF * i + 0.002, aE: b0 + daF * (i + 1) - 0.002 };
+      carves.push(d.bay);
+    }
+    carves.sort((p, q) => p.aS - q.aS);
+    let cur = b0;
+    for (const c of carves) {
+      if (c.aS > cur) band(r0, r1, 0, TOP, WH, cur, c.aS);
+      if (c.sgn > 0) { band(r0, r1 - SHOP_BAY_D, 0, TOP, WH, c.aS, c.aE); band(r1 - SHOP_BAY_D, r1, SHOP_CH, TOP, WH, c.aS, c.aE); }
+      else { band(r0 + SHOP_BAY_D, r1, 0, TOP, WH, c.aS, c.aE); band(r0, r0 + SHOP_BAY_D, SHOP_CH, TOP, WH, c.aS, c.aE); }
+      cur = c.aE;
+    }
+    if (cur < b1) band(r0, r1, 0, TOP, WH, cur, b1);              // main mass
+    for (const d of SHOP_DEFS) if (d.bay && carves.includes(d.bay) && !d.bay.info) d.bay.info = buildCpBay(d, SHOP_TYPES[d[3]]);
     band(r0 - VD, r1 + VD, TOP, TOP + 0.6, WH, b0, b1);           // roof slab over both verandahs
     band(r0 - VD + 0.3, r1 + VD - 0.3, TOP + 0.6, TOP + 0.66, 0xb9b3a6, b0, b1);
     for (const f of [[r1, 1], [r0, -1]]) {
@@ -321,7 +342,14 @@ function cpBlocks(r0, r1, gap) {
       band(rE, rE - sgn * 0.35, G - 0.95, G, WH, b0, b1);         // fascia beam that carries the shop boards
       band(rE, rE - sgn * 0.22, U0, U0 + 0.95, WH, b0, b1);       // first-floor balustrade
       band(rE, rE - sgn * 0.25, TOP + 0.6, TOP + 1.45, WH, b0, b1);   // roof parapet
-      band(rw, rw + sgn * 0.04, 0.15, G - 0.2, DARK, b0, b1);     // shaded arcade wall
+      let dc = b0;                                                // shaded arcade wall, with an opening in front of each shop bay
+      for (const c of carves) {
+        if (c.sgn !== sgn) continue;
+        if (c.aS > dc) band(rw, rw + sgn * 0.04, 0.15, G - 0.2, DARK, dc, c.aS);
+        band(rw, rw + sgn * 0.04, SHOP_CH, G - 0.2, DARK, c.aS, c.aE);
+        dc = c.aE;
+      }
+      if (dc < b1) band(rw, rw + sgn * 0.04, 0.15, G - 0.2, DARK, dc, b1);
       band(rw, rw + sgn * 0.04, U0, TOP, WS, b0, b1);             // shaded verandah wall
       const rp = rw + sgn * (VD - 0.45);
       const nb = Math.max(2, Math.round((b1 - b0) * rp / 4.6)), da = (b1 - b0) / nb;
@@ -333,7 +361,7 @@ function cpBlocks(r0, r1, gap) {
       for (let i = 0; i < nb; i++) {
         const am = b0 + da * (i + 0.5), ca = Math.cos(am), sa = Math.sin(am);
         const nx = ca * sgn, nz = sa * sgn, bw = da * rw, rg = rw + sgn * 0.05;
-        shopWin(rg * ca, 2.25, rg * sa, Math.min(3.6, bw * 0.76), 3.5, nx, nz, 0.1);                 // shopfront behind the columns
+        if (!carves.some((c) => c.sgn === sgn && c.i === i)) shopWin(rg * ca, 2.25, rg * sa, Math.min(3.6, bw * 0.76), 3.5, nx, nz, 0.1);   // shopfront behind the columns (a shop bay is open instead)
         const fw = Math.min(1.9, bw * 0.42);
         panel(rw * ca, U0 + 2.25, rw * sa, nx, nz, fw + 0.4, 3.4, FRAME, 0.07);                      // green window frame
         win(rg * ca, U0 + 2.25, rg * sa, fw, 3.0, nx, nz, rnd() < 0.35);
@@ -392,7 +420,13 @@ function cpBlocks(r0, r1, gap) {
       gB.box(x, TOP + 8.5, z, 2.2, 0.15, 2.2, 0x6f747a);
       gB.box(x, TOP + 10.6, z, 1.5, 0.15, 1.5, 0x6f747a);
     }
-    addSector(0, 0, r0 - VD, r1 + VD, a0, a1, PH + 1);
+    let cc = a0;      // collision: solid everywhere except the shop bays (the bay and the verandah in front of it stay open)
+    for (const c of carves) {
+      if (c.aS > cc) addSector(0, 0, r0 - VD, r1 + VD, cc, c.aS, PH + 1);
+      if (c.sgn > 0) addSector(0, 0, r0 - VD, r1 - SHOP_BAY_D, c.aS, c.aE, PH + 1); else addSector(0, 0, r0 + SHOP_BAY_D, r1 + VD, c.aS, c.aE, PH + 1);
+      cc = c.aE;
+    }
+    addSector(0, 0, r0 - VD, r1 + VD, cc, a1, PH + 1);
     mapArcs.push([rm, r1 - r0 + 2 * VD, a0, a1]);
   }
 }
@@ -564,6 +598,8 @@ reserved.push([-40, 40, -484, -190]);
   for (const s of [-1, 1]) {
     const front = s > 0 ? 'W' : 'E';
     run(s, s > 0 ? 6 : -14, s > 0 ? 14 : -6, 5.5, 8, (x0, x1, z0, z1) => {
+      const od = SHOP_DEFS.find((d) => d[0] === 'old' && d[1] === s && !d.seg && d[2] > z0 && d[2] < z1);
+      if (od) { od.seg = { x0, x1, z0, z1, h: rr(7, 14.5), col: pick(OLDC) }; return; }      // a walk-in shop is built here instead (07b-shop-interiors.js)
       building(x0, x1, z0, z1, rr(7, 14.5), pick(OLDC), { fronts: [front], shop: true, sign: 0.85, tank: rnd() < 0.4, map: 5, balcony: true, rail: 0x3f6b5a, mumty: rnd() < 0.4 });
     });
     run(s, s > 0 ? 14.2 : -38, s > 0 ? 38 : -14.2, 13, 20, (x0, x1, z0, z1) => {

@@ -22,8 +22,8 @@ const SHOP_TYPES = {
     { n: 'ORS packet', p: 22, st: 35 }, { n: 'Glucose-D', p: 55, st: 60 }, { n: 'Crocin strip', p: 30, inv: true }, { n: 'Band-aid', p: 10, inv: true }] }
 };
 
-// ['cp', r, angle, type, name, out]   a counter on the Connaught Place pavement; out = +1 when the shop is toward the centre
-// ['xz', x, z, type, name, dir]       a counter on a market-street pavement; walk toward dir (+1 east, -1 west) until off the road
+// ['cp', r, angle, type, name, out]   a bay carved into a Connaught Place block (r says which block face; out = +1 outer face, -1 inner)
+// ['old', side, z, type, name]        a walk-in shop under an old-city market building (the building segment containing z)
 // ['stall', side, z, type, name]      a walk-in shop that replaces one 5 m stall building in the Janpath row
 //                                      (side +1 = east row, -1 = west row; z is the slot start, 190 + 5k)
 const SHOP_DEFS = [
@@ -39,8 +39,8 @@ const SHOP_DEFS = [
   ['stall', -1, 240, 'chemist', 'Jan Seva Medical Store'],
   ['stall', -1, 275, 'clothes', 'Tibetan Caps & Shades'],
   ['stall', -1, 345, 'sweet', 'Old Famous Jalebi Wala'],
-  ['xz', 3.6, -250, 'sweet', 'Mathura Peda Bhandar', 1],
-  ['xz', -3.6, -300, 'dhaba', 'Chandni Chowk Dhaba', -1]
+  ['old', 1, -270, 'sweet', 'Mathura Peda Bhandar'],
+  ['old', -1, -300, 'dhaba', 'Chandni Chowk Dhaba']
 ];
 // is this stall slot given over to a walk-in shop? (used by the Janpath loop in 06-world.js)
 function isShopSlot(side, z) { return SHOP_DEFS.some((d) => d[0] === 'stall' && d[1] === side && d[2] === z); }

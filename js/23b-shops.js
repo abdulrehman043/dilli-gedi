@@ -7,7 +7,7 @@
 // =====================================================================
 pl.inv = {};      // what the player carries: item name -> count (shown in the pause menu)
 
-// Data is in 05b-shop-defs.js; the shop spots and interiors are built in 07b-shop-interiors.js.
+// Data is in 05b-shop-defs.js, builders in 05c-shop-build.js, spots and interiors in 07b-shop-interiors.js.
 
 function nearShop(maxD) {
   let best = null, bd = maxD || 2.6;
