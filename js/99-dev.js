@@ -30,6 +30,7 @@
     pl.fig.grp.position.set(pl.x, Y_ENT, pl.z); pl.fig.grp.rotation.set(0, -pl.h, 0);
     for (let i = 0; i < 100; i++) { gameT += 0.05; updateSutta(0.05); }
   }
+  if (q.get('momo') === '1') { pl.fig.grp.position.set(pl.x, Y_ENT, pl.z); pl.fig.grp.rotation.set(0, -pl.h, 0); for (let i = 0; i < 80; i++) { gameT += 0.05; updateMomos(0.05); updateSmoke(0.05); } }     // dev: run the steam ahead for the headless screenshot
   toastT = 0.01;
   if (q.get('hud') === '0') {
     const st = document.createElement('style');

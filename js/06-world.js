@@ -52,9 +52,11 @@ const SIGN_TEXT = [
   ['JUGAAD MOTORS', '#f2c94c', '#15181c', '\u091C\u0941\u0917\u093E\u0921\u093C \u092E\u094B\u091F\u0930\u094D\u0938'],
   ['APNA DHABA', '#b3261e', '#ffe36e', '\u0905\u092A\u0928\u093E \u0922\u093E\u092C\u093E'],
   ['SHUBH VIVAH BANQUET', '#7a1f4f', '#ffd27a', '\u0936\u0941\u092D \u0935\u093F\u0935\u093E\u0939'],
-  ['GOLD FLAKE  WILLS  CLASSIC', '#12306b', '#f2c94c', '\u0938\u093F\u0917\u0930\u0947\u091F  \u092A\u093E\u0928']
+  ['GOLD FLAKE  WILLS  CLASSIC', '#12306b', '#f2c94c', '\u0938\u093F\u0917\u0930\u0947\u091F  \u092A\u093E\u0928'],
+  ['DELHI KE FAMOUS MOMOS', '#b3261e', '#fff6d6', '\u092E\u094B\u092E\u094B\u091C\u093C'],
+  ['STEAM  FRIED  TANDOORI', '#f2e6c8', '#a3150f']
 ];
-const SIGN_POLICE = 23, SIGN_PUMP = 24, SIGN_MECH = 25, SIGN_DHABA = 26, SIGN_BANQUET = 27, SIGN_SUTTA = 28;
+const SIGN_POLICE = 23, SIGN_PUMP = 24, SIGN_MECH = 25, SIGN_DHABA = 26, SIGN_BANQUET = 27, SIGN_SUTTA = 28, SIGN_MOMO = 29, SIGN_MOMO2 = 30;
 const SIGN_SHOPS = 18, SIGN_METRO = 18, SIGN_BUS = 19, SIGN_TOWER = 20;
 const signLists = SIGN_TEXT.map(() => []);
 function sign(idx, x, y, z, w, h, nx, nz) { signLists[idx].push([x + nx * 0.12, y, z + nz * 0.12, w, h, 1, Math.atan2(nx, nz), -1]); }

@@ -31,17 +31,17 @@ const smokeTex = makeTex(64, 64, (g, w, h) => {
   }
 });
 const glowTex = makeTex(32, 32, (g) => { const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,200,120,1)'); gr.addColorStop(0.35, 'rgba(255,120,30,0.7)'); gr.addColorStop(1, 'rgba(255,80,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); });
-const SMK_N = IS_TOUCH ? 28 : 56, smk = [];
+const SMK_N = IS_TOUCH ? 40 : 90, smk = [];
 for (let i = 0; i < SMK_N; i++) {
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: 0x9a9a9a, transparent: true, opacity: 0, depthWrite: false }));
   sp.visible = false; sp.renderOrder = 6; scene.add(sp);
   smk.push({ sp, life: 0, max: 1, vx: 0, vy: 0, vz: 0, s0: 0.1, grow: 0.3, a0: 0.5, spin: 0 });
 }
 let smkNext = 0;
-function puff(x, y, z, vx, vy, vz, life, s0, grow, a0) {
+function puff(x, y, z, vx, vy, vz, life, s0, grow, a0, tint) {      // tint: sprite colour, default grey smoke (momo steam passes white)
   const q = smk[smkNext]; smkNext = (smkNext + 1) % SMK_N;
   q.sp.position.set(x, y, z); q.vx = vx; q.vy = vy; q.vz = vz; q.life = q.max = life; q.s0 = s0; q.grow = grow; q.a0 = a0;
-  q.spin = (Math.random() - 0.5) * 0.8; q.sp.material.rotation = Math.random() * TAU; q.sp.visible = true;
+  q.spin = (Math.random() - 0.5) * 0.8; q.sp.material.rotation = Math.random() * TAU; q.sp.visible = true; q.sp.material.color.setHex(tint || 0x9a9a9a);
   q.sp.scale.set(s0, s0, 1); q.sp.material.opacity = a0;
 }
 function updateSmoke(dt) {

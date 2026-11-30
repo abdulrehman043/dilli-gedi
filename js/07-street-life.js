@@ -104,6 +104,7 @@ const METRO = { z: -350, y: 9, station: -270 };
 
 // ---------------- street vendors' carts, and a few resting cows ----------------
 const vendorSpots = [], stallSpots = [];
+const momoSpots = [];       // momo carts: { x, z, vx, vz, rot, lidX, lidY, lidZ } (steam, vendor talk and minimap dots: 23d-momos.js, 18-hud.js)
 const smokerSpots = [];     // seated chai-stall customers who smoke: [mouthX, mouthY, mouthZ, facing] (puffs are made in 23c-sutta.js)
 function cart(x, z, rot, goods) {
   const c = Math.cos(rot), s = Math.sin(rot), P = (lx, lz) => [x + lx * c - lz * s, z + lx * s + lz * c];
@@ -295,6 +296,56 @@ function chaiStall(x, z, rot) {
 }
 chaiStall(192, -42, PI); chaiStall(-192, 42, 0); chaiStall(52, -193, PI / 2); chaiStall(-30, 391, PI / 2);
 chaiStall(120, 451, -PI / 2); chaiStall(62, -512, PI / 2); chaiStall(-306, 228, PI / 2); chaiStall(ARCH.x - 20, ARCH.z + 30, -PI / 2);
+
+// ---------------- momo carts (thela): red wheeled counter, aluminium steamer with a lid, chutney bottles, a banner ----------------
+// rot: the way the customers face; local +x is the customer side, +z runs along the cart. See refs/momos/ for the photos.
+function momoThela(x, z, rot) {
+  const c = Math.cos(rot), s = Math.sin(rot), P = (lx, lz) => [x + lx * c - lz * s, z + lx * s + lz * c];
+  const STEEL = 0xbcc2c8, STEEL2 = 0xaab0b6, DARK = 0x26282c;
+  let p = P(0, 0);
+  gB.box(p[0], 0.34, p[1], 0.86, 0.05, 1.46, 0x4a4f57, rot);                                  // lower shelf
+  gB.box(p[0], 0.66, p[1], 0.9, 0.5, 1.5, 0xb3261e, rot);                                     // the red counter
+  gB.box(p[0], 0.945, p[1], 1.0, 0.04, 1.6, 0xd2d6da, rot);                                   // steel top
+  for (const e of [-1, 1]) { p = P(0.455 * e, 0); gB.box(p[0], 0.66, p[1], 0.02, 0.34, 1.3, e > 0 ? 0xf2e6c8 : 0x8a1a12, rot); }     // painted panel on the front
+  p = P(0.47, 0); sign(SIGN_MOMO2, p[0] - c * 0.1, 0.66, p[1] - s * 0.1, 1.2, 0.3, c, s);
+  p = P(-0.16, 0.38); gB.cyl(p[0], 0.37, p[1], 0.16, 0.17, 0.5, 8, 0xd9531e); gB.cyl(p[0], 0.87, p[1], 0.05, 0.07, 0.06, 6, 0x6f747a);   // gas cylinder on the shelf
+  for (const e of [-1, 1]) {                                                                  // wheels either side, a prop leg at the far end, push handles
+    const w = P(0.52 * e, -0.15), lz = [-s, c], N = 12, ox = c * 0.04, oz = s * 0.04;
+    const R = (a, r) => [w[0] + lz[0] * Math.cos(a) * r, 0.34 + Math.sin(a) * r, w[1] + lz[1] * Math.cos(a) * r];
+    for (let k = 0; k < N; k++) {
+      const a0 = TAU * k / N, a1 = TAU * (k + 1) / N, A = R(a0, 0.34), B = R(a1, 0.34), A2 = R(a0, 0.22), B2 = R(a1, 0.22), f = e;     // f: which face is the outside
+      gB.quad([A[0] + ox * f, A[1], A[2] + oz * f], [B[0] + ox * f, B[1], B[2] + oz * f], [B2[0] + ox * f, B2[1], B2[2] + oz * f], [A2[0] + ox * f, A2[1], A2[2] + oz * f], DARK);    // tyre
+      gB.tri(w[0] + ox * f, 0.34, w[1] + oz * f, A2[0] + ox * f, A2[1], A2[2] + oz * f, B2[0] + ox * f, B2[1], B2[2] + oz * f, k % 2 ? 0x8a8f96 : 0x6f747a);                       // hub
+      gB.quad([A[0] + ox, A[1], A[2] + oz], [B[0] + ox, B[1], B[2] + oz], [B[0] - ox, B[1], B[2] - oz], [A[0] - ox, A[1], A[2] - oz], 0x1c1c1c);                                 // tread
+    }
+    p = P(0.34 * e, -0.7); gB.box(p[0], 0.2, p[1], 0.05, 0.4, 0.05, 0x4a4f57, rot);
+    const h0 = P(0.3 * e, 0.7), h1 = P(0.3 * e, 1.35); gB.beam(h0[0], 0.62, h0[1], h1[0], 0.78, h1[1], 0.06, 0x6b4a2f);
+  }
+  p = P(-0.1, -0.4);                                                                           // the stacked aluminium steamer: pot, tray, domed lid, knob
+  gB.cyl(p[0], 0.965, p[1], 0.34, 0.31, 0.34, 10, STEEL); gB.cyl(p[0], 1.305, p[1], 0.33, 0.34, 0.2, 10, STEEL2); gB.cyl(p[0], 1.505, p[1], 0.33, 0.33, 0.2, 10, STEEL);
+  gB.cyl(p[0], 1.705, p[1], 0.1, 0.34, 0.14, 10, STEEL2); gB.cyl(p[0], 1.845, p[1], 0.05, 0.05, 0.07, 6, DARK);
+  for (const e of [-1, 1]) { const h = P(-0.1, -0.4 + 0.38 * e); gB.box(h[0], 1.12, h[1], 0.06, 0.04, 0.14, DARK, rot); gB.box(h[0], 1.52, h[1], 0.06, 0.04, 0.14, DARK, rot); }
+  const lid = P(-0.1, -0.4);
+  p = P(-0.1, 0.28); gB.cyl(p[0], 0.965, p[1], 0.22, 0.17, 0.1, 10, DARK); gB.cyl(p[0], 1.06, p[1], 0.17, 0.17, 0.012, 8, 0xd9a05b);      // a pan of fried momos
+  for (let i = 0; i < 4; i++) { p = P(0.34, -0.3); gB.cyl(p[0], 0.965 + i * 0.013, p[1], 0.11, 0.11, 0.012, 8, 0xf4f4f4); }               // stack of white plates
+  p = P(0.28, 0.45); gB.cyl(p[0], 0.965, p[1], 0.14, 0.14, 0.012, 8, 0xf4f4f4);
+  for (let i = 0; i < 5; i++) { const a = i * 1.26, q = P(0.28 + Math.cos(a) * 0.065, 0.45 + Math.sin(a) * 0.065); gB.cyl(q[0], 0.977, q[1], 0.0, 0.04, 0.045, 5, 0xefe3c4); }   // momos on a plate
+  p = P(0.12, 0.78); gB.cyl(p[0], 0.965, p[1], 0.03, 0.05, 0.22, 7, 0xd01c14); gB.cyl(p[0], 1.185, p[1], 0.0, 0.03, 0.05, 6, 0xf2c94c);   // red chutney bottle
+  p = P(0.26, 0.8); gB.cyl(p[0], 0.965, p[1], 0.03, 0.045, 0.18, 7, 0xf4f1e8); gB.cyl(p[0], 1.145, p[1], 0.0, 0.03, 0.05, 6, 0xd01c14);  // mayonnaise
+  p = P(0.34, 0.0); gB.cyl(p[0], 0.965, p[1], 0.1, 0.09, 0.07, 8, 0xbcc2c8); gB.cyl(p[0], 1.03, p[1], 0.09, 0.09, 0.012, 8, 0xc8201a);      // bowl of red chutney
+  for (const e of [-1, 1]) { p = P(0, 0.82 * e); gB.beam(p[0], 0.95, p[1], p[0], 2.5, p[1], 0.045, 0x3a3f46); }     // banner poles and a canvas banner on both faces
+  p = P(0, 0); gB.box(p[0], 2.22, p[1], 0.05, 0.4, 1.66, 0x8a1a12, rot);
+  p = P(-0.07, 0); sign(SIGN_MOMO, p[0], 2.22, p[1], 1.56, 0.36, c, s);
+  p = P(0.07, 0); sign(SIGN_MOMO, p[0], 2.22, p[1], 1.56, 0.36, -c, -s);
+  const v = P(-0.95, 0), cs = P(1.15, 0);
+  staticPeople.push([v[0], v[1], rot, [9, 13, 2, 4][momoSpots.length % 4], 'stand']);           // the vendor, facing his customers
+  if (momoSpots.length % 2 === 0) { const q = P(1.1, -0.9); staticPeople.push([q[0], q[1], rot + PI + 0.3, [5, 10, 0][momoSpots.length % 3], 'stand']); }
+  addCircle(x, z, 1.0, 2, { solid: true }); addCircle(v[0], v[1], 0.32, 2);
+  stallSpots.push([cs[0], cs[1], 'Momos', 50]);
+  momoSpots.push({ x, z, vx: v[0], vz: v[1], rot, lidX: lid[0], lidY: 1.95, lidZ: lid[1], talkT: 4 + rnd() * 8, steamT: rnd() });
+}
+momoThela(192, 66, PI); momoThela(-282, -339, PI / 2); momoThela(10, 186, 0);
+momoThela(-8, 218, PI); momoThela(5, -220, PI); momoThela(-5, -336, 0);
 
 // ---------------- mannequins outside the cloth shops, and knots of people chatting ----------------
 for (let z = -222, i = 0; z > -470; z -= 31, i++) {

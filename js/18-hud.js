@@ -136,7 +136,7 @@ function updateHUD(dt) {
   else {
     const nv = nearShop(1.5) ? null : nearestDriveable();
     if (nv) hint = EK + ': drive the ' + nv.T.name.toLowerCase();
-    else if (!snatch) { const ov = nearestOccupied(); if (ov) hint = EK + ': throw the driver out of the ' + ov.T.name.toLowerCase(); else { const sh = nearShop(); const st = sh ? null : nearStall(); if (sh) hint = EK + ': ' + sh.name; else if (st) hint = EK + ': ' + (st[2] === 'Chai' ? 'chai stall (chai ₹' + st[3] + ', sutta)' : st[2].toLowerCase() + ' ₹' + st[3]); } }
+    else if (!snatch) { const ov = nearestOccupied(); if (ov) hint = EK + ': throw the driver out of the ' + ov.T.name.toLowerCase(); else { const sh = nearShop(); const st = sh ? null : nearStall(); if (sh) hint = EK + ': ' + sh.name; else if (st) hint = EK + ': ' + (st[2] === 'Chai' ? 'chai stall (chai ₹' + st[3] + ', sutta)' : st[2] === 'Momos' ? 'momos from ₹' + st[3] : st[2].toLowerCase() + ' ₹' + st[3]); } }
   }
   setText(el.hint, hint);
   const hc = hint ? 'show' : '';
@@ -213,6 +213,12 @@ function drawMinimap() {
     if (!mapBig && hyp(sp.x - cx, sp.z - cz) > viewR) continue;
     g.fillStyle = sp.T.col; g.beginPath(); g.arc(sp.x, sp.z, 3.6 * u, 0, TAU); g.fill();
     g.fillStyle = '#fff'; g.fillText(sp.T.letter, sp.x, sp.z + 0.4 * u);
+  }
+  for (const m of momoSpots) {                                                  // momo carts: red dot with a white m
+    if (!mapBig && hyp(m.x - cx, m.z - cz) > viewR) continue;
+    g.fillStyle = '#e8412c'; g.beginPath(); g.arc(m.x, m.z, 3.8 * u, 0, TAU); g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = 0.8 * u; g.stroke();
+    g.fillStyle = '#fff'; g.fillText('m', m.x, m.z + 0.4 * u);
   }
   const fl = Math.floor(gameT * 5) % 2 === 0;
   for (const c of cops) {
