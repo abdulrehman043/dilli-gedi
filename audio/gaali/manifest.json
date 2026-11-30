@@ -22,7 +22,7 @@
    "f": "honk_4.mp3",
    "v": "m",
    "mild": false,
-   "t": "Gandu, horn pe haath hi rakh ke baitha hai kya?"
+   "t": "Behn chod, horn pe haath hi rakh ke baitha hai kya?"
   },
   {
    "f": "honk_5.mp3",
@@ -34,7 +34,7 @@
    "f": "honk_6.mp3",
    "v": "f",
    "mild": false,
-   "t": "Bas kar BC, kaan kha gaya!"
+   "t": "Bas kar behn chod, kaan kha gaya!"
   },
   {
    "f": "honk_7_m.mp3",
@@ -90,7 +90,7 @@
    "f": "crash_6.mp3",
    "v": "f",
    "mild": false,
-   "t": "Bhenchod, mar jata abhi! Pagal hai kya?"
+   "t": "Behn chod, mar jata abhi! Pagal hai kya?"
   },
   {
    "f": "crash_7_m.mp3",
@@ -122,7 +122,7 @@
    "f": "punch_2.mp3",
    "v": "m",
    "mild": false,
-   "t": "Bhosdike, maar kyun raha hai? Aaj tera khel khatam!"
+   "t": "Behn chod, maar kyun raha hai? Aaj tera khel khatam!"
   },
   {
    "f": "punch_3.mp3",
@@ -134,7 +134,7 @@
    "f": "punch_4.mp3",
    "v": "m",
    "mild": false,
-   "t": "Gandu, pagal ho gaya hai kya, BC?"
+   "t": "Gandu, pagal ho gaya hai kya, madarchod?"
   },
   {
    "f": "punch_5.mp3",
@@ -258,7 +258,7 @@
    "f": "carjack_6.mp3",
    "v": "f",
    "mild": false,
-   "t": "Bhenchod, kisne diya tujhe haq? Utar neeche!"
+   "t": "Behn chod, kisne diya tujhe haq? Utar neeche!"
   },
   {
    "f": "carjack_7_m.mp3",
@@ -296,7 +296,7 @@
    "f": "cop_3.mp3",
    "v": "m",
    "mild": false,
-   "t": "Gaadi side mein laga, saale, warna dande padenge!"
+   "t": "Behn chod, gaadi side mein laga, warna dande padenge!"
   },
   {
    "f": "cop_4.mp3",

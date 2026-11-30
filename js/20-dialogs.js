@@ -58,11 +58,12 @@ function updateBubbles(dt) {
     _bv.set(b.obj.x, b.y, b.obj.z).project(camera);
     if (b.t <= 0 || _bv.z > 1 || Math.abs(_bv.x) > 1.05 || Math.abs(_bv.y) > 1.05) { b.el.style.display = 'none'; continue; }
     b.el.style.display = 'block';
-    b.el.style.transform = 'translate(-50%, -100%) translate(' + ((_bv.x * 0.5 + 0.5) * window.innerWidth).toFixed(1) + 'px,' + ((-_bv.y * 0.5 + 0.5) * window.innerHeight).toFixed(1) + 'px)';
+    const hw = b.el.offsetWidth / 2 + 4, bx = clamp((_bv.x * 0.5 + 0.5) * window.innerWidth, hw, window.innerWidth - hw);      // never past the screen edge
+    b.el.style.transform = 'translate(-50%, -100%) translate(' + bx.toFixed(1) + 'px,' + ((-_bv.y * 0.5 + 0.5) * window.innerHeight).toFixed(1) + 'px)';
   }
 }
 // what people shout: the full Delhi-street versions, or the mild set when "Clean language" is on
-const ABUSE = ['Behenchod!', 'Teri maa ka bhosda!', 'Abe saale, gaadi chhod!', 'Andha hai kya?', 'Baap ka road samjha hai kya?', 'Ruk, abhi police bulata hoon!', 'Abe oye, dekh ke chala!', 'Saale, pagal hai kya?'];
+const ABUSE = ['Behn chod!', 'Teri maa ka bhosda!', 'Abe saale, gaadi chhod!', 'Andha hai kya?', 'Baap ka road samjha hai kya?', 'Ruk, abhi police bulata hoon!', 'Abe oye, dekh ke chala!', 'Saale, pagal hai kya?'];
 const MILD = ['Andha hai kya?', 'Baap ka road samjha hai kya?', 'Ruk, abhi police bulata hoon!', 'Abe oye, dekh ke chala!', 'Arre bhai, yeh kya tareeka hai?', 'Pagal hai kya?', 'Hadd hai yaar!', 'Gaadi chhod, meri hai!'];
 const KIDLINES = ['Bhaiya, dheere chalao!', 'Uncle, dekh ke!'];
 let cleanLang = false, abuseCd = 0;
