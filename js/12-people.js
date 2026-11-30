@@ -77,7 +77,7 @@ function makePed(lane, cross) {
     const a = mk(true), b = mk(false), m = Math.max(1, Math.round(n * K));
     for (let i = 0; i < m; i++) makePed(i % 2 ? a : b, cross);
   }
-  for (const d of [[48.4, 2], [69, 3], [103, 2], [123, 2], [157, 3], [184, 2]]) pair((cw) => ringLane(d[0], cw ? 1 : -1), d[1], false);
+  for (const d of [[cpEdge(0, -1) - 1.6, 2], [cpEdge(0, 1) + 3, 3], [cpEdge(1, -1) - 2.5, 2], [cpEdge(1, 1) + 2.5, 2], [cpEdge(2, -1) - 2.5, 3], [184, 2]]) pair((cw) => ringLane(d[0], cw ? 1 : -1), d[1], false);
   pair((cw) => polyLane(rectPts(-5, 5, -481, -193, cw)), 14, true);          // old-city bazaar
   pair((cw) => polyLane(rectPts(-7.5, 7.5, 190, 405, cw)), 10, true);         // market street
   pair((cw) => ringLane(30, cw ? 1 : -1, ARCH.x, ARCH.z), 4, false);         // arch plaza

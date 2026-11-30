@@ -25,17 +25,18 @@ const SHOP_TYPES = {
     { n: 'ORS packet', p: 22, st: 35 }, { n: 'Glucose-D', p: 55, st: 60 }, { n: 'Crocin strip', p: 30, inv: true }, { n: 'Band-aid', p: 10, inv: true }] }
 };
 
-// ['cp', r, angle, type, name, out]   a bay carved into a Connaught Place block (r says which block face; out = +1 outer face, -1 inner)
+// ['cp', r, angle, type, name, out]   a bay carved into a Connaught Place block (r says which block face; out = +1 outer face, -1 inner;
+//                                      cpSectorMid(i) = middle of the block between radial i and i + 1, see CP_RADIALS)
 // ['old', side, z, type, name]        a walk-in shop under an old-city market building (the building segment containing z)
 // ['stall', side, z, type, name]      a walk-in shop that replaces one 5 m stall building in the Janpath row
 //                                      (side +1 = east row, -1 = west row; z is the slot start, 190 + 5k)
 const SHOP_DEFS = [
-  ['cp', 102.4, 3 * PI / 8, 'paan', 'Sharma Paan Bhandar', 1],
-  ['cp', 69.6, 7 * PI / 8, 'dhaba', 'Rajdhani Dhaba', -1],
-  ['cp', 156.6, 11 * PI / 8, 'clothes', 'Fashion Corner', 1],
-  ['cp', 123.4, 13 * PI / 8, 'mobile', 'Palika Mobile Zone', -1],
-  ['cp', 102.4, 13 * PI / 8, 'sweet', 'Chhote Lal Mithaiwala', 1],
-  ['cp', 156.6, 5 * PI / 8, 'chemist', 'Gupta Medical Hall', 1],
+  ['cp', CP_BLOCKS[0].r1 + 4.5, cpSectorMid(0), 'paan', 'Sharma Paan Bhandar', 1],
+  ['cp', CP_BLOCKS[0].r0 - 4.5, cpSectorMid(2), 'dhaba', 'Rajdhani Dhaba', -1],
+  ['cp', CP_BLOCKS[1].r1 + 4.5, cpSectorMid(3), 'clothes', 'Fashion Corner', 1],
+  ['cp', CP_BLOCKS[1].r0 - 4.5, cpSectorMid(4), 'mobile', 'Palika Mobile Zone', -1],
+  ['cp', CP_BLOCKS[0].r1 + 4.5, cpSectorMid(4), 'sweet', 'Chhote Lal Mithaiwala', 1],
+  ['cp', CP_BLOCKS[1].r1 + 4.5, cpSectorMid(1), 'chemist', 'Gupta Medical Hall', 1],
   ['stall', 1, 235, 'paan', 'Rinku Cold Drinks & Paan'],
   ['stall', 1, 275, 'dhaba', 'Janpath Chaat Dhaba'],
   ['stall', 1, 310, 'mobile', 'Gadget Gali Mobiles'],

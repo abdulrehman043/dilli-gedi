@@ -76,9 +76,10 @@ function addTraffic(lane, type, hidden) {
     for (let i = 0; i < m; i++) addTraffic(L, types ? types[i % types.length] : MIX[(mi++) % MIX.length]);
   }
   // Connaught Place rings (inner and middle are one-way clockwise; the outer circle is two-way)
-  fill(ringTrafficLane(54, 1), 2); fill(ringTrafficLane(62, 1), 2);
-  fill(ringTrafficLane(109.5, 1), 2); fill(ringTrafficLane(116.5, 1), 2);
-  fill(ringTrafficLane(165, -1), 3); fill(ringTrafficLane(177, 1), 3);
+  const q = (i) => RING[i].w / 4;      // two lanes per ring, each in the middle of its half of the carriageway
+  fill(ringTrafficLane(RING[0].c - q(0), 1), 2); fill(ringTrafficLane(RING[0].c + q(0), 1), 2);
+  fill(ringTrafficLane(RING[1].c - q(1), 1), 2); fill(ringTrafficLane(RING[1].c + q(1), 1), 2);
+  fill(ringTrafficLane(RING[2].c - 6, -1), 3); fill(ringTrafficLane(RING[2].c + 6, 1), 3);
   // grid loops (all on existing roads, none through the two roundabouts)
   const pcw = loopLane(-630, 630, -630, 630, true), pccw = loopLane(-630, 630, -630, 630, false);
   busLanes.push(pcw, pccw);

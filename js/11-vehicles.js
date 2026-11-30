@@ -328,9 +328,10 @@ park('scooter', 0x7a3fa8, -190, 4.6, W_);
 (function () {
   const kinds = [['car', 0xf2f2ee, 'suv'], ['car', 0x23408e, 'hatch'], ['auto', 0], ['car', 0xb9bec4], ['car', 0x25272b, 'suv'], ['scooter', 0x6b1f24], ['car', 0xf2f2ee, 'hatch'], ['bike', 0x6f747a], ['car', 0x6f747a, 'hatch'], ['bike', 0x1c1c1c]];
   let n = 0;
-  for (let k = 0; k < 8; k++) {
-    const a = k * PI / 4, ux = Math.cos(a), uz = Math.sin(a), lx = Math.sin(a), lz = -Math.cos(a);
-    [[81, 1], [91, -1], [135, 1], [146, -1]].forEach((sp, i) => {
+  const e0 = cpEdge(0, 1), e1 = cpEdge(1, 1);
+  for (let k = 0; k < CP_RADIALS.length; k++) {
+    const a = CP_RADIALS[k], ux = Math.cos(a), uz = Math.sin(a), lx = Math.sin(a), lz = -Math.cos(a);
+    [[e0 + 12, 1], [e0 + 24, -1], [e1 + 9, 1], [e1 + 20, -1]].forEach((sp, i) => {
       if ((k + i) % 4 === 3) return;
       const kd = kinds[n++ % kinds.length], off = sp[1] * (kd[0] === 'scooter' || kd[0] === 'bike' ? 5.2 : 4.75);
       const v = park(kd[0], kd[1], sp[0] * ux + lx * off, sp[0] * uz + lz * off, sp[1] > 0 ? a : a + PI, kd[2]);

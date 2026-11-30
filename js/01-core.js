@@ -120,7 +120,28 @@ let rainWet = 0;      // 0 dry .. 1 soaked (set by the weather)
 // ---------- world constants ----------
 const MAP = 700, EDGE = 690;
 const Y_LAWN = 0.03, Y_PATH = 0.06, Y_ROAD = 0.12, Y_MARK = 0.165, Y_PLAZA = 0.2, Y_ENT = 0.12;
-const RING = [{ c: 58, w: 16 }, { c: 113, w: 14 }, { c: 171, w: 22 }];
-const PARK_R = 46;
+// Connaught Place, measured from OpenStreetMap (data/cp-osm.json, tools/osm-cp-summary.js).
+// One scale for the whole layout: the Outer Circle (319 m real) sits at radius 171, so 1 m = 0.536 units.
+// Ring radii and radial angles are real x scale; road widths are game widths (wider than real, so they
+// stay drivable), and the blocks fill what is left between the roads. Angles: 0 = east, PI/2 = south.
+const CP_SCALE = 171 / 319.0;
+const RING = [{ c: CP_SCALE * 124.8, w: 12 }, { c: CP_SCALE * 234.1, w: 10 }, { c: CP_SCALE * 319.0, w: 22 }];
+const PARK_R = RING[0].c - RING[0].w / 2 - 4;      // real 114.6 m (x scale 61.4); kept 4 units clear of the wider game road
+// the seven radial roads (Radial Road 7, 1, 2, 3, 4, 5, 6), real angles turned 3.7 deg anticlockwise onto the
+// game grid; Radial 1 (Janpath) and Radial 4 (north) are snapped to the axes so they meet the straight streets
+const CP_RADIALS = [29.9, 90, 148.6, 208.5, 270, 299.1, 328.5].map((d) => d * PI / 180);
+const CP_RADIAL_W = 12;
+// the colonnaded blocks, verandahs not included (a block's footprint is r0 - 2.6 .. r1 + 2.6); gap = angle from a
+// radial's centre line to the block end (9 units at mid-block: real 15 m x scale is 8.2, less than half a game radial + kerb)
+const CP_BLOCKS = [
+  { r0: CP_SCALE * 163.3 + 2.6, r1: RING[1].c - RING[1].w / 2 - 5 - 2.6 },
+  { r0: RING[1].c + RING[1].w / 2 + 5 + 2.6, r1: RING[2].c - RING[2].w / 2 - 5 - 2.6 }
+];
+for (const b of CP_BLOCKS) b.gap = 9 / ((b.r0 + b.r1) / 2);
+const cpEdge = (i, s) => RING[i].c + s * RING[i].w / 2;      // kerb radius of ring i (s = -1 inside, +1 outside)
+// angle half-way along the colonnade between radial i and the next one
+const cpSectorMid = (i) => { const a0 = CP_RADIALS[i], a1 = CP_RADIALS[(i + 1) % CP_RADIALS.length] + (i + 1 === CP_RADIALS.length ? TAU : 0); return (a0 + a1) / 2; };
+// true if (radius r, angle a) is at least d units from every radial road's centre line
+function clearOfRadials(r, a, d) { for (const ra of CP_RADIALS) if (Math.abs(wrapAngle(a - ra)) * r < d) return false; return true; }
 const ARCH = { x: 350, z: 420 };      // stone arch plaza
 const RBT = { x: 490, z: 0 };         // roundabout at the end of the tower avenue

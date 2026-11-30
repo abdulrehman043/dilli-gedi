@@ -10,6 +10,7 @@
 //   &pause=1           open the pause menu
 //   &char=shanaya      play as that character
 //   &front=1|2         camera in front of the player (to see the face) or at its side
+//   &top=420          plan view straight down from that height (north up)
 //   &smog=0            pollution off
 //   &hud=0             hide HUD, touch buttons and messages
 //   &touch=1           phone layout (read in js/01-core.js)
@@ -25,6 +26,7 @@
   if (q.get('char') && CHARACTERS[q.get('char')]) setCharacter(q.get('char'));      // dev: &char=shanaya
   startGame();
   if (q.get('front')) { const side = q.get('front') === '2', uc = updateCamera; updateCamera = function (dt) { uc(dt); const e = pl.vehicle || pl, ex = side ? -Math.sin(e.h) * 3.6 + Math.cos(e.h) * 0.4 : Math.cos(e.h) * 2.4, ez = side ? Math.cos(e.h) * 3.6 + Math.sin(e.h) * 0.4 : Math.sin(e.h) * 2.4; camera.position.set(e.x + ex, Y_ENT + 1.5, e.z + ez); camera.lookAt(e.x, Y_ENT + 1.2, e.z); }; }      // dev: &front=1 looks at the player from the front, &front=2 from the side
+  if (num('top')) { const H = num('top'), uc = updateCamera; updateCamera = function (dt) { uc(dt); camera.position.set(pl.x, H, pl.z + 0.01); camera.lookAt(pl.x, 0, pl.z); camera.far = Math.max(camera.far, H + 50); camera.updateProjectionMatrix(); scene.fog.near = 1e5; scene.fog.far = 2e5; }; }      // dev: &top=420 looks straight down from that height (map-style plan view; north is up)
   if (q.get('smog') === '0' && smogOn) toggleSmog();
   if (x !== null && z !== null) {
     pl.x = x; pl.z = z;

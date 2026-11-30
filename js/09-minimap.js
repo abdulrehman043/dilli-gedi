@@ -22,9 +22,8 @@ mapCanvas.width = MAPPX; mapCanvas.height = MAPPX;
   for (const r of roads) { g.lineWidth = Math.max(r.w, 9); g.beginPath(); g.moveTo(r.x1, r.z1); g.lineTo(r.x2, r.z2); g.stroke(); }
   for (const R of RING) { g.lineWidth = R.w; g.beginPath(); g.arc(0, 0, R.c, 0, TAU); g.stroke(); }
   g.lineWidth = 10;
-  for (let k = 0; k < 8; k++) {
-    const a = k * PI / 4;
-    g.beginPath(); g.moveTo(58 * Math.cos(a), 58 * Math.sin(a)); g.lineTo(171 * Math.cos(a), 171 * Math.sin(a)); g.stroke();
+  for (const a of CP_RADIALS) {
+    g.beginPath(); g.moveTo(RING[0].c * Math.cos(a), RING[0].c * Math.sin(a)); g.lineTo(RING[2].c * Math.cos(a), RING[2].c * Math.sin(a)); g.stroke();
   }
   g.lineWidth = 20; g.beginPath(); g.arc(ARCH.x, ARCH.z, 50, 0, TAU); g.stroke();
   disc(ARCH.x, ARCH.z, 40, '#a98a70');

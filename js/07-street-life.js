@@ -238,11 +238,11 @@ function barricade(x, z, rot) {     // rot: the direction the board runs along
 }
 barricade(-1.9, 178, 0); barricade(1.9, 184, 0);
 staticPeople.push([-4.2, 181, 0.2, 'cop', 'stand']);
-for (const k of [1, 3, 5, 7]) {
-  const a = k * PI / 4, ux = Math.cos(a), uz = Math.sin(a), lx = -uz, lz = ux;
-  barricade(75 * ux - 2.6 * lx, 75 * uz - 2.6 * lz, a + PI / 2);
-  barricade(79.5 * ux + 2.6 * lx, 79.5 * uz + 2.6 * lz, a + PI / 2);
-  staticPeople.push([77 * ux + 4.6 * lx, 77 * uz + 4.6 * lz, a + PI, 'cop', 'stand']);
+for (const k of [0, 2, 4, 6]) {      // a police check on every other radial, just outside the Inner Circle
+  const a = CP_RADIALS[k], ux = Math.cos(a), uz = Math.sin(a), lx = -uz, lz = ux, r0 = cpEdge(0, 1);
+  barricade((r0 + 9) * ux - 2.6 * lx, (r0 + 9) * uz - 2.6 * lz, a + PI / 2);
+  barricade((r0 + 13.5) * ux + 2.6 * lx, (r0 + 13.5) * uz + 2.6 * lz, a + PI / 2);
+  staticPeople.push([(r0 + 11) * ux + 4.6 * lx, (r0 + 11) * uz + 4.6 * lz, a + PI, 'cop', 'stand']);
 }
 for (let k = 0; k < 16; k++) {
   const a = (k + 0.5) * TAU / 16;

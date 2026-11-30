@@ -76,9 +76,9 @@ function setText(node, s) { if (_txt.get(node) !== s) { _txt.set(node, s); node.
 function fmtTime(t) { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); }
 function placeAt(x, z) {
   const r = hyp(x, z);
-  if (r < 50) return 'Central Park, Connaught Place';
-  if (r < 70) return 'Inner Circle, Connaught Place';
-  if (r < 122) return 'Middle Circle, Connaught Place';
+  if (r < cpEdge(0, -1)) return 'Central Park, Connaught Place';
+  if (r < cpEdge(0, 1) + 4) return 'Inner Circle, Connaught Place';
+  if (r < cpEdge(1, 1) + 2) return 'Middle Circle, Connaught Place';
   if (r < 190) return 'Outer Circle, Connaught Place';
   if (hyp(x - ARCH.x, z - ARCH.z) < 70) return 'India Gate';
   if (hyp(x - RBT.x, z - RBT.z) < 40) return 'Mandi House';

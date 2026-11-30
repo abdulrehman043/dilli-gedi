@@ -54,25 +54,32 @@ for (const r of roads) {
   uniq.sort((a, b) => (r.vert ? a.z - b.z : a.x - b.x));
   for (let i = 0; i < uniq.length - 1; i++) addEdge(uniq[i], uniq[i + 1], r.w, true);
 }
-// Connaught Place: three rings joined by eight radials
+// Connaught Place: three rings joined by seven radials (CP_RADIALS). Each ring also gets nodes where the
+// straight streets meet the Outer Circle, and in-between nodes so a chord never leaves the carriageway.
 const ringNodes = [];
 for (let ri = 0; ri < 3; ri++) {
+  const R = RING[ri], maxStep = 2 * Math.acos(1 - (R.w / 2 - 2) / R.c);    // chord sagitta <= half-width - 2
+  const angs = CP_RADIALS.slice();
+  if (ri === 2) for (const a of [0, PI / 2, PI, 3 * PI / 2]) if (CP_RADIALS.every((b) => Math.abs(wrapAngle(a - b)) > 0.02)) angs.push(a);
+  angs.sort((p, q) => p - q);
+  const ring = [];
   ringNodes.push([]);
-  for (let k = 0; k < 8; k++) {
-    const a = k * PI / 4;
-    const n = addNode(RING[ri].c * Math.cos(a), RING[ri].c * Math.sin(a));
-    n.grid = false;
-    ringNodes[ri].push(n);
+  for (let i = 0; i < angs.length; i++) {
+    const a0 = angs[i], span = (i + 1 < angs.length ? angs[i + 1] : angs[0] + TAU) - a0, n = Math.ceil(span / maxStep);
+    for (let j = 0; j < n; j++) {
+      const a = a0 + span * j / n, nd = addNode(R.c * Math.cos(a), R.c * Math.sin(a));
+      nd.grid = false;
+      ring.push(nd);
+      if (j === 0) { const k = CP_RADIALS.indexOf(a0); if (k >= 0) ringNodes[ri][k] = nd; }
+    }
   }
+  for (let i = 0; i < ring.length; i++) addEdge(ring[i], ring[(i + 1) % ring.length], R.w, false);
 }
-for (let ri = 0; ri < 3; ri++) for (let k = 0; k < 8; k++) {
-  addEdge(ringNodes[ri][k], ringNodes[ri][(k + 1) % 8], RING[ri].w, false);
-  if (ri < 2) addEdge(ringNodes[ri][k], ringNodes[ri + 1][k], 12, false);
-}
+for (let ri = 0; ri < 2; ri++) for (let k = 0; k < CP_RADIALS.length; k++) addEdge(ringNodes[ri][k], ringNodes[ri + 1][k], CP_RADIAL_W, false);
 for (const n of nodes) {
   if (hyp(n.x - ARCH.x, n.z - ARCH.z) < 6 || hyp(n.x - RBT.x, n.z - RBT.z) < 6) n.blocked = true;
 }
-// all-pairs shortest distances (Floyd–Warshall; ~100 nodes)
+// all-pairs shortest distances (Floyd–Warshall; ~150 nodes)
 const NN = nodes.length;
 const DIST = new Float32Array(NN * NN).fill(1e9);
 for (let i = 0; i < NN; i++) DIST[i * NN + i] = 0;

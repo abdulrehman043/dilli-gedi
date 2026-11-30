@@ -189,9 +189,9 @@ function rectCircle(minX, maxX, minZ, maxZ, cx, cz, r) {
 // ---------------- ground layers: Connaught Place ----------------
 gG.ringFlat(0, 0, 0, PARK_R, 0, TAU, Y_LAWN, C.lawn, 96);
 mapLawns.push(['c', 0, 0, PARK_R]);
-gP.ringFlat(0, 0, 46, 50, 0, TAU, Y_PATH, C.path, 96);
-gP.ringFlat(0, 0, 66, 106, 0, TAU, Y_PATH, C.pave, 96);
-gP.ringFlat(0, 0, 120, 160, 0, TAU, Y_PATH, C.pave, 96);
+gP.ringFlat(0, 0, PARK_R, cpEdge(0, -1), 0, TAU, Y_PATH, C.path, 96);
+gP.ringFlat(0, 0, cpEdge(0, 1), cpEdge(1, -1), 0, TAU, Y_PATH, C.pave, 96);
+gP.ringFlat(0, 0, cpEdge(1, 1), cpEdge(2, -1), 0, TAU, Y_PATH, C.pave, 96);
 gP.ringFlat(0, 0, 182, 186, 0, TAU, Y_PATH, C.path, 96);
 for (const R of RING) {
   gG.ringFlat(0, 0, R.c - R.w / 2, R.c + R.w / 2, 0, TAU, Y_ROAD, C.road, 96);
@@ -201,14 +201,14 @@ for (const R of RING) {
     gG.ringFlat(0, 0, R.c - 0.16, R.c + 0.16, a, a + 4 / R.c, Y_MARK, C.mark, 2);
   }
 }
-for (let k = 0; k < 8; k++) {
-  const a = k * PI / 4, ca = Math.cos(a), sa = Math.sin(a);
-  gG.rectFlat(58 * ca, 58 * sa, 171 * ca, 171 * sa, 12, Y_ROAD, C.road);
-  for (const seg of [[74, 99], [127, 153]]) {
+for (const a of CP_RADIALS) {
+  const ca = Math.cos(a), sa = Math.sin(a);
+  gG.rectFlat(RING[0].c * ca, RING[0].c * sa, RING[2].c * ca, RING[2].c * sa, CP_RADIAL_W, Y_ROAD, C.road);
+  for (const seg of [[cpEdge(0, 1) + 8, cpEdge(1, -1) - 7], [cpEdge(1, 1) + 7, cpEdge(2, -1) - 7]]) {
     for (let d = seg[0]; d + 4 <= seg[1]; d += 9) gG.rectFlat(d * ca, d * sa, (d + 4) * ca, (d + 4) * sa, 0.3, Y_MARK, C.mark);
   }
   // zebra crossings where the footpaths cross each radial road
-  for (const rc of [69, 103, 123, 157]) {
+  for (const rc of [cpEdge(0, 1) + 3, cpEdge(1, -1) - 3, cpEdge(1, 1) + 3, cpEdge(2, -1) - 3]) {
     for (let o = -4.5; o <= 4.51; o += 1.5) {
       const ox = -sa * o, oz = ca * o;
       gG.rectFlat((rc - 1.4) * ca + ox, (rc - 1.4) * sa + oz, (rc + 1.4) * ca + ox, (rc + 1.4) * sa + oz, 0.7, Y_MARK, C.mark);
@@ -216,21 +216,17 @@ for (let k = 0; k < 8; k++) {
   }
 }
 // yellow-and-black painted kerbs around the circles (very Delhi)
-function kerbRing(r, skipHalf, axesOnly) {
+function kerbRing(r, skipHalf, gapAngles) {      // gapAngles: where roads cross the kerb
   const n = Math.round(TAU * r / 1.7), da = TAU / n;
   for (let i = 0; i < n; i++) {
     const a = i * da + da / 2;
-    if (skipHalf) {
-      const step = axesOnly ? PI / 2 : PI / 4;
-      const off = Math.abs(wrapAngle(a - Math.round(a / step) * step));
-      if (off * r < skipHalf) continue;
-    }
+    if (skipHalf && gapAngles.some((g) => Math.abs(wrapAngle(a - g)) * r < skipHalf)) continue;
     gG.ringFlat(0, 0, r - 0.28, r + 0.28, a - da / 2, a + da / 2, Y_MARK, (i % 2) ? 0x26282c : 0xf0c419, 1);
   }
 }
-kerbRing(50.28, 0, false); kerbRing(65.72, 6.4, false);
-kerbRing(106.28, 6.4, false); kerbRing(119.72, 6.4, false);
-kerbRing(160.28, 6.4, false); kerbRing(181.72, 8.6, true);
+kerbRing(cpEdge(0, -1) + 0.28, 0); kerbRing(cpEdge(0, 1) - 0.28, 6.4, CP_RADIALS);
+kerbRing(cpEdge(1, -1) + 0.28, 6.4, CP_RADIALS); kerbRing(cpEdge(1, 1) - 0.28, 6.4, CP_RADIALS);
+kerbRing(cpEdge(2, -1) + 0.28, 6.4, CP_RADIALS); kerbRing(cpEdge(2, 1) - 0.28, 8.6, [0, PI / 2, PI, 3 * PI / 2]);
 // ---------------- ground layers: straight roads ----------------
 for (const r of roads) {
   // laid in 70-unit lengths so no triangle is long enough to lose depth precision
@@ -275,12 +271,12 @@ gP.ringFlat(RBT.x, RBT.z, 27, 30, 0, TAU, Y_PATH, C.path, 40);
 // ---------------- Central Park ----------------
 for (let k = 0; k < 4; k++) {
   const a0 = k * PI / 2 + 0.07, a1 = (k + 1) * PI / 2 - 0.07;
-  gB.sector(0, 0, 46, 47, a0, a1, 0, 0.9, C.hedge, 20);
-  addSector(0, 0, 46, 47, a0, a1, 0.9);
+  gB.sector(0, 0, PARK_R, PARK_R + 1, a0, a1, 0, 0.9, C.hedge, 20);
+  addSector(0, 0, PARK_R, PARK_R + 1, a0, a1, 0.9);
   const a = k * PI / 2, ca = Math.cos(a), sa = Math.sin(a);
-  gP.rectFlat(9 * ca, 9 * sa, 50 * ca, 50 * sa, 3.6, Y_PATH, C.pave);
+  gP.rectFlat(9 * ca, 9 * sa, cpEdge(0, -1) * ca, cpEdge(0, -1) * sa, 3.6, Y_PATH, C.pave);
 }
-addCircle(0, 0, 47.5, 1, { vehOnly: true });      // vehicles stay out of the park
+addCircle(0, 0, PARK_R + 1.5, 1, { vehOnly: true });      // vehicles stay out of the park
 gP.ringFlat(0, 0, 15, 18, 0, TAU, Y_PATH, C.pave, 48);
 gP.ringFlat(0, 0, 0, 9.5, 0, TAU, Y_PATH, C.pave, 32);
 gB.cyl(0, 0, 0, 6, 6.3, 0.9, 16, C.stone);
@@ -291,7 +287,7 @@ gB.ringFlat(0, 0, 0, 1.9, 0, TAU, 3.65, C.water, 10);
 gB.cyl(0, 3.6, 0, 0, 0.35, 1.3, 6, C.water);
 addCircle(0, 0, 6.5, 3, { solid: true });
 for (let i = 0; i < 34; i++) {
-  const r = rr(21, 43), a = rnd() * TAU;
+  const r = rr(21, PARK_R - 3), a = rnd() * TAU;
   const off = Math.abs(wrapAngle(a * 4) / 4);        // angular distance to the nearest axis path
   if (off * r < 4.5) continue;
   addTree(r * Math.cos(a), r * Math.sin(a));
@@ -312,8 +308,8 @@ function cpBlocks(r0, r1, gap) {
   const WH = C.cpWhite, WS = C.cpTrim, DARK = 0x242931, FRAME = 0x2f5d50, GLASSD = 0x2c3e50;
   const rm = (r0 + r1) / 2, pavA = 9 / rm;
   const band = (ra, rb, y0, y1, col, t0, t1) => gB.sector(0, 0, Math.min(ra, rb), Math.max(ra, rb), t0, t1, y0, y1, col, SEG);
-  for (let k = 0; k < 8; k++) {
-    const a0 = k * PI / 4 + gap, a1 = (k + 1) * PI / 4 - gap;
+  for (let k = 0; k < CP_RADIALS.length; k++) {
+    const a0 = CP_RADIALS[k] + gap, a1 = (k + 1 < CP_RADIALS.length ? CP_RADIALS[k + 1] : CP_RADIALS[0] + TAU) - gap;
     const b0 = a0 + pavA, b1 = a1 - pavA;                         // colonnade span between the two pavilions
     // shop bays: each CP shop is a room cut into the mass behind one shopfront division (see 05c-shop-build.js)
     const carves = [];
@@ -433,10 +429,9 @@ function cpBlocks(r0, r1, gap) {
     mapArcs.push([rm, r1 - r0 + 2 * VD, a0, a1]);
   }
 }
-cpBlocks(74, 98, 0.13);
-cpBlocks(128, 152, 0.075);
-function ringLamps(r, n) { for (let k = 0; k < n; k++) { const a = (k + 0.5) * TAU / n; addLamp(r * Math.cos(a), r * Math.sin(a)); } }
-ringLamps(67.2, 8); ringLamps(104.8, 16); ringLamps(121.2, 16); ringLamps(158.8, 16); ringLamps(183.2, 24);
+for (const b of CP_BLOCKS) cpBlocks(b.r0, b.r1, b.gap);
+function ringLamps(r, n) { for (let k = 0; k < n; k++) { const a = (k + 0.5) * TAU / n; if (clearOfRadials(r, a, CP_RADIAL_W / 2 + 1.5)) addLamp(r * Math.cos(a), r * Math.sin(a)); } }
+ringLamps(cpEdge(0, 1) + 1.2, 8); ringLamps(cpEdge(1, -1) - 1.2, 16); ringLamps(cpEdge(1, 1) + 1.2, 16); ringLamps(cpEdge(2, -1) - 1.2, 16); ringLamps(cpEdge(2, 1) + 1.2, 24);
 for (let k = 0; k < 40; k++) {
   const a = (k + 0.5) * TAU / 40, x = 189.5 * Math.cos(a), z = 189.5 * Math.sin(a);
   if (!roadAt(x, z, 3.4)) { if (k % 3 === 1) addAshoka(x, z); else addTree(x, z); }

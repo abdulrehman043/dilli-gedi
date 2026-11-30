@@ -25,7 +25,7 @@ Headless Chrome; nothing to install. It takes 10-30 s per view.
 - Views: `desktop` (1280x800), `phone` (390x844), `phone-land` (844x390), or `all`.
 - Params (see `js/99-dev.js`): `x=..&z=..` player position, `h=` facing in radians, `tod=` hour (e.g. 13 or 19.5),
   `cam=0|1|2`, `smog=0`, `hud=0` (clean shot without the HUD).
-- Places: Connaught Place centre (Central Park) is x=0,z=0. Ring roads are at radius 58 / 113 / 171
+- Places: Connaught Place centre (Central Park) is x=0,z=0. Ring roads are at radius 67 / 125.5 / 171, with seven radials (from OpenStreetMap, see `tools/osm-cp-summary.js`)
   (`RING` in `js/01-core.js`), and the colonnaded blocks sit between them. The spawn point is on Janpath, south of CP.
   For anything else, grep its coordinates in the code (e.g. `chaiStall(192, -42` means x=192, z=-42).
 - Screenshots use software rendering: geometry, colours, layout and HUD are accurate, but they're a bit slower and plainer than on a real GPU.
